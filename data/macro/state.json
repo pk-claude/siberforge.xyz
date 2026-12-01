@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-29",
+ "asOf": "2026-12-01",
  "headline": {
   "regime": "reflation",
   "title": "Reflation",
@@ -14,7 +14,7 @@
  "inflationZ": 0.05,
  "scores": {
   "cycle": {
-   "score": 41,
+   "score": 40,
    "phase": "Late Expansion"
   },
   "labor": {
@@ -45,7 +45,7 @@
  },
  "nfci": -0.44,
  "recession": {
-  "curveOdds": 16.8,
+  "curveOdds": 16.9,
   "sahm": 0
  },
  "trail": [
