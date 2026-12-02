@@ -14,7 +14,7 @@
  "inflationZ": 0.05,
  "scores": {
   "cycle": {
-   "score": 40,
+   "score": 41,
    "phase": "Late Expansion"
   },
   "labor": {
@@ -26,7 +26,7 @@
    "phase": "Sticky"
   },
   "credit": {
-   "score": 48,
+   "score": 50,
    "phase": "Neutral"
   },
   "housing": {
@@ -43,7 +43,7 @@
   "neutralReal": 1.2,
   "stance": "modestly accommodative"
  },
- "nfci": -0.44,
+ "nfci": -0.41,
  "recession": {
   "curveOdds": 16.9,
   "sahm": 0
