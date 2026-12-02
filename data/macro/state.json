@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-01",
+ "asOf": "2026-12-02",
  "headline": {
   "regime": "reflation",
   "title": "Reflation",
@@ -39,7 +39,7 @@
   }
  },
  "policy": {
-  "realFF": 0.62,
+  "realFF": 0.63,
   "neutralReal": 1.2,
   "stance": "modestly accommodative"
  },
