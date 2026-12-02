@@ -36,7 +36,7 @@ const w = await boot('data-section="macro" data-page="inflation" data-page-statu
 const d = w.document;
 
 run('header injected',       () => { if (!d.querySelector('header.sf-top')) throw new Error('no header'); });
-run('six section tabs',      () => { const n = d.querySelectorAll('.sf-nav-tab').length; if (n !== 6) throw new Error('tabs=' + n); });
+run('seven section tabs',    () => { const n = d.querySelectorAll('.sf-nav-tab').length; if (n !== 7) throw new Error('tabs=' + n); });
 run('active tab is Macro',   () => { const a = d.querySelector('.sf-nav-tab.active'); if (!a || a.textContent !== 'Macro') throw new Error(a && a.textContent); });
 run('second tier rendered',  () => { if (!d.querySelector('#sf-nav-pages')) throw new Error('no pages row'); });
 run('mobile nav toggle',     () => { if (!d.querySelector('#sf-nav-more')) throw new Error('no toggle'); });

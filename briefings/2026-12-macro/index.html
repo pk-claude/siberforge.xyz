@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script src="/lib/fred-snapshot.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Siberforge &mdash; Dec 2026 briefing: Prices up. Rates up. Moves down.</title>
+<meta name="description" content="Inflation and the Fed, the 30-year mortgage rate and existing home sales: the chain behind the frozen housing market and home-improvement demand." />
+<link rel="canonical" href="https://www.siberforge.xyz/briefings/2026-12-macro/" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Siberforge" />
+<meta property="og:title" content="Siberforge — Dec 2026 briefing: Prices up. Rates up. Moves down." />
+<meta property="og:description" content="Inflation and the Fed, the 30-year mortgage rate and existing home sales: the chain behind the frozen housing market and home-improvement demand." />
+<meta property="og:url" content="https://www.siberforge.xyz/briefings/2026-12-macro/" />
+<meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+<link rel="stylesheet" href="/lib/dashboard.css" />
+<link rel="stylesheet" href="/macro/cycle/cycle.css" />
+<link rel="stylesheet" href="/lib/tokens.css" />
+<link rel="stylesheet" href="/lib/layout.css" />
+<link rel="stylesheet" href="/lib/page.css" />
+<link rel="stylesheet" href="/briefings/briefing.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script defer src="/lib/chart-theme.js"></script>
+<script src="/lib/theme-toggle.js"></script>
+<script src="/lib/nav-config.js"></script>
+<script defer src="/lib/layout.js"></script>
+<link rel="stylesheet" href="/lib/depth.css" />
+<script defer src="/lib/depth.js"></script>
+</head>
+<body data-section="briefings" data-page="brief-2026-12" data-page-sub="Dec 2026 briefing" data-page-status-text="Loading&hellip;">
+<main class="sf-page bf">
+<header class="sf-page-head bf-head">
+  <div class="sf-eyebrow">Briefing &middot; Macro update &middot; December 2026</div>
+  <h1>Prices up. Rates up. Moves down.</h1>
+  <p class="sf-dek">Three numbers explain the housing market we sell into: <strong>inflation</strong>, the <strong>30-year mortgage rate</strong> and <strong>existing home sales</strong>. Present it slide by slide, or open <em>Go deeper</em> on any slide to explore the live data.</p>
+  <div class="sf-meta" id="asof">Loading the latest data&hellip;</div>
+</header>
+
+<nav class="bf-bar" id="bf-bar" aria-label="Briefing slides">
+  <div class="bf-chips" id="bf-chips">
+    <a href="#s1" data-slide="0"><b>1</b> The story</a>
+    <a href="#s2" data-slide="1"><b>2</b> Inflation &amp; the Fed</a>
+    <a href="#s3" data-slide="2"><b>3</b> Mortgage rates</a>
+    <a href="#s4" data-slide="3"><b>4</b> Home sales</a>
+    <a href="#s5" data-slide="4"><b>5</b> Wrap-up</a>
+  </div>
+  <div class="bf-tools">
+    <button type="button" id="bf-present" title="Present mode: one slide per screen. Arrow keys or a clicker move between slides. Esc exits. (P)">&#9654; Present</button>
+    <button type="button" id="bf-notes" aria-pressed="false" title="Show the speaker notes on each slide (N)">Notes</button>
+    <button type="button" id="bf-deep" aria-pressed="false" title="Open every Go deeper panel (D)">Go deeper: all</button>
+    <button type="button" id="bf-qr-btn" title="Show a QR code so the room can open this page on their phones (Q)">Phones</button>
+  </div>
+</nav>
+
+<!-- ============================== 1. STORY ============================== -->
+<section class="bf-slide" id="s1" data-title="The story">
+  <div class="bf-slide-head">
+    <div class="bf-num">1 / 5 &middot; The story</div>
+    <h2>One chain explains the year</h2>
+    <p class="bf-sub">Hot prices keep rates high. High rates keep people in their homes. Fewer moves means fewer big projects.</p>
+  </div>
+  <div class="bf-chain" id="chain">
+    <div class="bf-link"><div class="bf-link-k">Inflation</div><div class="bf-link-v" id="c-cpi">&hellip;</div><div class="bf-link-m">Prices vs a year ago. The Fed's goal is 2%.</div></div>
+    <div class="bf-arrow" aria-hidden="true">&rarr;</div>
+    <div class="bf-link"><div class="bf-link-k">Fed policy rate</div><div class="bf-link-v" id="c-ff">&hellip;</div><div class="bf-link-m" id="c-ff-m">Its target range today</div></div>
+    <div class="bf-arrow" aria-hidden="true">&rarr;</div>
+    <div class="bf-link"><div class="bf-link-k">30-year mortgage</div><div class="bf-link-v" id="c-mort">&hellip;</div><div class="bf-link-m" id="c-mort-m">Most owners pay about 4.4%</div></div>
+    <div class="bf-arrow" aria-hidden="true">&rarr;</div>
+    <div class="bf-link"><div class="bf-link-k">Existing home sales</div><div class="bf-link-v" id="c-ehs">&hellip;</div><div class="bf-link-m" id="c-ehs-m">Per year, seasonally adjusted</div></div>
+    <div class="bf-arrow" aria-hidden="true">&rarr;</div>
+    <div class="bf-link bf-link-us"><div class="bf-link-k">Home Depot US comps, Q3</div><div class="bf-link-v">+2.2%</div><div class="bf-link-m">Bigger tickets (+3.0%), not more trips (&minus;0.5%)</div></div>
+  </div>
+  <div class="bf-takeaway">The takeaway: <b>the gap between a 7% new loan and a 4% old one is what freezes housing, and it explains our numbers.</b></div>
+  <div class="bf-row2">
+    <div class="sf-card bf-poll">
+      <h3>Quick poll</h3>
+      <p class="bf-poll-q">A year from now, will mortgage rates be <b>higher</b> or <b>lower</b> than today's <span class="js-mort">7.2%</span>?</p>
+      <div class="bf-poll-btns" id="poll"><button type="button" data-v="higher">Higher</button><button type="button" data-v="same">About the same</button><button type="button" data-v="lower">Lower</button></div>
+      <p class="bf-small" id="poll-out">Tap a choice. It is only saved on this device, so we come back to it at the end.</p>
+    </div>
+    <div class="sf-card">
+      <h3>How to use this page</h3>
+      <ul class="sf-list">
+        <li><b>Presenting:</b> press <kbd>&#9654; Present</kbd> (or <kbd>P</kbd>). Arrow keys or a clicker move one slide at a time. <kbd>N</kbd> shows the speaker notes, <kbd>Esc</kbd> exits.</li>
+        <li><b>Exploring:</b> every slide has a <em>Go deeper</em> panel with more charts, a mortgage calculator and plain-language explainers.</li>
+        <li><b>Charts:</b> hover for values. The buttons above each chart zoom to the last 1, 3, 5 or 10 years. Dashed lines are long-term averages or targets.</li>
+        <li><b>Live data:</b> numbers update automatically when new data is released, so they may differ slightly from the printed slides.</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="bf-notes"><b>Say this (about 2 min):</b> &ldquo;I'm going to give you three numbers, and they're really one story. Prices are still rising faster than the Fed wants. So the Fed keeps rates high, and mortgage rates follow. Most homeowners locked in around 4%, so trading that for a 7% loan doesn't make sense. People stay put. And when people don't move, they don't do the big move-in projects. That shows up in our numbers: customers are spending more per trip, but they're not making more trips.&rdquo; Then run the poll.</aside>
+</section>
+
+<!-- ============================== 2. INFLATION ============================== -->
+<section class="bf-slide" id="s2" data-title="Inflation and the Fed">
+  <div class="bf-slide-head">
+    <div class="bf-num">2 / 5 &middot; Inflation &amp; the Fed</div>
+    <h2>Prices run hot, so the Fed leans in</h2>
+    <p class="bf-sub">Inflation is about double the Fed's 2% goal and has been moving the wrong way since the summer.</p>
+  </div>
+  <div class="bf-kpis" id="k2"></div>
+  <div class="bf-charts">
+    <figure class="bf-chart">
+      <figcaption><b>Inflation since 1960</b><span>Consumer prices vs a year earlier. Dashed lines: the Fed's 2% goal and the long-term average.</span></figcaption>
+      <div class="bf-canvas"><canvas id="ch-cpi"></canvas></div>
+      <p class="bf-anno" id="an-cpi"></p>
+    </figure>
+    <figure class="bf-chart">
+      <figcaption><b>The Fed's policy rate since 1960</b><span>The overnight rate the Fed controls. Every other borrowing rate is priced off it.</span></figcaption>
+      <div class="bf-canvas"><canvas id="ch-ff"></canvas></div>
+      <p class="bf-anno" id="an-ff"></p>
+    </figure>
+  </div>
+  <div class="bf-takeaway">The takeaway: <b>hot prices mean higher rates for longer.</b> <span id="tk2"></span></div>
+  <div class="bf-means"><b>What it means for us:</b> customers see higher prices on the shelf, so our sales grow from price more than from trips. Higher rates also make big-ticket financing (cards, HELOCs, project loans) more expensive.</div>
+  <aside class="bf-notes"><b>Say this (about 3 min):</b> &ldquo;The Fed's job is to keep inflation near 2%. Look at the left chart: we're near 4%, roughly the 65-year average, but double the goal, and it has been climbing since summer. The Fed's tool is the rate on the right. It went three years without a hike, raised rates this fall, and markets expect another hike at the December 9 meeting. Why does that matter to us? Because mortgage rates take their cue from this. That's the next slide.&rdquo; Optional question: &ldquo;Where have you noticed prices go up most this year?&rdquo;</aside>
+  <details class="bf-deeper">
+    <summary>Go deeper: what is driving inflation, and how tight is the Fed?</summary>
+    <div class="bf-deeper-body">
+      <div class="bf-charts">
+        <figure class="bf-chart"><figcaption><b>Headline vs core vs shelter</b><span>Core strips out food and energy. Shelter (rent and owners' housing costs) is the biggest single piece of the index.</span></figcaption><div class="bf-canvas"><canvas id="ch-core"></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>The Fed's preferred gauge: core PCE</b><span>The Fed targets PCE inflation, a broader measure than CPI. Dashed line: the 2% goal.</span></figcaption><div class="bf-canvas"><canvas id="ch-pce"></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>How tight is policy? The real policy rate</b><span>The Fed's rate minus core PCE inflation. Above about 1% slows the economy; below zero stimulates it.</span></figcaption><div class="bf-canvas"><canvas id="ch-real"></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>The 10-year Treasury yield</b><span>The long-term rate that mortgages are priced from. It reflects expected inflation and Fed policy over the next decade.</span></figcaption><div class="bf-canvas"><canvas id="ch-10y"></canvas></div></figure>
+      </div>
+      <div class="bf-explain">
+        <div class="sf-card"><h3>Why raise rates to fight inflation?</h3><p>Higher rates make borrowing more expensive and saving more rewarding. People and businesses spend a little less, which takes pressure off prices. It works slowly: the full effect takes 12 to 18 months.</p></div>
+        <div class="sf-card"><h3>Headline vs core</h3><p>Food and gas prices swing a lot from month to month. &ldquo;Core&rdquo; leaves them out to show the underlying trend. The Fed watches both, but core tells you where headline is likely to settle.</p></div>
+        <div class="sf-card"><h3>Where customers feel it</h3><p>A Fed hike pushes up credit card rates, HELOC rates and the cost of project financing within weeks. Mortgage rates move with the 10-year yield, which often moves before the Fed does.</p></div>
+      </div>
+      <p class="bf-small">Data note: the government shutdown meant BLS published no October 2025 CPI. That month is filled by averaging September and November, so year-over-year rates for October 2026 lean on an estimate. More: <a href="/macro/inflation/">Inflation page</a> &middot; <a href="/macro/policy/">Policy &amp; Rates</a>.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============================== 3. MORTGAGES ============================== -->
+<section class="bf-slide" id="s3" data-title="Mortgage rates">
+  <div class="bf-slide-head">
+    <div class="bf-num">3 / 5 &middot; Mortgage rates</div>
+    <h2>7% isn't high. It just feels high.</h2>
+    <p class="bf-sub">Today's rate is close to its 55-year average. The problem: most owners locked in near 4%.</p>
+  </div>
+  <div class="bf-kpis" id="k3"></div>
+  <div class="bf-charts">
+    <figure class="bf-chart">
+      <figcaption><b>30-year mortgage rate since 1971</b><span>Shaded: the gap between a new loan today and the average rate owners already pay (about 4.4%).</span></figcaption>
+      <div class="bf-canvas"><canvas id="ch-mort"></canvas></div>
+      <p class="bf-anno" id="an-mort"></p>
+    </figure>
+    <figure class="bf-chart">
+      <figcaption><b>What the typical home costs each month</b><span>Mortgage payment on the median-priced home (20% down) as a share of median household income. Dashed line: the long-term average.</span></figcaption>
+      <div class="bf-canvas"><canvas id="ch-pti"></canvas></div>
+      <p class="bf-anno" id="an-pti"></p>
+    </figure>
+  </div>
+  <div class="bf-takeaway">The takeaway: <b>the gap, not the rate, keeps people from moving.</b> <span id="tk3"></span></div>
+  <div class="bf-means"><b>What it means for us:</b> owners who stay put still fix, repair and refresh, which is why smaller repair projects are holding up. The big move-in projects wait.</div>
+  <aside class="bf-notes"><b>Say this (about 3 min):</b> &ldquo;Here's a surprise: 7% is not historically high. The 55-year average is about 7.7%. In 1981 it was over 18%. But look at the shaded gap. The average homeowner pays about 4.4% on their existing loan. If you sell and buy a similar house, your payment jumps by hundreds of dollars a month for the same house. So people don't. The right chart shows the same thing as a share of income: the typical home now costs more of a paycheck than at almost any time in 40 years.&rdquo; Ask: &ldquo;Guess the monthly difference on the median home at 4.4% vs 7.2%.&rdquo; (Answer is in the first box above.)</aside>
+  <details class="bf-deeper">
+    <summary>Go deeper: try the payment calculator, and see where mortgage rates come from</summary>
+    <div class="bf-deeper-body">
+      <div class="bf-calc sf-card" id="calc">
+        <h3>Payment calculator: your rate vs today's</h3>
+        <div class="bf-calc-grid">
+          <label>Home price <input type="number" id="cl-price" min="50000" max="5000000" step="5000" /></label>
+          <label>Down payment <select id="cl-down"><option value="0.035">3.5%</option><option value="0.05">5%</option><option value="0.1">10%</option><option value="0.2" selected>20%</option></select></label>
+          <label>Your current rate <span class="bf-range"><input type="range" id="cl-old" min="2" max="9" step="0.05" /><output id="cl-old-o"></output></span></label>
+          <label>A new loan today <span class="bf-range"><input type="range" id="cl-new" min="2" max="12" step="0.05" /><output id="cl-new-o"></output></span></label>
+        </div>
+        <div class="bf-calc-out" id="cl-out"></div>
+        <p class="bf-small">Principal and interest on a 30-year fixed loan. Taxes, insurance and PMI are left out. The price starts at the latest US median sale price; the new rate starts at this week's 30-year average.</p>
+      </div>
+      <div class="bf-charts">
+        <figure class="bf-chart"><figcaption><b>Mortgage rate vs the 10-year Treasury</b><span>Lenders price mortgages off the 10-year yield plus a spread. The spread widens when rates are volatile.</span></figcaption><div class="bf-canvas"><canvas id="ch-spread"></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>The lock-in: what rate do owners pay?</b><span>Share of outstanding mortgages by interest rate, Q2 2026 (FHFA National Mortgage Database).</span></figcaption><div class="bf-canvas"><canvas id="ch-lock" data-no-range></canvas></div></figure>
+      </div>
+      <div class="bf-explain">
+        <div class="sf-card"><h3>Why do mortgage rates follow the 10-year?</h3><p>Most mortgages are paid off or refinanced in about 7 to 10 years, so investors compare them with 10-year Treasuries. The Fed's rate moves the short end; inflation expectations move the long end.</p></div>
+        <div class="sf-card"><h3>What would unlock housing?</h3><p>Either rates fall toward the ~4% people already pay, or time does the work: people move anyway for jobs, family and size. Each year more owners hold loans above 6%, so the gap slowly narrows.</p></div>
+        <div class="sf-card"><h3>A rule of thumb</h3><p>Each 1 percentage point on a 30-year loan changes the payment by roughly 10% to 12%. On a $300,000 loan that is about $200 a month.</p></div>
+      </div>
+      <p class="bf-small">More: <a href="/macro/housing/">Housing page</a> &middot; <a href="/regional/">Affordability by region</a>.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============================== 4. HOME SALES ============================== -->
+<section class="bf-slide" id="s4" data-title="Home sales">
+  <div class="bf-slide-head">
+    <div class="bf-num">4 / 5 &middot; Home sales</div>
+    <h2>Nobody's moving, so fewer big projects</h2>
+    <p class="bf-sub">Existing home sales just hit their lowest level since 2010. Moves drive paint, flooring, appliances and kitchens.</p>
+  </div>
+  <div class="bf-kpis" id="k4"></div>
+  <div class="bf-charts">
+    <figure class="bf-chart">
+      <figcaption><b>Existing home sales per year since 2000</b><span>Annual totals, with the last 12 months on the right. Dashed line: the 2000&ndash;2024 average.</span></figcaption>
+      <div class="bf-canvas"><canvas id="ch-ehs" data-no-range></canvas></div>
+      <p class="bf-anno" id="an-ehs"></p>
+    </figure>
+    <figure class="bf-chart">
+      <figcaption><b>Our Q3: spending more per trip, not more trips</b><span>Home Depot Q3 fiscal 2026 vs a year earlier, from the company's earnings release.</span></figcaption>
+      <div class="bf-canvas"><canvas id="ch-hd" data-no-range></canvas></div>
+      <p class="bf-anno">Comparable sales grew <b>+2.2%</b> in the US while existing home sales fell. The growth came from the average ticket (<b>+3.0%</b>, to $93.09), while comparable transactions slipped <b>&minus;0.5%</b>. The company credited smaller repair and maintenance projects.</p>
+    </figure>
+  </div>
+  <div class="bf-takeaway">The takeaway: <b>fewer moves mean smaller projects, and we're winning on repair.</b> <span id="tk4"></span></div>
+  <div class="bf-means"><b>What it means for us:</b> lead with repair, maintenance and refresh projects for owners who are staying. The move-in wave comes back when the rate gap narrows, so be ready for it.</div>
+  <aside class="bf-notes"><b>Say this (about 3 min):</b> &ldquo;This is the result. Existing home sales are running under 4 million a year. The long-term average is about 5.4 million. That's more than a million fewer moves a year. Why do we care? Moving is the biggest trigger for home improvement: people paint, replace floors and appliances, and redo kitchens in the first year. Fewer moves means fewer of those projects. And yet our US comps grew 2.2% last quarter. Customers spent more per trip on repairs and maintenance. We're growing in a bad housing market.&rdquo;</aside>
+  <details class="bf-deeper">
+    <summary>Go deeper: new homes, building, inventory and remodeling spend</summary>
+    <div class="bf-deeper-body">
+      <div class="bf-charts">
+        <figure class="bf-chart"><figcaption><b>Existing home sales, month by month</b><span>Seasonally adjusted annual rate, last 13 months (NAR via FRED).</span></figcaption><div class="bf-canvas"><canvas id="ch-ehs-m" data-no-range></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>New home sales since 1963</b><span>Builders are selling more steadily than existing owners, often by buying down the mortgage rate.</span></figcaption><div class="bf-canvas"><canvas id="ch-nhs"></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>Housing starts since 1959</b><span>New homes started each year (annualized). Dashed line: the long-term average.</span></figcaption><div class="bf-canvas"><canvas id="ch-starts"></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>Months' supply of new homes</b><span>How long the inventory of new homes for sale would last at today's pace. About 6 months is balanced.</span></figcaption><div class="bf-canvas"><canvas id="ch-supply"></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>Private residential construction spending</b><span>Change vs a year earlier. Includes new homes and improvements to existing ones.</span></figcaption><div class="bf-canvas"><canvas id="ch-resc"></canvas></div></figure>
+        <figure class="bf-chart"><figcaption><b>Home price vs income</b><span>Median sale price of a home divided by median household income.</span></figcaption><div class="bf-canvas"><canvas id="ch-pir"></canvas></div></figure>
+      </div>
+      <div class="bf-explain">
+        <div class="sf-card"><h3>Why moves matter for home improvement</h3><p>Buyers and sellers both spend: sellers fix things up to list, buyers personalize after closing. Fewer transactions shrink that spend; owners who stay shift to repair and maintenance.</p></div>
+        <div class="sf-card"><h3>The silver lining</h3><p>Homeowners are sitting on record home equity, and the housing stock keeps aging. Both support repair and remodeling demand even while sales are frozen.</p></div>
+        <div class="sf-card"><h3>What to watch</h3><p>Pending home sales lead closings by one to two months. A sustained drop in mortgage rates toward 6% would be the first sign of a thaw.</p></div>
+      </div>
+      <p class="bf-small">More: <a href="/macro/housing/">Housing page</a> &middot; <a href="/regional/">Regional housing and migration</a>.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============================== 5. WRAP ============================== -->
+<section class="bf-slide" id="s5" data-title="Wrap-up">
+  <div class="bf-slide-head">
+    <div class="bf-num">5 / 5 &middot; Wrap-up</div>
+    <h2>Remember three numbers</h2>
+    <p class="bf-sub">If you forget everything else, keep these.</p>
+  </div>
+  <div class="bf-three" id="three">
+    <div><div class="bf-big" id="w-cpi">&hellip;</div><div class="bf-big-k">Inflation</div><div class="bf-big-m">About double the Fed's 2% goal, so rates stay high.</div></div>
+    <div><div class="bf-big" id="w-mort">&hellip;</div><div class="bf-big-k">30-year mortgage</div><div class="bf-big-m">vs about 4.4% that owners already pay. The gap freezes moves.</div></div>
+    <div><div class="bf-big" id="w-ehs">&hellip;</div><div class="bf-big-k">Existing home sales</div><div class="bf-big-m">vs a 5.4M long-run average. Fewer moves, smaller projects.</div></div>
+  </div>
+  <div class="bf-row2">
+    <div class="sf-card">
+      <h3>What it means for our work</h3>
+      <ul class="sf-list">
+        <li><b>Repair beats remodel</b> for now: owners who stay keep fixing.</li>
+        <li><b>Ticket over traffic:</b> customers buy more per trip, so every basket counts.</li>
+        <li><b>Be ready for the thaw:</b> when rates fall toward 6%, pent-up moves come back fast.</li>
+      </ul>
+    </div>
+    <div class="sf-card">
+      <h3>Watch next</h3>
+      <ul class="sf-list" id="cal"></ul>
+    </div>
+  </div>
+  <div class="bf-row2">
+    <div class="sf-card bf-poll">
+      <h3>Back to the poll</h3>
+      <p class="bf-poll-q" id="poll-back">Higher or lower in a year? Most forecasters expect rates to stay above 6% while inflation runs near 4%.</p>
+    </div>
+    <div class="sf-card bf-qr-card">
+      <h3>Explore it yourself</h3>
+      <div class="bf-qr-flex"><div class="bf-qr" id="qr-inline" aria-hidden="true"></div>
+      <ul class="sf-list bf-links">
+        <li><a href="/macro/">State of the economy</a>: the one-screen summary</li>
+        <li><a href="/macro/housing/">Housing</a>: starts, sales, prices, affordability</li>
+        <li><a href="/macro/inflation/">Inflation</a>: what's driving prices</li>
+        <li><a href="/macro/policy/">Fed &amp; rates</a>: where policy is heading</li>
+        <li><a href="/regional/">Regional</a>: your market vs the country</li>
+      </ul></div>
+    </div>
+  </div>
+  <aside class="bf-notes"><b>Say this (about 2 min):</b> &ldquo;Three numbers: inflation near 4%, mortgages near 7%, home sales under 4 million. Put together: prices are high, so rates are high, so people stay put. For us that means repair beats remodel for now, every basket counts, and we need to be ready when rates come down, because the moves come back fast. Watch the jobs report Friday, the Fed on December 9 and CPI on December 10.&rdquo; Close with the poll result.</aside>
+</section>
+
+<details class="sf-method-block" id="method">
+  <summary>Methodology &amp; sources</summary>
+  <p><b>Live series (FRED, St. Louis Fed snapshot):</b> CPIAUCSL (CPI), CPILFESL (core CPI), CUSR0000SAH1 (shelter CPI), PCEPILFE (core PCE), DFF (effective fed funds), DFEDTARL/DFEDTARU (target range), DGS10 (10-year Treasury), MORTGAGE30US (Freddie Mac 30-year fixed), MSPUS (median sale price), MEHOINUSA672N (median household income, latest year carried forward), EXHOSLUSM495S (existing home sales, NAR; FRED carries only the last 13 months), HSN1F (new home sales), HOUST (housing starts), MSACSR (months' supply), PRRESCONS (private residential construction), USREC (recession shading).</p>
+  <p><b>Payment-to-income:</b> monthly principal and interest on the median sale price with 20% down, at the quarter's average 30-year rate, divided by one-twelfth of median household income. It leaves out taxes and insurance, so it understates the full cost.</p>
+  <p><b>Fixed figures:</b> the average rate on outstanding mortgages (about 4.4%) and the rate distribution are FHFA National Mortgage Database statistics for Q2 2026 as reported in secondary coverage. Annual existing home sales 2000&ndash;2024 are NAR yearly totals. Home Depot figures are from its Q3 fiscal 2026 earnings release (quarter ended Nov 1, 2026). &ldquo;Lowest since 2010&rdquo; is NAR's description of the October 2026 rate. The December 9 FOMC decision date is from the Federal Reserve's 2026 calendar.</p>
+  <p>Independent analysis for discussion; not investment advice and not an official company view.</p>
+</details>
+
+<div class="bf-qr-modal" id="bf-qr" hidden>
+  <div class="bf-qr-box" role="dialog" aria-label="Open this page on your phone">
+    <div class="bf-qr bf-qr-lg" id="qr-big"></div>
+    <p>Scan to explore on your phone</p>
+    <p class="bf-small" id="qr-url"></p>
+    <button type="button" id="bf-qr-close">Close</button>
+  </div>
+</div>
+
+<div class="bf-pager" id="bf-pager" aria-hidden="true"><button type="button" id="pg-prev" aria-label="Previous slide">&larr;</button><span id="pg-n">1 / 5</span><button type="button" id="pg-next" aria-label="Next slide">&rarr;</button><button type="button" id="pg-exit">Exit</button></div>
+</main>
+<footer>
+  <span>Data: FRED (St. Louis Fed) static snapshot, refreshed on a schedule. Not investment advice.</span>
+  <span id="last-updated"></span>
+</footer>
+<script type="module" src="/briefings/2026-12-macro/briefing.js"></script>
+<script src="/lib/chart-range.js"></script>
+</body>
+</html>

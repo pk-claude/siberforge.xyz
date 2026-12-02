@@ -31,6 +31,8 @@ export const PAGES = {
   'macro/credit/index.html':     ['Credit', '/macro/credit/', 'US credit and financial conditions: the Chicago Fed NFCI, corporate spreads, the yield curve and real yields.'],
   'macro/cycle/index.html':      ['Cycle & Recession', '/macro/cycle/', 'How close the US cycle is to a turn: yield-curve recession odds, the Sahm rule, financial conditions and credit spreads.'],
   'macro/recession/index.html':  ['Recession signals', '/macro/recession/', 'Four recession triggers (labor, rates, credit, activity) with each signal\'s track record and false alarms against NBER dates.'],
+  'briefings/index.html':        ['Briefings', '/briefings/', 'Talk companions: present a macro briefing slide by slide, then dive deeper into the live data behind each point.'],
+  'briefings/2026-12-macro/index.html': ['Dec 2026 briefing: Prices up. Rates up. Moves down.', '/briefings/2026-12-macro/', 'Inflation and the Fed, the 30-year mortgage rate and existing home sales: the chain behind the frozen housing market and home-improvement demand.'],
 };
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
