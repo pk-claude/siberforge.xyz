@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-02",
+ "asOf": "2026-12-03",
  "headline": {
   "regime": "reflation",
   "title": "Reflation",
@@ -26,7 +26,7 @@
    "phase": "Sticky"
   },
   "credit": {
-   "score": 50,
+   "score": 49,
    "phase": "Neutral"
   },
   "housing": {
@@ -45,7 +45,7 @@
  },
  "nfci": -0.41,
  "recession": {
-  "curveOdds": 16.9,
+  "curveOdds": 15.8,
   "sahm": 0
  },
  "trail": [
