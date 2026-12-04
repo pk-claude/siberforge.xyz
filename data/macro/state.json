@@ -1,32 +1,32 @@
 {
  "asOf": "2026-12-04",
  "headline": {
-  "regime": "reflation",
-  "title": "Reflation",
-  "color": "#f7a700",
+  "regime": "stagflation",
+  "title": "Stagflation",
+  "color": "#ef4f5a",
   "conviction": "low",
   "sub": "growth close to its 10-year norm, core inflation close to its 10-year norm"
  },
  "latestMonth": "2026-10",
- "latestMonthRegime": "reflation",
+ "latestMonthRegime": "stagflation",
  "differs": false,
- "growthZ": 0.01,
+ "growthZ": -0.02,
  "inflationZ": 0.05,
  "scores": {
   "cycle": {
-   "score": 41,
+   "score": 38,
    "phase": "Late Expansion"
   },
   "labor": {
-   "score": 38,
+   "score": 37,
    "phase": "Tight"
   },
   "inflation": {
-   "score": 62,
+   "score": 61,
    "phase": "Sticky"
   },
   "credit": {
-   "score": 49,
+   "score": 48,
    "phase": "Neutral"
   },
   "housing": {
@@ -34,7 +34,7 @@
    "phase": "Cooling"
   },
   "consumer": {
-   "score": 58,
+   "score": 57,
    "phase": "Mixed"
   }
  },
@@ -45,8 +45,8 @@
  },
  "nfci": -0.41,
  "recession": {
-  "curveOdds": 15.8,
-  "sahm": 0
+  "curveOdds": 16.1,
+  "sahm": -0.03
  },
  "trail": [
   {
@@ -183,15 +183,15 @@
   },
   {
    "ym": "2026-09",
-   "g": 0.24,
+   "g": 0.22,
    "i": 0.21,
    "r": "reflation"
   },
   {
    "ym": "2026-10",
-   "g": 0.01,
+   "g": -0.02,
    "i": 0.05,
-   "r": "reflation"
+   "r": "stagflation"
   }
  ]
 }
