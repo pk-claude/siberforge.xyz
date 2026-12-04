@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-03",
+ "asOf": "2026-12-04",
  "headline": {
   "regime": "reflation",
   "title": "Reflation",
@@ -22,7 +22,7 @@
    "phase": "Tight"
   },
   "inflation": {
-   "score": 63,
+   "score": 62,
    "phase": "Sticky"
   },
   "credit": {
