@@ -1,12 +1,11 @@
 {
-  "refreshed_at": "2026-11-29T21:35:30.691Z",
-  "refreshed_at_human": "Sun, 29 Nov 2026 21:35:30 GMT",
-  "next_refresh_at": "2026-12-06T14:00:00.000Z",
-  "next_refresh_at_human": "Sun, 06 Dec 2026 14:00:00 GMT",
+  "refreshed_at": "2026-12-06T21:39:04.246Z",
+  "refreshed_at_human": "Sun, 06 Dec 2026 21:39:04 GMT",
+  "next_refresh_at": "2026-12-13T14:00:00.000Z",
+  "next_refresh_at_human": "Sun, 13 Dec 2026 14:00:00 GMT",
   "universe": 518,
   "sp500": 503,
   "nasdaq100": 101,
-  "series_count": 514,
-  "snapshot_count": 113,
-  "latest_snapshot": "2026-12-04"
+  "series_count": 513,
+  "snapshot_count": 113
 }
