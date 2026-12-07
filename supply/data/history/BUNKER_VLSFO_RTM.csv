@@ -1,4 +1,4 @@
-# VLSFO Bunker — Rotterdam  source=scrape:shipbunker  generated=2026-11-30T17:57:05.525Z
+# VLSFO Bunker — Rotterdam  source=scrape:shipbunker  generated=2026-12-07T18:00:54.169Z
 date,value
 2026-04-26,717
 2026-04-27,717
@@ -32,3 +32,4 @@ date,value
 2026-11-16,743.5
 2026-11-23,705.5
 2026-11-30,687
+2026-12-07,655
