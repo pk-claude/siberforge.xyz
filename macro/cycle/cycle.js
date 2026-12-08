@@ -408,8 +408,8 @@ function renderConditionsSection() {
       metric: 'NFCI',
       label: 'NFCI',
       value: latestN ? `${latestN.value >= 0 ? '+' : ''}${latestN.value.toFixed(2)}` : '—',
-      meta: pctN != null ? `${ordinal(pctN)} %ile post-1980` : '',
-      threshold: '&gt; 0 = tighter than historical average',
+      meta: pctN != null ? `${ordinal(pctN)} %ile of all weeks in the series (higher = tighter)` : '',
+      threshold: '&gt; 0 = tighter than the average since 1971; it has been below 0 most of the time since 1990',
       status: latestN ? (latestN.value > 0.5 ? 'warn' : latestN.value > 0 ? 'caution' : 'ok') : '',
       help: 'Composite of 105 risk, credit, and leverage measures.',
     },
@@ -434,9 +434,9 @@ function renderConditionsSection() {
   let note = '<strong>Current read:</strong> ';
   if (latestN) {
     const n = latestN.value;
-    if (n > 0.5)      note += `NFCI at ${n.toFixed(2)} — conditions materially tighter than average. `;
-    else if (n > 0)   note += `NFCI at ${n.toFixed(2)} — mildly tight. `;
-    else              note += `NFCI at ${n.toFixed(2)} — easier than average (${ordinal(pctN)} percentile). `;
+    if (n > 0.5)      note += `NFCI at ${n.toFixed(2)}: conditions materially tighter than average. `;
+    else if (n > 0)   note += `NFCI at ${n.toFixed(2)}: mildly tight. `;
+    else              note += `NFCI at ${n.toFixed(2)}: below its long-run average, as it is most of the time (${ordinal(pctN)} percentile of its history). `;
   }
   if (divergence != null) {
     if (Math.abs(divergence) > 0.25) {
@@ -592,7 +592,7 @@ function renderCycleScore() {
         <div class="cs-score-label">CYCLE RISK SCORE</div>
         <div class="cs-score-value">${score.toFixed(0)}<span class="cs-score-scale">/100</span></div>
         <div class="cs-score-phase" style="color:${color}">${phase}</div>
-        <div class="cs-score-desc">Weighted percentile of 5 signals vs their own last 20 years. 80 = riskier than 80% of that history.${result.stale.length ? ' Stale input: ' + result.stale.join(', ') + '.' : ''}</div>
+        <div class="cs-score-desc">Weighted average of five signals, each ranked against its own last 20 years. It is an average of ranks, not a probability: 80 means the inputs sit high in their ranges on average, not that risk is higher than 80% of history.${result.stale.length ? ' Stale input: ' + result.stale.join(', ') + '.' : ''}</div>
       </div>
       <div class="cs-signals">
         <div class="cs-signals-title">Component readings</div>

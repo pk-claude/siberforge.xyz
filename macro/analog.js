@@ -59,7 +59,7 @@ export async function renderAnalog({ S, data }) {
       scoreCell(k, todayVec.scores[k], false), r => scoreCell(k, r.s[i], r.c[i] < 100))),
     line('Real fed funds', `<td>${S.realFF != null ? sgn(S.realFF, 1) + '%' : '—'}</td>`, r => `<td>${r.ff != null ? sgn(r.ff, 1) + '%' : '—'}</td>`),
     line('Financial conditions (NFCI)', `<td>${S.nfci ? sgn(S.nfci.value, 2) : '—'}</td>`, r => `<td>${r.n != null ? sgn(r.n, 2) : '—'}</td>`),
-    line('Regime, single month', `<td>${S.latest ? REGIMES[S.latest.regime].label : '—'}</td>`, r => `<td>${r.r ? REGIMES[r.r].label : '—'}</td>`),
+    line('Regime quadrant, single month', `<td>${S.latest ? REGIMES[S.latest.regime].label : '—'}</td>`, r => `<td>${r.r ? REGIMES[r.r].label : '—'}</td>`),
     `<tr class="sf-analog-gap"><th>Gap to today (points)</th><td class="muted">—</td>${cols.map(c => `<td>${c.row.dist != null ? fmt(c.row.dist, 0) : '—'}</td>`).join('')}</tr>`,
     `<tr class="sf-analog-after"><th>Recession began within 12 months?</th><td class="muted">not yet known</td>${cols.map(c => `<td>${c.row.rec === 'none within 12 months' ? 'no' : c.row.rec === 'began within 12 months' ? '<b>yes</b>' : c.row.rec === 'already in one' ? 'already under way' : '—'}</td>`).join('')}</tr>`,
     `<tr class="sf-analog-after"><th>Unemployment, next 12 months</th><td class="muted">not yet known</td>${cols.map(c => `<td>${c.row.u12 != null ? sgn(c.row.u12, 1) + 'pt' : '—'}</td>`).join('')}</tr>`,
@@ -67,14 +67,27 @@ export async function renderAnalog({ S, data }) {
   ].join('');
   el('analog-table').innerHTML = `<thead><tr><th></th><th>Today</th>${cols.map(c => `<th>${c.label}</th>`).join('')}</tr></thead><tbody>${body}</tbody>`;
 
+  // ---- what followed the closest tenth of months, against all months ----
+  // One neighbour is an anecdote. The closest 10% is still a small, clustered
+  // sample (adjacent months share an episode), so it is reported as a count.
+  const known = eligible.filter(r => r.rec && r.rec !== 'already in one');
+  const near = [...known].sort((a, b) => a.dist - b.dist).slice(0, Math.max(10, Math.round(known.length / 10)));
+  const share = a => a.length ? a.filter(r => r.rec === 'began within 12 months').length / a.length * 100 : null;
+  const med = a => { const v = a.map(r => r.u12).filter(x => x != null).sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : null; };
+  const episodes = a => { const ds = a.map(r => r.d).sort(); let n = 0, prev = null; for (const d of ds) { if (!prev || new Date(d) - new Date(prev) > 400 * 864e5) n++; prev = d; } return n; };
+  const nearShare = share(near), baseShare = share(known), nearEp = episodes(near);
+
   // ---- lede ----
   const after = r => [r.rec ? `a recession ${r.rec === 'none within 12 months' ? 'did not begin' : r.rec === 'already in one' ? 'was already under way' : 'began'} within 12 months` : null,
     r.u12 != null ? `unemployment ${Math.abs(r.u12) < 0.05 ? 'was unchanged' : (r.u12 > 0 ? 'rose ' : 'fell ') + fmt(Math.abs(r.u12), 1) + ' points'}` : null].filter(Boolean).join(' and ');
   el('analog-lede').innerHTML =
-    `Of the ${eligible.length} month-ends from ${eligible[0].d.slice(0, 4)} to two years ago with enough data, the one whose dials sat closest to today's was <strong>${monthName(best.d)}</strong> ` +
-    `(an average gap of ${fmt(best.dist, 0)} points across the six scores and the two regime axes). After it, ${after(best)}. ` +
+    `Take the ${near.length} past months whose dials sat closest to today's (the nearest tenth of ${known.length} month-ends from ${eligible[0].d.slice(0, 4)} to two years ago). ` +
+    `A recession began within the following 12 months after <strong>${near.filter(r => r.rec === 'began within 12 months').length} of ${near.length}</strong> (${fmt(nearShare, 0)}%), against ${fmt(baseShare, 0)}% for all months; ` +
+    `the median change in unemployment over the next year was ${sgn(med(near), 1)} points, against ${sgn(med(known), 1)}. ` +
+    `Those ${near.length} months come from only ${nearEp} separate stretch${nearEp === 1 ? '' : 'es'} of history, so the difference from the usual rate is a handful of episodes, not a statistical result. ` +
+    `The single closest month was <strong>${monthName(best.d)}</strong> (gap ${fmt(best.dist, 0)} points): after it, ${after(best)}. ` +
     `Next closest: ${picks.slice(1).map(p => `${monthName(p.d)} (${fmt(p.dist, 0)})`).join(' and ')}. ` +
-    `This describes resemblance, not cause: a close match in eight numbers is not a forecast.`;
+    `This describes resemblance, not cause.`;
 
   // ---- distance through time ----
   const series = rows.filter(r => r.dist != null && r.full).map(r => ({ date: r.d, value: r.dist }));
@@ -90,7 +103,7 @@ export async function renderAnalog({ S, data }) {
     `The gap is the root-mean-square difference over the six composite scores and the two regime axes, with one z counted as 20 points. ` +
     `Months count as a match only when every score had at least ${MIN_COVERAGE}% of its inputs by weight` +
     (anyPartial ? `; an asterisk marks a score built from fewer inputs than today's.` : '.') +
-    ` Matches are drawn from months at least two years back.`;
+    ` Matches are drawn from months at least two years back. A recession counts as beginning within 12 months if its first month falls up to one month past the anniversary, so Dec 2006 (recession from Jan 2008) counts.`;
 
   // ---- S&P 500 afterwards (market prices are optional: the row stays blank without them) ----
   try {

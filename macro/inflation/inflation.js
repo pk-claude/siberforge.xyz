@@ -8,7 +8,8 @@
 // sections with charts + tiles + interpretation, synthesis.
 
 import { computeInflationScore as shared_computeInflationScore, phaseFor as shared_phaseFor, renderMethodology as shared_renderMethodology, renderMethodology, synthesisHtml, ordinal, realWages as shared_realWages, shelterIndex, headerHtml } from '/lib/composite-scores.js';
-import { asOfLine } from '/lib/sf-kit.js';
+import { asOfLine, pctile } from '/lib/sf-kit.js';
+import { inflationVsGoal } from '/macro/state-core.js';
 
 const state = {
   series: {},
@@ -63,6 +64,99 @@ function sixMonthAnnualized(series) {
     out.push({ date: series[i].date, value: ann });
   }
   return out;
+}
+
+// n-month annualized change from a monthly index-level series.
+function annualizedN(series, n) {
+  const out = [];
+  for (let i = n; i < series.length; i++) {
+    const cur = series[i].value, prev = series[i - n].value;
+    if (!Number.isFinite(cur) || !Number.isFinite(prev) || prev <= 0) continue;
+    out.push({ date: series[i].date, value: (Math.pow(cur / prev, 12 / n) - 1) * 100 });
+  }
+  return out;
+}
+const monthLabel = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const signed = (n, d = 1) => Number.isFinite(n) ? (n > 0 ? '+' : '') + n.toFixed(d) : 'n/a';
+
+// How far the recent pace sits from the 12-month rate, in words.
+function paceWords(shortRate, yearRate) {
+  if (!Number.isFinite(shortRate) || !Number.isFinite(yearRate)) return '';
+  const d = shortRate - yearRate;
+  return d > 0.3 ? 'above' : d < -0.3 ? 'below' : 'in line with';
+}
+
+// "Anchored" has one definition on this page: the 5-year and 10-year
+// breakevens both sit inside the middle 80% (10th to 90th percentile) of
+// their own last 20 years. Above that band on either tenor reads as drifting
+// up, below it as drifting down. No fixed level is used.
+function anchorRead() {
+  const be5 = state.series.T5YIE || [], be10 = state.series.T10YIE || [];
+  if (!be5.length || !be10.length) return null;
+  const p5 = pctile(be5, 20), p10 = pctile(be10, 20);
+  if (p5 == null || p10 == null) return null;
+  const hi = Math.max(p5, p10), lo = Math.min(p5, p10);
+  const state_ = hi > 90 ? 'high' : lo < 10 ? 'low' : 'anchored';
+  return { p5, p10, state: state_,
+    words: state_ === 'anchored' ? 'anchored' : state_ === 'high' ? 'above their usual range' : 'below their usual range' };
+}
+const bandStatus = p => p == null ? '' : (p > 97 || p < 3) ? 'warn' : (p > 90 || p < 10) ? 'caution' : 'ok';
+
+// Productivity trend: annualized growth in nonfarm business output per hour
+// over the last five years (20 quarters), which smooths the quarterly noise.
+function productivityTrend() {
+  const q = (state.series.OPHNFB || []).filter(o => Number.isFinite(o.value));
+  if (q.length < 21) return null;
+  const a = q[q.length - 1], b = q[q.length - 21];
+  return { value: (Math.pow(a.value / b.value, 1 / 5) - 1) * 100, from: b.date, to: a.date };
+}
+
+// The usual wedge between core CPI and core PCE (2000-2019 average), used to
+// flag when the CPI reads oddly low against PCE.
+function cpiPceWedge() {
+  const c = state.series._coreYoy || [], p = state.series._pceYoy || [];
+  const pm = new Map(p.map(o => [o.date, o.value]));
+  const d = c.filter(o => pm.has(o.date)).map(o => ({ date: o.date, value: o.value - pm.get(o.date) }));
+  const base = d.filter(o => o.date >= '2000-01-01' && o.date <= '2019-12-31');
+  if (!base.length || !d.length) return null;
+  return { usual: base.reduce((t, o) => t + o.value, 0) / base.length, now: d[d.length - 1].value, date: d[d.length - 1].date };
+}
+
+// ---------- Bottom line ----------
+
+function renderBottomLine() {
+  const tgt = el('bottomline'); if (!tgt) return;
+  const g = inflationVsGoal(state.series);
+  if (!g) { tgt.hidden = true; return; }
+  const col = v => !Number.isFinite(v) ? '' : v >= 3 ? 'var(--red, #ef4f5a)' : v >= 2.5 ? 'var(--amber, #f7a700)' : 'var(--green, #3ecf8e)';
+  const pace3 = paceWords(g.core3, g.core12), pace6 = paceWords(g.core6, g.core12);
+  const dirText = g.dir === 'rising' ? 'the recent pace is faster than the 12-month rate, so the trend is rising'
+    : g.dir === 'easing' ? 'the recent pace is slower than the 12-month rate, so the trend is easing'
+    : 'the recent pace matches the 12-month rate, so the trend is steady';
+  const gapTxt = Math.abs(g.gap) < 0.25 ? 'close to' : `${fmt(Math.abs(g.gap), 1)} points ${g.gap > 0 ? 'above' : 'below'}`;
+  const lcpi = latestValue(state.series._coreYoy || []);
+  const w = cpiPceWedge();
+  const anc = anchorRead();
+  let p1 = `Core PCE inflation is <b>${fmt(g.core12, 1)}%</b> over 12 months, ${gapTxt} the Fed&rsquo;s 2% goal. ` +
+    `Over the last 6 months it ran at ${fmt(g.core6, 1)}% annualized and over the last 3 months at <b>${fmt(g.core3, 1)}%</b>: ${dirText}. `;
+  if (Number.isFinite(g.head12)) p1 += `Headline PCE, the measure the goal is defined on, is ${fmt(g.head12, 1)}%. `;
+  if (anc) p1 += `Market-implied expectations are ${anc.words} (5-year and 10-year breakevens at the ${ordinal(anc.p5)} and ${ordinal(anc.p10)} percentile of their own 20 years).`;
+  let p2 = '';
+  if (w && lcpi && w.now < w.usual - 0.3) {
+    p2 = `<p><b>Read CPI with care.</b> Core CPI shows ${fmt(lcpi.value, 1)}% over 12 months, ${fmt(Math.abs(w.now), 1)} points ${w.now < 0 ? 'below' : 'above'} core PCE. ` +
+      `From 2000 to 2019 core CPI averaged ${fmt(Math.abs(w.usual), 1)} points ${w.usual >= 0 ? 'above' : 'below'} core PCE, so the CPI is about ${fmt(w.usual - w.now, 1)} points lower than its usual relationship implies. ` +
+      `The likely cause is the October 2025 government shutdown: no CPI was collected that month (it is interpolated here) and some prices were carried forward, which depresses 12-month CPI rates that span the gap. ` +
+      `PCE has no such hole, so it is the cleaner read until the gap drops out of the 12-month window.</p>`;
+  }
+  const kpi = (l, v, s, c) => `<div class="sf-kpi"${c ? ` style="--kpi:${c}"` : ''}><div class="sf-kpi-l">${l}</div><div class="sf-kpi-v">${v}</div><div class="sf-kpi-s">${s}</div></div>`;
+  tgt.innerHTML = `<h2>Bottom line</h2><p>${p1}</p>${p2}
+    <div class="sf-kpis">
+      ${kpi('Core PCE, 12-month', `${fmt(g.core12, 1)}%`, `${monthLabel(g.date)} · goal 2.0%${Number.isFinite(g.chg6) ? ` · ${signed(g.chg6, 1)}pp vs 6 months ago` : ''}`, col(g.core12))}
+      ${kpi('Core PCE, 6-month', `${fmt(g.core6, 1)}%`, `annualized · ${pace6} the 12-month rate`, col(g.core6))}
+      ${kpi('Core PCE, 3-month', `${fmt(g.core3, 1)}%`, `annualized · ${pace3} the 12-month rate`, col(g.core3))}
+      ${Number.isFinite(g.head12) ? kpi('Headline PCE, 12-month', `${fmt(g.head12, 1)}%`, 'the goal is defined on this measure', col(g.head12)) : ''}
+      ${lcpi ? kpi('Core CPI, 12-month', `${fmt(lcpi.value, 1)}%`, p2 ? 'likely understated, see note' : monthLabel(lcpi.date), '') : ''}
+    </div>`;
 }
 
 // Align two monthly series by date: return [{date, a, b}].
@@ -183,10 +277,10 @@ function renderTiles(containerId, tiles) {
 async function loadSeries() {
   const start = '1990-01-01';
   const batches = [
-    ['CPIAUCSL', 'CPILFESL', 'PCEPILFE'],           // Section 1
+    ['CPIAUCSL', 'CPILFESL', 'PCEPILFE', 'PCEPI'],           // Section 1
     ['CORESTICKM159SFRBATL', 'COREFLEXCPIM159SFRBATL', 'CPIHOSSL', 'CUSR0000SAH1'],  // Section 2
     ['T5YIE', 'T10YIE', 'T5YIFR', 'MICH'],          // Section 3
-    ['CES0500000003'],                               // Section 4
+    ['CES0500000003', 'OPHNFB'],                               // Section 4
   ];
   const errors = [];
   for (const b of batches) {
@@ -206,6 +300,9 @@ async function loadSeries() {
   if (state.series.CPILFESL) state.series._coreYoy     = yoyPct(state.series.CPILFESL);
   if (state.series.PCEPILFE) state.series._pceYoy      = yoyPct(state.series.PCEPILFE);
   if (state.series.CPILFESL) state.series._core6m      = sixMonthAnnualized(state.series.CPILFESL);
+  if (state.series.PCEPI)    state.series._pceHeadYoy  = yoyPct(state.series.PCEPI);
+  if (state.series.PCEPILFE) state.series._pce3m       = annualizedN(state.series.PCEPILFE, 3);
+  if (state.series.PCEPILFE) state.series._pce6m       = annualizedN(state.series.PCEPILFE, 6);
   state.shelterIsTrue = !!(state.series.CUSR0000SAH1 && state.series.CUSR0000SAH1.length);
   state.series._shelterYoy = yoyPct(shelterIndex(state.series));
   if (state.series.CES0500000003) state.series._wageYoy = yoyPct(state.series.CES0500000003);
@@ -230,18 +327,19 @@ function renderHeadlineSection() {
   ], {
     yTitle: 'YoY (%)',
     extraPlugins: [thresholdLinePlugin([
-      { value: 2, label: '2% — Fed target', color: 'rgba(62, 207, 142, 0.7)' },
+      { value: 2, label: '2%: Fed target', color: 'rgba(62, 207, 142, 0.7)' },
     ])],
   });
 
   const lh = latestValue(h), lc = latestValue(c), lp = latestValue(p);
   const l6 = latestValue(state.series._core6m || []);
+  const p3 = latestValue(state.series._pce3m || []), p6 = latestValue(state.series._pce6m || []);
   const tiles = [
     {
       label: 'Headline CPI',
       value: lh ? `${fmt(lh.value, 1)}%` : '—',
       meta: lh ? `as of ${lh.date.slice(0, 7)}` : '',
-      threshold: 'volatile — driven by food/energy',
+      threshold: 'volatile: moves with food and energy',
       status: lh ? (Math.abs(lh.value - 2) < 0.5 ? 'ok' : Math.abs(lh.value - 2) < 1.5 ? 'caution' : 'warn') : '',
     },
     {
@@ -249,22 +347,22 @@ function renderHeadlineSection() {
       label: 'Core CPI',
       value: lc ? `${fmt(lc.value, 1)}%` : '—',
       meta: lc ? `as of ${lc.date.slice(0, 7)}` : '',
-      threshold: 'strips food/energy; market focus',
+      threshold: 'excludes food and energy; 12-month rate spans the Oct 2025 data gap',
       status: lc ? (lc.value < 2.5 ? 'ok' : lc.value < 3.5 ? 'caution' : 'warn') : '',
     },
     {
       label: 'Core PCE (Fed’s preferred gauge)',
       value: lp ? `${fmt(lp.value, 1)}%` : '—',
-      meta: lp ? `target: 2.0%` : '',
-      threshold: '&gt; 2.5% = restrictive stance justified',
+      meta: lp ? `as of ${lp.date.slice(0, 7)} · goal 2.0% (set on headline PCE)` : '',
+      threshold: (p6 && p3) ? `6-month ${fmt(p6.value, 1)}%, 3-month ${fmt(p3.value, 1)}% annualized` : '',
       status: lp ? (lp.value < 2.3 ? 'ok' : lp.value < 3.0 ? 'caution' : 'warn') : '',
     },
     {
-      label: 'Core CPI 6m annualized',
-      value: l6 ? `${fmt(l6.value, 1)}%` : '—',
-      meta: 'momentum view (strips base effects)',
-      threshold: '&lt; YoY = disinflation in progress',
-      status: (l6 && lc) ? (l6.value < lc.value - 0.3 ? 'ok' : l6.value > lc.value + 0.3 ? 'warn' : 'caution') : '',
+      label: 'Core PCE, 3-month annualized',
+      value: p3 ? `${fmt(p3.value, 1)}%` : '—',
+      meta: 'recent pace; noisier than the 12-month rate',
+      threshold: (p3 && lp) ? `${paceWords(p3.value, lp.value)} the 12-month rate of ${fmt(lp.value, 1)}%` : '',
+      status: (p3 && lp) ? (p3.value < lp.value - 0.3 ? 'ok' : p3.value > lp.value + 0.3 ? 'warn' : 'caution') : '',
     },
   ];
   renderTiles('tiles-headline', tiles);
@@ -272,15 +370,18 @@ function renderHeadlineSection() {
   let note = '<strong>Current read:</strong> ';
   if (lh && lc && lp) {
     const gap = lh.value - lc.value;
-    if (Math.abs(gap) < 0.3)   note += `Headline and core converged at ${fmt((lh.value+lc.value)/2, 1)}% — food/energy no longer a net contributor. `;
-    else if (gap > 0)          note += `Headline (${fmt(lh.value, 1)}%) running hotter than core (${fmt(lc.value, 1)}%) — energy/food pushing up total. `;
-    else                       note += `Headline (${fmt(lh.value, 1)}%) below core (${fmt(lc.value, 1)}%) — energy/food deflationary. `;
-    note += `Core PCE at ${fmt(lp.value, 1)}%, against the Fed's 2% goal for headline PCE. `;
-    if (l6) {
-      if (l6.value < lc.value - 0.3) note += `<em>6m annualized core (${fmt(l6.value, 1)}%) below YoY — disinflation trajectory intact.</em>`;
-      else if (l6.value > lc.value + 0.3) note += `<em>6m annualized core (${fmt(l6.value, 1)}%) above YoY — inflation is re-accelerating.</em>`;
-      else                                note += `6m annualized core tracking YoY — trend stable.`;
+    if (Math.abs(gap) < 0.3)   note += `Headline and core CPI are close together near ${fmt((lh.value+lc.value)/2, 1)}%, so food and energy are not adding much either way. `;
+    else if (gap > 0)          note += `Headline CPI (${fmt(lh.value, 1)}%) is running above core (${fmt(lc.value, 1)}%): food and energy are pushing the total up. `;
+    else                       note += `Headline CPI (${fmt(lh.value, 1)}%) is below core (${fmt(lc.value, 1)}%): food and energy are pulling the total down. `;
+    note += `Core PCE is ${fmt(lp.value, 1)}% over 12 months against the 2% goal. `;
+    if (p3 && p6) {
+      const w3 = paceWords(p3.value, lp.value);
+      note += `Its recent pace is ${fmt(p6.value, 1)}% over 6 months and ${fmt(p3.value, 1)}% over 3 months (annualized), ${w3} the 12-month rate` +
+        (w3 === 'above' ? ', which means inflation has been picking up, not settling. ' : w3 === 'below' ? ', which means inflation has been slowing. ' : ', which means the pace is not changing much. ');
     }
+    if (l6) note += `Core CPI over 6 months is ${fmt(l6.value, 1)}% annualized. `;
+    const w = cpiPceWedge();
+    if (w && w.now < w.usual - 0.3) note += `Core CPI sits ${fmt(w.usual - w.now, 1)} points lower against core PCE than usual, most likely because of the October 2025 data gap, so the PCE figures are the better guide.`;
   }
   el('note-headline').innerHTML = note;
 }
@@ -302,7 +403,7 @@ function renderStickySection() {
   ], {
     yTitle: 'YoY (%)',
     extraPlugins: [thresholdLinePlugin([
-      { value: 2, label: '2% — target', color: 'rgba(62, 207, 142, 0.6)' },
+      { value: 2, label: '2%: target', color: 'rgba(62, 207, 142, 0.6)' },
     ])],
   });
 
@@ -340,9 +441,9 @@ function renderStickySection() {
   let note = '<strong>Current read:</strong> ';
   if (ls && lf) {
     const diff = ls.value - lf.value;
-    if (diff > 2)      note += `Sticky (${fmt(ls.value, 1)}%) materially above flexible (${fmt(lf.value, 1)}%) — the pressure is in slow-moving services and shelter prices, which respond slowly to policy. `;
-    else if (diff > 0) note += `Sticky (${fmt(ls.value, 1)}%) moderately above flexible (${fmt(lf.value, 1)}%) — slow-moving prices are rising faster than fast-moving ones. `;
-    else               note += `Flexible (${fmt(lf.value, 1)}%) above sticky (${fmt(ls.value, 1)}%) — the pressure is in fast-moving goods and energy prices, which tend to reverse. `;
+    if (diff > 2)      note += `Sticky (${fmt(ls.value, 1)}%) materially above flexible (${fmt(lf.value, 1)}%): the pressure is in slow-moving services and shelter prices, which respond slowly to policy. `;
+    else if (diff > 0) note += `Sticky (${fmt(ls.value, 1)}%) moderately above flexible (${fmt(lf.value, 1)}%): slow-moving prices are rising faster than fast-moving ones. `;
+    else               note += `Flexible (${fmt(lf.value, 1)}%) above sticky (${fmt(ls.value, 1)}%): the pressure is in fast-moving goods and energy prices, which tend to reverse. `;
     const shAvg = avg1519(shelter);
     if (lsh && shAvg != null) note += `${state.shelterIsTrue ? 'Shelter' : 'Housing'} inflation is ${fmt(lsh.value, 1)}%, ${lsh.value - shAvg > 1 ? 'well above' : lsh.value - shAvg > 0.3 ? 'above' : lsh.value - shAvg > -0.3 ? 'close to' : 'below'} its 2015–19 average of ${fmt(shAvg, 1)}%.`;
   } else {
@@ -371,52 +472,62 @@ function renderExpectationsSection() {
   ], {
     yTitle: 'expected inflation (%)',
     extraPlugins: [thresholdLinePlugin([
-      { value: 2, label: '2% — Fed target', color: 'rgba(62, 207, 142, 0.6)' },
+      { value: 2, label: '2%: Fed target', color: 'rgba(62, 207, 142, 0.6)' },
     ])],
   });
 
   const l5 = latestValue(be5), l10 = latestValue(be10), lf = latestValue(fwd), lm = latestValue(mich);
-  const anchored = lf && Math.abs(lf.value - 2.3) < 0.4; // 5y5y typically sits near 2.3% when anchored
+  const anc = anchorRead();
+  const pF = fwd.length ? pctile(fwd, 20) : null, pM = mich.length ? pctile(mich, 20) : null;
+  const pTxt = p => p == null ? '' : `${ordinal(p)} percentile of its own 20 years`;
 
   const tiles = [
     {
       metric: 'T5YIE',
       label: '5Y Breakeven',
       value: l5 ? `${fmt(l5.value, 2)}%` : '—',
-      meta: 'expected avg inflation, next 5yr',
-      threshold: 'includes short-term base effects',
-      status: l5 ? (Math.abs(l5.value - 2.3) < 0.3 ? 'ok' : Math.abs(l5.value - 2.3) < 0.6 ? 'caution' : 'warn') : '',
+      meta: 'market-implied average CPI inflation, next 5 years',
+      threshold: anc ? pTxt(anc.p5) : '',
+      status: anc ? bandStatus(anc.p5) : '',
+    },
+    {
+      label: '10Y Breakeven',
+      value: l10 ? `${fmt(l10.value, 2)}%` : '—',
+      meta: 'market-implied average CPI inflation, next 10 years',
+      threshold: anc ? pTxt(anc.p10) : '',
+      status: anc ? bandStatus(anc.p10) : '',
     },
     {
       metric: 'T5YIFR',
       label: '5y5y Forward',
       value: lf ? `${fmt(lf.value, 2)}%` : '—',
-      meta: 'years 5-10 — Fed-watched',
-      threshold: 'anchored ≈ 2.2–2.5%; drift &gt; 2.7% = loss of credibility',
-      status: lf ? (Math.abs(lf.value - 2.3) < 0.3 ? 'ok' : Math.abs(lf.value - 2.3) < 0.6 ? 'caution' : 'warn') : '',
+      meta: 'years 5 to 10, implied by the two breakevens',
+      threshold: pTxt(pF),
+      status: bandStatus(pF),
     },
     {
       metric: 'MICH',
       label: 'UMich 1y Expectation',
       value: lm ? `${fmt(lm.value, 1)}%` : '—',
-      meta: 'consumer survey · noisy',
-      threshold: 'tracks grocery/gas prices as much as policy',
-      status: lm ? (lm.value < 3.5 ? 'ok' : lm.value < 4.5 ? 'caution' : 'warn') : '',
+      meta: 'consumer survey; noisy, tracks grocery and gas prices',
+      threshold: pTxt(pM),
+      status: bandStatus(pM),
     },
   ];
   renderTiles('tiles-expectations', tiles);
 
   let note = '<strong>Current read:</strong> ';
-  if (lf) {
-    if (anchored)                    note += `5y5y forward at ${fmt(lf.value, 2)}% — long-run expectations <strong>anchored</strong> near the Fed's 2% target. Policy credibility intact. `;
-    else if (lf.value > 2.7)         note += `5y5y forward at ${fmt(lf.value, 2)}% — <strong>unanchored</strong>; market pricing a structurally higher inflation regime through the next decade. This is the nightmare scenario for the Fed. `;
-    else if (lf.value < 1.7)         note += `5y5y forward at ${fmt(lf.value, 2)}% — deflation / secular-stagnation pricing. Not the current regime concern. `;
-    else                              note += `5y5y forward at ${fmt(lf.value, 2)}% — within range but softer than typical anchored readings. `;
+  if (anc && l5 && l10) {
+    note += `The 5-year breakeven is ${fmt(l5.value, 2)}% (${ordinal(anc.p5)} percentile of its own 20 years) and the 10-year is ${fmt(l10.value, 2)}% (${ordinal(anc.p10)} percentile). `;
+    note += anc.state === 'anchored'
+      ? `Both sit inside the middle 80% of their 20-year range, which is this page&rsquo;s definition of <strong>anchored</strong>. `
+      : anc.state === 'high'
+        ? `At least one sits above the 90th percentile of its 20-year range, so by this page&rsquo;s definition expectations are <strong>above their usual range</strong>. `
+        : `At least one sits below the 10th percentile of its 20-year range, so by this page&rsquo;s definition expectations are <strong>below their usual range</strong>. `;
+    const g = inflationVsGoal(state.series);
+    if (g && l5.value < g.core12 - 0.5) note += `Markets price inflation over the next five years ${fmt(g.core12 - l5.value, 1)} points below today&rsquo;s core PCE rate: they expect the current pace to fade. Breakevens are a market price that includes risk and liquidity premiums, not a forecast. `;
   }
-  if (lm) {
-    if (lm.value > 4.5)              note += `UMich 1y consumer expectation at ${fmt(lm.value, 1)}% — consumer perception well above market pricing. Historically consumer expectations are noisier but DO matter for wage negotiations.`;
-    else                              note += `UMich 1y at ${fmt(lm.value, 1)}%.`;
-  }
+  if (lm) note += `Consumers in the UMich survey expect ${fmt(lm.value, 1)}% over the next year${pM != null ? ` (${ordinal(pM)} percentile of 20 years)` : ''}.`;
   el('note-expectations').innerHTML = note;
 }
 
@@ -426,6 +537,14 @@ function renderWagesSection() {
   const wage = state.series._wageYoy   || [];
   const real = state.series._realWages || [];
 
+  // Wage growth consistent with 2% inflation = 2% plus productivity growth,
+  // assuming labor's share of income stays constant. The productivity trend
+  // is measured (5-year annualized output per hour), not assumed.
+  const prod = productivityTrend();
+  const neutralWage = prod ? 2 + prod.value : null;
+  const lines = [{ value: 0, label: '0%: real wages flat', color: 'rgba(138, 148, 163, 0.6)' }];
+  if (neutralWage != null) lines.push({ value: neutralWage, label: `${fmt(neutralWage, 1)}%: 2% inflation plus ${fmt(prod.value, 1)}% productivity trend`, color: 'rgba(62, 207, 142, 0.5)' });
+
   timeSeriesChart(el('chart-wages'), [
     { label: 'Avg Hourly Earnings (YoY)', data: wage.map(o => ({ x: o.date, y: o.value })),
       borderColor: '#f7a700', backgroundColor: 'rgba(247, 167, 0, 0.10)', borderWidth: 1.8, pointRadius: 0, fill: true, tension: 0.1 },
@@ -433,43 +552,51 @@ function renderWagesSection() {
       borderColor: '#3ecf8e', borderWidth: 1.6, pointRadius: 0, fill: false, tension: 0.1 },
   ], {
     yTitle: 'YoY (%)',
-    extraPlugins: [thresholdLinePlugin([
-      { value: 0, label: '0% — real-wage breakeven', color: 'rgba(138, 148, 163, 0.6)' },
-      { value: 3.5, label: '3.5% — roughly 2% inflation plus trend productivity', color: 'rgba(62, 207, 142, 0.5)' },
-    ])],
+    extraPlugins: [thresholdLinePlugin(lines)],
   });
 
   const lw = latestValue(wage), lr = latestValue(real);
+  const net = lw && prod ? lw.value - prod.value : null;   // wage growth net of productivity
   const tiles = [
     {
       metric: 'AHE_YOY',
       label: 'Nominal wage growth (AHE)',
       value: lw ? `${fmt(lw.value, 1)}%` : '—',
       meta: 'private sector YoY',
-      threshold: 'about 3.5% is consistent with 2% inflation at trend productivity',
-      status: lw ? (lw.value < 3.5 ? 'ok' : lw.value < 4.5 ? 'caution' : 'warn') : '',
+      threshold: neutralWage != null ? `${fmt(neutralWage, 1)}% would match 2% inflation at the current productivity trend` : '',
+      status: (lw && neutralWage != null) ? (lw.value < neutralWage + 0.25 ? 'ok' : lw.value < neutralWage + 1 ? 'caution' : 'warn') : '',
+    },
+    {
+      label: 'Wage growth minus productivity',
+      value: net != null ? `${fmt(net, 1)}%` : '—',
+      meta: prod ? `productivity trend ${fmt(prod.value, 1)}% a year (output per hour, 5 years to ${prod.to.slice(0, 7)})` : 'productivity data unavailable',
+      threshold: 'compare with the 2% goal; assumes labor’s share of income is steady',
+      status: net != null ? (net < 2.25 ? 'ok' : net < 3 ? 'caution' : 'warn') : '',
     },
     {
       metric: 'REAL_WAGES',
       label: 'Real wages',
       value: lr ? `${lr.value >= 0 ? '+' : ''}${fmt(lr.value, 1)}%` : '—',
       meta: 'hourly earnings YoY − CPI YoY',
-      threshold: '&gt; 0% = purchasing power rising',
+      threshold: 'above 0% = pay rising faster than prices (CPI-based, see data-gap note)',
       status: lr ? (lr.value > 0.5 ? 'ok' : lr.value > -0.5 ? 'caution' : 'warn') : '',
     },
   ];
   renderTiles('tiles-wages', tiles);
 
   let note = '<strong>Current read:</strong> ';
-  if (lw) {
-    if (lw.value > 4.5)          note += `Wage growth at ${fmt(lw.value, 1)}% — faster than is consistent with 2% inflation unless productivity accelerates. `;
-    else if (lw.value > 3.5)     note += `Wage growth at ${fmt(lw.value, 1)}% — a little above the roughly 3.5% consistent with 2% inflation at trend productivity. `;
-    else                         note += `Wage growth at ${fmt(lw.value, 1)}% — consistent with 2% inflation at trend productivity. `;
+  if (lw && net != null) {
+    note += `Hourly earnings are growing ${fmt(lw.value, 1)}% a year and output per hour has trended up ${fmt(prod.value, 1)}% a year over the last five years, so labor cost per unit of output is rising about ${fmt(net, 1)}%. `;
+    note += net > 2.5 ? `That is above the 2% goal: wages are adding to price pressure. `
+      : net < 1.5 ? `That is below the 2% goal: wages are not a source of price pressure. `
+      : `That is close to the 2% goal: wages are roughly neutral for inflation. `;
+    note += `This rule assumes labor&rsquo;s share of income is steady, and the productivity trend moves when the window changes. `;
+  } else if (lw) {
+    note += `Hourly earnings are growing ${fmt(lw.value, 1)}% a year. Productivity data is unavailable, so the comparison with the 2% goal is not shown. `;
   }
   if (lr) {
-    if (lr.value > 1)            note += `<em>Real wages positive (${lr.value >= 0 ? '+' : ''}${fmt(lr.value, 1)}%)</em>: pay is outpacing prices.`;
-    else if (lr.value > 0)       note += `Real wages modestly positive (${lr.value >= 0 ? '+' : ''}${fmt(lr.value, 1)}%).`;
-    else                         note += `<em>Real wages negative (${fmt(lr.value, 1)}%)</em>: prices are outpacing pay.`;
+    if (lr.value > 0)            note += `Real wages are positive (${lr.value >= 0 ? '+' : ''}${fmt(lr.value, 1)}%): pay is outpacing CPI prices.`;
+    else                         note += `Real wages are negative (${fmt(lr.value, 1)}%): CPI prices are outpacing pay.`;
   }
   el('note-wages').innerHTML = note;
 }
@@ -507,7 +634,7 @@ function renderPersistenceScore() {
         <div class="cs-score-label">INFLATION PERSISTENCE SCORE</div>
         <div class="cs-score-value">${score.toFixed(0)}<span class="cs-score-scale">/100</span></div>
         <div class="cs-score-phase" style="color:${color}">${phase}</div>
-        <div class="cs-score-desc">0 = disinflation momentum (transitory forces dominate); 100 = entrenched inflation (structural drivers dominate).</div>
+        <div class="cs-score-desc">Each input ranked against its own last 20 years. 0 = every input at its 20-year low; 100 = every input at its 20-year high.</div>
       </div>
       <div class="cs-signals">
         <div class="cs-signals-title">Component readings</div>
@@ -546,6 +673,7 @@ async function main() {
     setStatus('stale', 'Loading inflation data…');
     await Promise.all([loadRecessionRanges(), loadSeries()]);
 
+    renderBottomLine();
     renderPersistenceScore();
     renderHeadlineSection();
     renderStickySection();
@@ -553,7 +681,7 @@ async function main() {
     renderWagesSection();
     renderSynthesis();
 
-    el('last-updated').textContent = `Fetched ${new Date().toLocaleString()} \u2014 series carry their own observation dates`;
+    el('last-updated').textContent = `Fetched ${new Date().toLocaleString()}. Series carry their own observation dates.`;
     // Shared page header: one computed line and the data dates.
     { const v = document.getElementById('verdict'); if (v) v.innerHTML = headerHtml('inflation', state.series); }
     asOfLine('asof', state.series);
@@ -580,7 +708,7 @@ import('/lib/csv-export.js').then(({ seriesToCSV }) => {
         series.push({ id, label: id, observations: obs });
       }
     }
-    if (!series.length) { alert('No data loaded yet — wait for the page to finish loading.'); return; }
+    if (!series.length) { alert('No data loaded yet: wait for the page to finish loading.'); return; }
     seriesToCSV('siberforge-inflation.csv', series);
   };
 }).catch(err => console.warn('export hook load failed:', err));

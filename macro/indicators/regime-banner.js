@@ -5,7 +5,7 @@
 // z-window. Runs once at page load. The banner links to /macro/regime/ for the
 // full regime trajectory + sector-returns view.
 
-import { buildRegimeMap, smoothCurrentRegime, REGIMES } from '/macro/regime/regimes.js';
+import { buildRegimeMap, regimeCall, REGIMES } from '/macro/regime/regimes.js';
 
 async function fetchRaw(id, start) {
   const res = await fetch(`/api/fred?series=${id}&start=${start}`);
@@ -35,13 +35,13 @@ export async function renderRegimeBanner(targetSelector = '.eyebrow') {
       fetchRaw('RRSFS',    start),
     ]);
     const regimeMap = buildRegimeMap({ cpi, indpro, payems, rrsfs });
-    const smoothed = smoothCurrentRegime(regimeMap, 3);
+    const smoothed = regimeCall(regimeMap, 3);
     if (!smoothed) {
       banner.classList.remove('loading');
       banner.innerHTML = '<span class="rbp-label">Regime</span> <span class="rbp-name">unavailable</span>';
       return;
     }
-    const meta = REGIMES[smoothed.regime];
+    const meta = smoothed.regime ? REGIMES[smoothed.regime] : { label: 'No clear regime', color: '#8a94a3' };
     banner.classList.remove('loading');
     banner.style.setProperty('--rbp-color', meta.color);
     banner.innerHTML = `

@@ -46,6 +46,19 @@ function yoyPct(series) {
   }
   return out;
 }
+// Year-over-year change of the 3-month average. Starts, permits, completions
+// and new home sales have monthly sampling errors of 10% or more, so a single
+// month against a single month a year earlier is mostly noise.
+function yoyPct3(series) {
+  const out = [];
+  for (let i = 14; i < series.length; i++) {
+    const cur = (series[i].value + series[i - 1].value + series[i - 2].value) / 3;
+    const prev = (series[i - 12].value + series[i - 13].value + series[i - 14].value) / 3;
+    if (!Number.isFinite(cur) || !Number.isFinite(prev) || prev <= 0) continue;
+    out.push({ date: series[i].date, value: (cur / prev - 1) * 100 });
+  }
+  return out;
+}
 function normalizeSeries(closes, baseDate) {
   if (!closes || !closes.length) return [];
   const idx = closes.findIndex(o => o.date >= baseDate);
@@ -161,7 +174,7 @@ async function loadAllData() {
     ['HOUST', 'HOUST1F', 'HOUST5F', 'PERMIT'],          // pipeline 1
     ['COMPUTSA', 'HSN1F', 'EXHOSLUSM495S'],              // pipeline 2
     ['HOSSUPUSM673N', 'MSACSR', 'CSUSHPISA', 'MSPUS', 'RRVRUSQ156N'],    // inventory + prices
-    ['MORTGAGE30US', 'MORTGAGE15US', 'MEHOINUSA646N', 'MEHOINUSA672N', 'CPIAUCSL'],  // affordability
+    ['MORTGAGE30US', 'MORTGAGE15US', 'MEHOINUSA646N', 'MEHOINUSA672N', 'CPIAUCSL', 'CES0500000003'],  // affordability
     ['DRSFRMACBS', 'USCONS', 'WPU081', 'CUUR0000SEHA', 'PRRESCONS'],  // stress + construction + materials
   ];
   const errors = [];
@@ -190,8 +203,9 @@ async function loadAllData() {
   const yoyOf = ['HOUST', 'HOUST1F', 'HOUST5F', 'PERMIT', 'COMPUTSA', 'HSN1F',
                  'EXHOSLUSM495S', 'CSUSHPISA', 'WPU081', 'USCONS',
                  'PRRESCONS', 'CUUR0000SEHA'];
+  const noisy = new Set(['HOUST', 'HOUST1F', 'HOUST5F', 'PERMIT', 'COMPUTSA', 'HSN1F']);
   for (const id of yoyOf) {
-    if (state.series[id]) state.series[`_${id}Yoy`] = yoyPct(state.series[id]);
+    if (state.series[id]) state.series[`_${id}Yoy`] = (noisy.has(id) ? yoyPct3 : yoyPct)(state.series[id]);
   }
 }
 
@@ -209,15 +223,16 @@ function renderPipeline() {
       tension: 0.1, borderDash: opts.dash || [],
     });
   }
-  add('PERMIT',         'Permits YoY',          '#5a9cff', { bw: 1.5 });
-  add('HOUST1F',        'Starts: SF YoY',       '#f7a700', { bw: 1.8, fill: false });
-  add('HOUST5F',        'Starts: MF YoY',       '#a855f7', { bw: 1.2, dash: [3,3] });
-  add('COMPUTSA',       'Completions YoY',      '#3ecf8e', { bw: 1.3 });
-  add('HSN1F',          'New Sales YoY',        '#ef4f5a', { bw: 1.3 });
-  add('EXHOSLUSM495S',  'Existing Sales YoY',   '#8a94a3', { bw: 1.0, dash: [2,2] });
+  add('PERMIT',         'Permits (all units)',  '#5a9cff', { bw: 1.5 });
+  add('HOUST',          'Starts (all units)',   '#22d3ee', { bw: 1.5 });
+  add('HOUST1F',        'Starts: single-family',      '#f7a700', { bw: 1.8, fill: false });
+  add('HOUST5F',        'Starts: multifamily',      '#a855f7', { bw: 1.2, dash: [3,3] });
+  add('COMPUTSA',       'Completions',     '#3ecf8e', { bw: 1.3 });
+  add('HSN1F',          'New home sales',       '#ef4f5a', { bw: 1.3 });
+  add('EXHOSLUSM495S',  'Existing sales (1 month)',  '#8a94a3', { bw: 1.0, dash: [2,2] });
 
   timeSeriesChart(el('chart-pipeline'), ds, {
-    yTitle: 'YoY (%)',
+    yTitle: 'YoY of 3-month average (%)',
     extraPlugins: [thresholdLinePlugin([{ value: 0, label: '0% YoY', color: 'rgba(138, 148, 163, 0.5)' }])],
   });
 
@@ -229,38 +244,46 @@ function renderPipeline() {
   const lns = latestValue(state.series._HSN1FYoy || []);
   const les = latestValue(state.series._EXHOSLUSM495SYoy || []);
 
+  // Share of home sales that are resales vs new builds, from the latest month both report.
+  const exL = latestValue(state.series.EXHOSLUSM495S || []), nsL = latestValue(state.series.HSN1F || []);
+  const exUnits = exL ? (exL.value > 100000 ? exL.value / 1000 : exL.value) : null; // thousands, annual rate
+  const exShare = exUnits && nsL && nsL.value > 0 ? Math.round(exUnits / (exUnits + nsL.value) * 100) : null;
+  const sgnPct = o => `${o.value >= 0 ? '+' : ''}${fmt(o.value, 1)}%`;
+
   const tiles = [
     { metric: 'PERMIT', label: 'Permits YoY', value: lp ? `${lp.value >= 0 ? '+' : ''}${fmt(lp.value, 1)}%` : '—',
-      meta: 'leads starts by 1-2mo', threshold: 'falling permits = cycle rollover',
+      meta: 'all units · 3-mo avg · leads starts by 1-2mo', threshold: 'falling permits usually mean fewer starts ahead',
       status: lp ? (lp.value > 5 ? 'ok' : lp.value > -5 ? 'caution' : 'warn') : '' },
     { metric: 'HOUST1F', label: 'SF Starts YoY', value: lh1 ? `${lh1.value >= 0 ? '+' : ''}${fmt(lh1.value, 1)}%` : '—',
-      meta: 'cleanest cyclical signal', threshold: 'tracks owner-occupier demand',
+      meta: 'single-family · 3-mo avg', threshold: 'tracks owner-occupier demand',
       status: lh1 ? (lh1.value > 0 ? 'ok' : lh1.value > -10 ? 'caution' : 'warn') : '' },
     { metric: 'HOUST5F', label: 'MF Starts YoY', value: lh5 ? `${lh5.value >= 0 ? '+' : ''}${fmt(lh5.value, 1)}%` : '—',
-      meta: 'driven by rents + cap rates', threshold: 'separate cycle from SF',
+      meta: 'multifamily · 3-mo avg · very volatile', threshold: 'driven by rents and financing costs',
       status: lh5 ? (lh5.value > -15 ? 'ok' : lh5.value > -30 ? 'caution' : 'warn') : '' },
     { metric: 'COMPUTSA', label: 'Completions YoY', value: lc ? `${lc.value >= 0 ? '+' : ''}${fmt(lc.value, 1)}%` : '—',
-      meta: 'lags starts ~9mo · supply hitting market', threshold: 'rising completions = inventory pressure',
+      meta: '3-mo avg · lags starts by 7-9mo for houses, longer for apartments', threshold: 'rising completions add supply',
       status: lc ? (lc.value > 0 && lc.value < 10 ? 'ok' : Math.abs(lc.value) > 15 ? 'warn' : 'caution') : '' },
     { metric: 'HSN1F', label: 'New Home Sales YoY', value: lns ? `${lns.value >= 0 ? '+' : ''}${fmt(lns.value, 1)}%` : '—',
-      meta: 'volatile but pure builder-demand signal', threshold: '~10% of total volume',
+      meta: '3-mo avg · builder demand', threshold: exShare != null ? `about ${100 - exShare}% of home sales` : 'the smaller part of home sales',
       status: lns ? (lns.value > 0 ? 'ok' : lns.value > -15 ? 'caution' : 'warn') : '' },
     { metric: 'EXHOSLUSM495S', label: 'Existing Sales YoY', value: les ? `${les.value >= 0 ? '+' : ''}${fmt(les.value, 1)}%` : '—',
-      meta: '~90% of volume · resale market', threshold: 'rate-lock dynamics dominate',
+      meta: (exShare != null ? `about ${exShare}% of home sales · ` : '') + 'single month, about one year of history', threshold: 'held down by owners keeping low-rate mortgages',
       status: les ? (les.value > 0 ? 'ok' : les.value > -10 ? 'caution' : 'warn') : '' },
   ];
   renderTiles('tiles-pipeline', tiles);
 
   let note = '<strong>Pipeline read:</strong> ';
-  if (lp && lh1) {
-    if (lp.value > lh1.value + 3)      note += `Permits (${lp.value >= 0 ? '+' : ''}${fmt(lp.value, 1)}%) running ahead of SF starts (${lh1.value >= 0 ? '+' : ''}${fmt(lh1.value, 1)}%) — pipeline filling. `;
-    else if (lp.value < lh1.value - 3) note += `Permits (${lp.value >= 0 ? '+' : ''}${fmt(lp.value, 1)}%) lagging SF starts (${lh1.value >= 0 ? '+' : ''}${fmt(lh1.value, 1)}%) — <em>permits usually lead starts by a month or two</em>. `;
-    else                                 note += `Permits (${lp.value >= 0 ? '+' : ''}${fmt(lp.value, 1)}%) and SF starts (${lh1.value >= 0 ? '+' : ''}${fmt(lh1.value, 1)}%) tracking together. `;
+  // Like with like: total permits against total starts, both as 3-month averages.
+  if (lp && lh) {
+    if (lp.value > lh.value + 3)      note += `Permits (${sgnPct(lp)}) are running ahead of starts (${sgnPct(lh)}), both for all units on a 3-month average: the pipeline is filling. `;
+    else if (lp.value < lh.value - 3) note += `Permits (${sgnPct(lp)}) are running behind starts (${sgnPct(lh)}), both for all units on a 3-month average. <em>Permits usually lead starts by a month or two</em>, so starts are likely to slow. `;
+    else                              note += `Permits (${sgnPct(lp)}) and starts (${sgnPct(lh)}) are moving together (all units, 3-month averages). `;
+    if (lh1) note += `Single-family starts are ${sgnPct(lh1)}. `;
   }
   if (lc && lns) {
-    if (lc.value > 5 && lns.value < 0) note += `<em>Completions accelerating into a soft sales market — supply pressure building.</em>`;
-    else if (lc.value < 0 && lns.value > 0) note += `<em>Completions falling into firm demand — supports prices.</em>`;
-    else                                     note += `Completions/sales balance neutral.`;
+    if (lc.value > 5 && lns.value < 0) note += `<em>Completions are rising while new home sales fall: supply pressure is building.</em>`;
+    else if (lc.value < 0 && lns.value > 0) note += `<em>Completions are falling while new home sales rise, which supports prices.</em>`;
+    else                                     note += `Completions (${sgnPct(lc)}) and new home sales (${sgnPct(lns)}) show no clear supply squeeze or glut.`;
   }
   el('note-pipeline').innerHTML = note;
 }
@@ -364,6 +387,27 @@ function renderAffordability() {
     income = real.map(o => { const c = cpi(o.date.slice(0, 4)); return c && base ? { date: o.date, value: o.value * c / base } : null; }).filter(Boolean);
   }
 
+  // The Census figure is annual and arrives each September for the prior year.
+  // Assumption for the months after it: household income has grown in line with
+  // average hourly earnings since that year's average. Without this the ratio
+  // uses an income figure up to two years old and overstates the burden.
+  const ahe = state.series.CES0500000003 || [];
+  let incomeNow = null, incomeNowNote = '';
+  if (income.length && ahe.length) {
+    const li = income[income.length - 1], yr = li.date.slice(0, 4);
+    const inYr = ahe.filter(o => o.date.slice(0, 4) === yr);
+    const la = ahe[ahe.length - 1];
+    if (inYr.length >= 6 && la.date.slice(0, 4) > yr) {
+      const base = inYr.reduce((a, o) => a + o.value, 0) / inYr.length;
+      incomeNow = { date: la.date, value: li.value * la.value / base };
+      incomeNowNote = `${yr} Census figure, grown with average hourly earnings (+${fmt((la.value / base - 1) * 100, 1)}%)`;
+    }
+  }
+  const aheByMo = new Map(ahe.map(o => [o.date.slice(0, 7), o.value]));
+  const aheYearAvg = y => { const a = ahe.filter(o => o.date.slice(0, 4) === y); return a.length >= 6 ? a.reduce((s, o) => s + o.value, 0) / a.length : null; };
+  const lastIncomeYear = income.length ? income[income.length - 1].date.slice(0, 4) : null;
+  const lastIncomeAhe = lastIncomeYear ? aheYearAvg(lastIncomeYear) : null;
+
   // Compute "monthly payment as % of monthly income" series.
   // Aligns: monthly mortgage rate (latest of month) × quarterly median price (forward-filled)
   //         ÷ annual median income (forward-filled, /12 for monthly)
@@ -398,10 +442,17 @@ function renderAffordability() {
         }
       }
       if (currentPrice == null || currentIncome == null) continue;
+      // After the last Census year, extend income with hourly earnings growth.
+      let inc = currentIncome;
+      if (lastIncomeYear && yr > lastIncomeYear && lastIncomeAhe) {
+        let a = aheByMo.get(ym);
+        if (a == null && ahe.length) a = ahe[ahe.length - 1].value;
+        if (a) inc = incomeByYear.get(lastIncomeYear) * a / lastIncomeAhe;
+      }
       const rate = rateByMo.get(ym);
       const loanAmt = currentPrice * 0.80;
       const monthlyPI = loanAmt * pAndIMultiplier(rate);
-      const monthlyIncome = currentIncome / 12;
+      const monthlyIncome = inc / 12;
       const ratio = (monthlyPI / monthlyIncome) * 100;
       paymentRatio.push({ date: ym + '-15', value: ratio });
     }
@@ -441,12 +492,12 @@ function renderAffordability() {
       meta: 'Census · quarterly · new houses sold',
       threshold: 'pair with rate for affordability check',
       status: '' },
-    { label: 'Median household income', value: linc ? `$${(linc.value / 1000).toFixed(0)}K` : '—',
-      meta: linc ? `Census · annual · ${linc.date.slice(0, 4)}, current dollars` : 'Census · annual',
-      threshold: 'denominator of any affordability ratio',
+    { label: 'Median household income', value: (incomeNow || linc) ? `$${((incomeNow || linc).value / 1000).toFixed(0)}K` : '—',
+      meta: incomeNow ? `estimate · ${incomeNowNote}` : linc ? `Census · annual · ${linc.date.slice(0, 4)}, current dollars` : 'Census · annual',
+      threshold: linc ? `last Census figure: $${(linc.value / 1000).toFixed(0)}K for ${linc.date.slice(0, 4)}, not adjusted for inflation` : 'denominator of the affordability ratio',
       status: '' },
     { label: 'Monthly P&I / Income', value: lpr ? `${fmt(lpr.value, 1)}%` : '—',
-      meta: 'new-home median price · 20% down · 30Y fixed',
+      meta: 'new-home median price · 20% down · 30Y fixed · income not adjusted for inflation',
       threshold: 'principal and interest only; taxes and insurance add to it',
       status: lpr ? (lpr.value < 25 ? 'ok' : lpr.value < 32 ? 'caution' : 'warn') : '' },
     { label: '30Y - 15Y spread', value: l30 && l15 ? `${fmt(l30.value - l15.value, 2)}pp` : '—',
@@ -458,10 +509,16 @@ function renderAffordability() {
 
   let note = '<strong>Affordability read:</strong> ';
   if (lpr) {
-    if (lpr.value > 32)       note += `Monthly P&I at ${fmt(lpr.value, 1)}% of income — <em>well above</em> the 28% front-end rule of thumb lenders use, before taxes and insurance.`;
-    else if (lpr.value > 28)  note += `Monthly P&I at ${fmt(lpr.value, 1)}% of income — above the 28% front-end rule of thumb lenders use, before taxes and insurance.`;
-    else if (lpr.value > 22)  note += `Monthly P&I at ${fmt(lpr.value, 1)}% of income — under the 28% front-end rule of thumb lenders use.`;
-    else                      note += `Monthly P&I at ${fmt(lpr.value, 1)}% of income — comfortably under the 28% front-end rule of thumb lenders use.`;
+    if (lpr.value > 32)       note += `Monthly P&I at ${fmt(lpr.value, 1)}% of income, <em>well above</em> the 28% front-end rule of thumb lenders use, before taxes and insurance.`;
+    else if (lpr.value > 28)  note += `Monthly P&I at ${fmt(lpr.value, 1)}% of income, above the 28% front-end rule of thumb lenders use, before taxes and insurance.`;
+    else if (lpr.value > 22)  note += `Monthly P&I at ${fmt(lpr.value, 1)}% of income, under the 28% front-end rule of thumb lenders use.`;
+    else                      note += `Monthly P&I at ${fmt(lpr.value, 1)}% of income, comfortably under the 28% front-end rule of thumb lenders use.`;
+    const hist = paymentRatio.filter(o => o.date >= '1984-01-01');
+    if (hist.length > 120) {
+      const avg = hist.reduce((a, o) => a + o.value, 0) / hist.length;
+      note += ` The average since ${hist[0].date.slice(0, 4)} is ${fmt(avg, 1)}%.`;
+    }
+    if (incomeNow) note += ` Income is the ${incomeNowNote}; with the unadjusted Census figure the ratio would be about ${fmt(lpr.value * incomeNow.value / linc.value, 1)}%.`;
   }
   el('note-affordability').innerHTML = note;
 }

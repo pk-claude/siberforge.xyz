@@ -30,15 +30,15 @@ export async function cardSvg(state) {
   const [l1, l2] = h.sub.split(', ');
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const facts = [
-    state.scores.cycle ? [`${state.scores.cycle.score}/100`, 'recession risk', state.scores.cycle.phase.toLowerCase()] : null,
+    state.inflation ? [`${state.inflation.core12.toFixed(1)}%`, 'core PCE inflation', `goal 2%, ${state.inflation.dir || 'steady'}`] : null,
+    state.scores.cycle ? [`${state.scores.cycle.score}/100`, 'cycle risk', state.scores.cycle.phase.toLowerCase()] : null,
     state.recession.curveOdds != null ? [`${Math.round(state.recession.curveOdds)}%`, 'curve-model odds', '12 months ahead'] : null,
-    state.scores.inflation ? [`${state.scores.inflation.score}/100`, 'inflation persistence', state.scores.inflation.phase.toLowerCase()] : null,
     state.policy.realFF != null ? [`${sgn(state.policy.realFF, 1)}%`, 'real fed funds', state.policy.stance] : null,
   ].filter(Boolean);
   const quad = quadrantSvg(state.trail.map(p => ({ ym: p.ym, g: p.g, i: p.i, r: p.r })), {
-    size: 470, call: h.regime, font: 'Inter', palette: { text: C.text, muted: C.muted, line: C.line, panel: C.panel },
+    size: 470, call: h.regime, band: 0.25, avg: state.call ? { g: state.call.g, i: state.call.i } : null, font: 'Inter', palette: { text: C.text, muted: C.muted, line: C.line, panel: C.panel },
   });
-  const titleSize = h.title.length > 11 ? 92 : 108;
+  const titleSize = h.title.length > 13 ? 70 : h.title.length > 11 ? 92 : 108;
   const chipW = 60 + (h.conviction.length + 11) * 11.2;
   const fx = i => 64 + i * 152;
 

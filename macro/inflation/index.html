@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/lib/depth.css" />
 <script defer src="/lib/depth.js"></script>
 </head>
-<body data-section="macro" data-page="inflation" data-page-sub="Inflation" data-page-status-text="Initializing…" data-page-download="true">
+<body data-section="macro" data-page="inflation" data-chart-range="10Y" data-page-sub="Inflation" data-page-status-text="Initializing…" data-page-download="true">
 <main class="sf-page">
 <header class="sf-page-head">
   <div class="sf-eyebrow">Macro &middot; Inflation</div>
@@ -43,7 +43,8 @@
   <p class="sf-dek" id="verdict">Reading the data&hellip;</p>
   <div class="sf-meta" id="asof"></div>
 </header>
-<p class="sf-intro">The Fed cares about what they can&rsquo;t undo quickly: services, shelter, wages, and whether long-run expectations are drifting. This page decomposes the monthly print into its durable vs. reversible components. If sticky and shelter and wages are all elevated, the Fed is structurally tight regardless of where headline prints. If only flexible/energy is hot, the situation reverses in one bad oil print. Related: <a href="/macro/regime/">regime view</a>, <a href="/macro/cycle/">cycle position</a>.</p>
+<section class="sf-bottomline" id="bottomline" aria-live="polite"><h2>Bottom line</h2><p>Reading the data&hellip;</p></section>
+<p class="sf-intro">This page starts with the rates the Fed is judged on, then splits inflation into the parts that fade quickly (energy, goods) and the parts that do not (services, shelter, wages), and checks whether markets still expect inflation to return to normal. When the slow-moving parts are high, inflation has historically taken longer to come down. When only the fast-moving parts are high, it has often reversed within months. Related: <a href="/macro/regime/">regime view</a>, <a href="/macro/cycle/">cycle position</a>.</p>
 
 <!-- Persistence score hero (same visual pattern as the cycle risk score) -->
 <section class="cycle-score-section" id="persistence-score-section"></section>
@@ -60,14 +61,16 @@
 <!-- Section 1: Headline vs core vs PCE -->
 <section class="cycle-section" id="section-headline">
   <div class="cycle-section-head">
-    <h2>1. Headline vs Core vs Core PCE</h2>
+    <h2>1. Headline, core and the Fed&rsquo;s gauge</h2>
     <p class="cycle-section-sub">
       Three measures of the same thing with different baskets and volatility profiles. Headline
       (with food &amp; energy) is the press-cycle number. Core CPI strips those out for persistence.
       The Fed&rsquo;s 2% goal is defined on headline PCE; core PCE is its preferred guide to the
       underlying trend. PCE uses a broader basket with shifting weights and has usually run a few
       tenths below CPI. When headline runs above core, food and energy are rising faster than
-      everything else; when it runs below, they are a drag.
+      everything else; when it runs below, they are a drag. Year-over-year rates are slow to
+      show a change in pace, so the tiles also give core PCE over the last 6 and 3 months, annualized.
+      CPI rates that span October 2025 are affected by that month&rsquo;s missing data; PCE is not.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -80,15 +83,14 @@
 <!-- Section 2: Sticky vs flexible -->
 <section class="cycle-section" id="section-sticky">
   <div class="cycle-section-head">
-    <h2>2. Sticky vs Flexible &mdash; the persistence decomposition</h2>
+    <h2>2. Sticky vs flexible prices</h2>
     <p class="cycle-section-sub">
       The Atlanta Fed splits the CPI basket by how often prices change.
       <strong>Sticky</strong> items (rent, medical care, education, insurance) change price less
       often than about every four months. <strong>Flexible</strong> items (used cars, apparel,
       lodging, motor fuel) change more often. Sticky-price inflation is the most persistent part:
       it responds slowly even to rate hikes. When flexible prices are cool and sticky prices stay
-      hot, the problem is in services, which has historically taken sustained restrictive policy
-      to bring down.
+      hot, the pressure is in services, which has historically been slow to come down.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -101,15 +103,14 @@
 <!-- Section 3: Market expectations / breakevens -->
 <section class="cycle-section" id="section-expectations">
   <div class="cycle-section-head">
-    <h2>3. Market-implied expectations &mdash; are they anchored?</h2>
+    <h2>3. Market-implied expectations: are they anchored?</h2>
     <p class="cycle-section-sub">
-      Breakevens = nominal minus TIPS yield at each tenor. The 5-year breakeven reflects the
-      next 5 years of expected inflation + a risk premium. The <strong>5y5y forward</strong> is
-      the market&rsquo;s view of the average from years 5 through 10 &mdash; it strips out the current
-      inflation dynamics, so it&rsquo;s the cleanest read on whether long-run expectations are
-      anchored near the Fed&rsquo;s 2% target. UMich&rsquo;s consumer 1y expectation is the survey
-      comparison &mdash; consumer expectations tend to be volatile and reflect grocery prices as
-      much as policy credibility.
+      A breakeven is the nominal Treasury yield minus the TIPS yield at the same maturity: the
+      inflation rate at which the two pay the same. It reflects expected CPI inflation plus risk
+      and liquidity premiums. The <strong>5y5y forward</strong> is the rate implied for years 5
+      through 10. On this page <strong>anchored</strong> has one meaning: the 5-year and 10-year
+      breakevens both sit inside the middle 80% of their own last 20 years. The UMich one-year
+      figure is a consumer survey; it is volatile and follows grocery and gas prices.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -122,12 +123,14 @@
 <!-- Section 4: Wage + shelter pressure -->
 <section class="cycle-section" id="section-wages">
   <div class="cycle-section-head">
-    <h2>4. Wage &amp; shelter pressure &mdash; the structural feeders</h2>
+    <h2>4. Wage pressure</h2>
     <p class="cycle-section-sub">
-      Wages drive services prices (labor is the largest services cost). Shelter is about 35% of
-      the CPI and 44% of core, and lags market rents by 6&ndash;12 months (leases reprice slowly),
-      so once shelter turns it tends to keep going. Real wages = average hourly earnings YoY minus
-      CPI YoY; when they are negative, prices are outpacing pay.
+      Labor is the largest cost in services, so wage growth feeds services prices. Wages can
+      grow faster than prices without adding to inflation as long as output per hour grows too:
+      the pace consistent with 2% inflation is roughly 2% plus productivity growth, if labor&rsquo;s
+      share of income is steady. The green line marks that pace using the 5-year trend in nonfarm
+      business output per hour. Real wages = average hourly earnings YoY minus CPI YoY; when they
+      are negative, prices are outpacing pay.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -140,8 +143,8 @@
 <details class="sf-method-block" id="method">
   <summary>Methodology &amp; sources</summary>
   <p><b>Score.</b> Each input is ranked against its own last 20 years, with the direction set so that 100 means the most risk; the score is their weighted average. The inputs, weights and transforms are listed under &ldquo;How this score is built&rdquo; next to the score.</p>
-  <p><b>Data.</b> Data: FRED (Core PCE, Core CPI, Sticky-Price CPI, Flex-Price CPI, breakevens, CPI shelter, AHE, UMich). Pink bands on time-series = NBER recessions. Read from a static snapshot refreshed twice each weekday.</p>
-  <p><b>Limits.</b> History uses today&rsquo;s revised figures. BLS published no October 2025 CPI or household-survey data; that month is interpolated so year-over-year rates span 12 months. Thresholds quoted in the tiles are reference points from history, not rules. More on <a href="/about/">sources and method</a>.</p>
+  <p><b>Data.</b> Data: FRED (Core PCE, Core CPI, Sticky-Price CPI, Flex-Price CPI, breakevens, CPI shelter, AHE, UMich), plus headline PCE and nonfarm output per hour. Pink bands on time-series = NBER recessions. Read from a static snapshot refreshed twice each weekday.</p>
+  <p><b>Limits.</b> History uses today&rsquo;s revised figures. BLS published no October 2025 CPI or household-survey data; that month is interpolated so year-over-year rates span 12 months, and CPI rates that span the gap can read low against PCE (the bottom line compares today&rsquo;s core CPI to core PCE gap with its 2000 to 2019 average). PCE inflation has no missing month. <b>Anchored</b> means the 5-year and 10-year breakevens are both between the 10th and 90th percentile of their own last 20 years. <b>Wage rule.</b> Wage growth minus the 5-year annualized growth of nonfarm business output per hour (OPHNFB), compared with 2%; it assumes a steady labor share and the trend shifts with the window. Reference levels in the tiles are descriptions of history, not rules. More on <a href="/about/">sources and method</a>.</p>
 </details>
 </main>
 

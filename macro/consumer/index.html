@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/lib/depth.css" />
 <script defer src="/lib/depth.js"></script>
 </head>
-<body data-section="macro" data-page="consumer" data-page-sub="Consumer" data-page-status-text="Initializing…" data-page-download="true">
+<body data-section="macro" data-page="consumer" data-chart-range="10Y" data-page-sub="Consumer" data-page-status-text="Initializing…" data-page-download="true">
 <main class="sf-page">
 <header class="sf-page-head">
   <div class="sf-eyebrow">Macro &middot; Consumer</div>
@@ -43,7 +43,7 @@
   <p class="sf-dek" id="verdict">Reading the data&hellip;</p>
   <div class="sf-meta" id="asof"></div>
 </header>
-<p class="sf-intro">Macro regimes are an averaging story. This page is bottom-up: spending power, balance-sheet stress, income trajectory, and household credit health. Each chart isolates one mechanism so you can see whether the consumer is accelerating, decelerating, or breaking. Related: <a href="/macro/regime/">regime view</a>, <a href="/macro/cycle/">cycle position</a>, <a href="/macro/inflation/">inflation persistence</a>.</p>
+<p class="sf-intro">Household spending, the income behind it, and whether borrowing is causing strain. Each section looks at one of these in turn. Related: <a href="/macro/regime/">regime view</a>, <a href="/macro/cycle/">cycle position</a>, <a href="/macro/inflation/">inflation persistence</a>.</p>
 
 <!-- Consumer Health composite at the top -->
 <section class="cycle-score-section" id="consumer-health-section"></section>
@@ -62,10 +62,11 @@
   <div class="cycle-section-head">
     <h2>Consumer balance sheet &amp; spending</h2>
     <p class="cycle-section-sub">
-      Three layers: <strong>income</strong> (real disposable), <strong>cushion</strong> (savings rate
-      + debt service ratio), <strong>stress</strong> (credit-card delinquency).
-      Consumption is ~70% of US GDP. When real wages turn negative or delinquencies spike, the
-      consumer-led cycle is rolling over &mdash; usually 2&ndash;3 quarters before it shows up in retail.
+      What households are actually buying, set against what they earn. Spending is shown
+      <strong>after inflation</strong> (dollar spending divided by the PCE price index) so it can be
+      compared with real wages; the saving rate shows how much of the gap is being covered by
+      saving less. Consumer spending is about two thirds of US GDP. Income, saving, debt service
+      and delinquency each have their own section below.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -98,8 +99,10 @@
   <div class="cycle-section-head">
     <h2>Credit health &amp; stress</h2>
     <p class="cycle-section-sub">
-      Are consumers stretching, paying down, or breaking? Revolving credit growth, delinquency rates, and
-      debt service ratio reveal whether borrowing is accelerating, stabilizing, or seizing up at the margin.
+      Are households borrowing more, and can they keep up with the payments? Growth in card balances is
+      not good or bad on its own: it rises with confidence and also with cash shortfalls, and it is
+      measured in dollars, so inflation lifts it. Delinquency rates and the debt service ratio show
+      whether the borrowing is causing strain.
     </p>
   </div>
   <div class="cycle-chart-row">

@@ -14,6 +14,7 @@
   --blue: #5a9cff;
 
   --cat-growth:    #3b82f6;
+  --cat-rates:     #f59e0b;
   --cat-inflation: #ef4444;
   --cat-consumer:  #10b981;
   --cat-housing:   #a855f7;
@@ -406,6 +407,7 @@ footer a:hover { color: var(--accent); }
 
 /* ---------------------- category accent left-border --------------------- */
 .card[data-cat="growth"]    { --lit: var(--cat-growth); }
+.card[data-cat="rates"]     { --lit: var(--cat-rates); }
 .card[data-cat="inflation"] { --lit: var(--cat-inflation); }
 .card[data-cat="consumer"]  { --lit: var(--cat-consumer); }
 .card[data-cat="housing"]   { --lit: var(--cat-housing); }

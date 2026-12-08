@@ -12,8 +12,7 @@
 
 import {
   buildRegimeMap,
-  smoothCurrentRegime,
-  regimeConviction,
+  regimeCall,
   REGIMES,
 } from '/macro/regime/regimes.js';
 import {
@@ -161,7 +160,7 @@ function zPhrase(z) {
 }
 
 // Tilt chips mirror the Positioning section exactly: a sector appears only if
-// its 6-month excess return vs SPY in this regime clears |t| >= 2 (Newey-West).
+// its 6-month excess return vs SPY in this regime clears |t| >= 2.8 (Newey-West; 2.8 because eleven sectors are tested at once).
 // There is no static fallback list any more: a curated list that disagrees with
 // the data was worse than saying nothing.
 function buildTilt(regimeKey) {
@@ -169,13 +168,13 @@ function buildTilt(regimeKey) {
   const sample = st?.positioningSample || 'full';
   const table = sample === 'post2022' ? st?.excessPost2022 : st?.excess;
   if (!table || !regimeKey) return { action: 'Loading base rates…', overweights: '', underweights: '' };
-  const rows = Object.entries(table).map(([s, r]) => ({ s, c: r?.[regimeKey] })).filter(o => o.c && o.c.n >= 12);
+  const rows = Object.entries(table).map(([s, r]) => ({ s, c: r?.[regimeKey] })).filter(o => o.c && o.c.n >= 36);
   const lab = s => st?.SECTOR_PROFILES?.[s]?.label || s;
-  const over  = rows.filter(o => o.c.mean > 0 && o.c.t >= 2).sort((a, b) => b.c.mean - a.c.mean);
-  const under = rows.filter(o => o.c.mean < 0 && o.c.t <= -2).sort((a, b) => a.c.mean - b.c.mean);
+  const over  = rows.filter(o => o.c.mean > 0 && o.c.t >= 2.8).sort((a, b) => b.c.mean - a.c.mean);
+  const under = rows.filter(o => o.c.mean < 0 && o.c.t <= -2.8).sort((a, b) => a.c.mean - b.c.mean);
   if (!over.length && !under.length) return { action: 'No statistically supported sector tilt', overweights: '', underweights: '' };
   return {
-    action: 'Historical tilt (|t| &ge; 2)',
+    action: 'Historical tilt (|t| &ge; 2.8)',
     overweights: over.map(o => `${o.s} ${lab(o.s)}`).join(', '),
     underweights: under.map(o => `${o.s} ${lab(o.s)}`).join(', '),
   };
@@ -478,11 +477,14 @@ export async function renderTodayRead() {
   const months = [...regimeMap.keys()].sort();
   const currentYm = months[months.length - 1];
   const currentInfo = currentYm ? regimeMap.get(currentYm) : null;
-  const smoothed = smoothCurrentRegime(regimeMap, 3);
+  // Same dead-band call as the State of the Cycle page; regime null = no clear regime.
+  const call = regimeCall(regimeMap, 3);
+  const smoothed = call && call.regime ? { regime: call.regime } : null;
 
-  const regimeLabel = smoothed ? REGIMES[smoothed.regime].label : 'Unclassified';
+  const regimeLabel = !call ? 'Unclassified' : smoothed ? REGIMES[smoothed.regime].label : 'No clear regime';
   const regimeColor = smoothed ? REGIMES[smoothed.regime].color : '#8a94a3';
-  const conviction = regimeConviction(currentInfo, smoothed);
+  const CONV = { low: '#8a94a3', medium: '#f7a700', high: '#3ecf8e' };
+  const conviction = smoothed && call.conviction ? { label: call.conviction[0].toUpperCase() + call.conviction.slice(1), color: CONV[call.conviction] } : null;
 
   // Composite scores: now + 1m ago + 3m ago + 12m ago. Six composites.
   const scoresNow = {
@@ -528,10 +530,12 @@ export async function renderTodayRead() {
   const monthName = new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
   // V3 header: plain-language z phrases + structured tilt chips
-  const growthPhrase = currentInfo ? zPhrase(currentInfo.growthZ) : null;
-  const inflPhrase   = currentInfo ? zPhrase(currentInfo.inflationZ) : null;
+  const growthPhrase = call ? zPhrase(call.g) : null;
+  const inflPhrase   = call ? zPhrase(call.i) : null;
   const regimeKey    = smoothed?.regime || null;
-  const tilt         = buildTilt(regimeKey);
+  const tilt         = call && !regimeKey
+    ? { action: 'None: both axes are near their norms, so no quadrant is named and no tilt follows', overweights: '', underweights: '' }
+    : buildTilt(regimeKey);
 
   tgt.innerHTML = `
     <div class="tr-summary" style="--tr-color:${regimeColor}">
@@ -541,7 +545,7 @@ export async function renderTodayRead() {
         ${conviction ? `<span class="tr-summary-conv" style="color:${conviction.color}; border-color:${conviction.color}">${conviction.label} conviction</span>` : ''}
         ${(growthPhrase || inflPhrase) ? `<span class="tr-summary-bullet">&middot;</span><span class="tr-summary-z">${growthPhrase ? `growth ${growthPhrase}` : ''}${growthPhrase && inflPhrase ? ', ' : ''}${inflPhrase ? `inflation ${inflPhrase}` : ''}</span>` : ''}
         <span class="tr-summary-bullet">&middot;</span>
-        <span class="tr-summary-period">3-month smoothed, ${monthName}</span>
+        <span class="tr-summary-period">3-month average through ${monthName}</span>
       </div>
       <div class="tr-summary-row tr-summary-tilt">
         <span class="tr-summary-label">TILT</span>

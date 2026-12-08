@@ -922,3 +922,29 @@ main.sf-main > .sf-seealso {
   .sf-nav-pages[data-fade="start"] { -webkit-mask-image: linear-gradient(to left,  #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to left,  #000 calc(100% - 56px), transparent); }
   .sf-nav-pages[data-fade="both"]  { -webkit-mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to right, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
 }
+
+/* ==========================================================================
+   Phones (Dec 2026). The header used to take three wrapped rows of section
+   tabs plus a sticky second bar: about a fifth of the screen stayed covered
+   while scrolling, and the transparent "section pages" button floated over
+   the content. Now: one top bar stays pinned; the section tabs sit on a
+   single row that scrolls sideways and scrolls away with the page.
+   ========================================================================== */
+@media (max-width: 800px) {
+  .sf-top { flex-wrap: nowrap; gap: 8px; padding: 8px 12px; }
+  .sf-top .sf-status { flex-wrap: nowrap; min-width: 0; white-space: nowrap; overflow: hidden; }
+  .sf-top .download-data-btn { display: none; }
+  .sf-nav { position: static; }
+  .sf-nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 16px;
+    padding: 4px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sf-nav-tabs::-webkit-scrollbar { display: none; }
+  .sf-nav-tab { flex: 0 0 auto; padding: 8px 0; font-size: 11px; }
+  .sf-nav-tabs .theme-toggle { flex: 0 0 auto; margin-left: auto; position: sticky; right: 0; background: var(--panel-2); }
+  .sf-nav-more { background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; }
+}

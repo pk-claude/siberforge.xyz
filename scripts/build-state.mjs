@@ -40,11 +40,13 @@ const today = core.snapshotAt(data, S.regimeMap, asOf);
 
 const state = {
   asOf,
-  headline: { regime: S.smoothed ? S.smoothed.regime : null, title: H.title, color: H.color || null, conviction: H.conviction, sub: H.sub },
+  headline: { regime: S.call ? S.call.regime : null, nominal: S.call ? S.call.nominal : null, title: H.title, color: H.color || null, conviction: H.conviction, sub: H.sub },
+  call: S.call ? { g: r2(S.call.g), i: r2(S.call.i), since: S.call.since, changesPerYear: r1(S.call.changesPerYear) } : null,
+  inflation: S.inflation ? { core12: r1(S.inflation.core12), core3: r1(S.inflation.core3), head12: r1(S.inflation.head12), dir: S.inflation.dir, month: S.inflation.date.slice(0, 7) } : null,
   latestMonth: S.latestYm, latestMonthRegime: S.latest ? S.latest.regime : null, differs: S.differs,
   growthZ: r2(S.latest?.growthZ), inflationZ: r2(S.latest?.inflationZ),
   scores: Object.fromEntries(core.KINDS.map(k => [k, S.scores[k] ? { score: Math.round(S.scores[k].score), phase: phaseFor(k, S.scores[k].score).label } : null])),
-  policy: { realFF: r2(S.realFF), neutralReal: r2(S.neutralReal), stance: S.stance.label },
+  policy: { realFF: r2(S.realFF), neutralReal: r2(S.neutralReal), stance: S.stance.label, realLo: r1(S.stance.realLo), realHi: r1(S.stance.realHi) },
   nfci: r2(S.nfci?.value),
   recession: { curveOdds: r1(S.lProb?.value), sahm: r2(S.lSahm?.value) },
   trail: S.months.slice(-24).map(ym => { const m = S.regimeMap.get(ym); return { ym, g: r2(m.growthZ), i: r2(m.inflationZ), r: m.regime }; }),

@@ -47,7 +47,11 @@ const latest = rm.get(months[months.length - 1]);
 ok(latest.components === 3, `latest regime month ${months[months.length - 1]} uses all 3 growth inputs (${latest.regime}, growth z ${latest.growthZ.toFixed(2)})`);
 ok(months.filter(m => m >= '1997-01').every(m => rm.get(m).components === 3), 'every regime month since 1997 uses all 3 growth inputs');
 const sm = rg.smoothCurrentRegime(rm, 3);
-console.log('      3-month call:', sm.regime, JSON.stringify(sm.votes));
+console.log('      3-month vote (legacy):', sm.regime, JSON.stringify(sm.votes));
+const call = rg.regimeCall(rm, 3);
+ok(call && Number.isFinite(call.g) && Number.isFinite(call.i), `regime call computes (${call.regime || 'no clear regime'}; g ${call.g.toFixed(2)}, i ${call.i.toFixed(2)})`);
+ok((call.regime === null) === !(call.sg && call.si), 'a quadrant is named only when both axes are off their norms');
+ok(call.changesPerYear < 3, `the call changes fewer than three times a year historically (${call.changesPerYear.toFixed(1)})`);
 
 // ---- 3. scores ----
 const sahm = cs.computeSahm(d.UNRATE);
@@ -57,7 +61,8 @@ const rt = new Map(d.SAHMREALTIME.map(o => [o.date, o.value]));
 const diffs = sahm.filter(o => o.date >= '2015-01-01' && rt.has(o.date)).map(o => Math.abs(o.value - rt.get(o.date)));
 ok(Math.max(...diffs) < 0.25, `Sahm formula tracks FRED SAHMREALTIME since 2015 (max gap ${Math.max(...diffs).toFixed(2)}pp)`);
 const rw = cs.realWages(d);
-const lw = rw[rw.length - 1], wy = cs.yoyPct(d.CES0500000003), ly = wy[wy.length - 1];
+// Compare on the same month: wages are published about a week before CPI.
+const lw = rw[rw.length - 1], wy = cs.yoyPct(d.CES0500000003), ly = wy.find(o => o.date === lw.date);
 ok(Math.abs(lw.value - (ly.value - lastYoy.value)) < 1e-9 || lw.date !== lastYoy.date, `real wages = AHE YoY - headline CPI YoY (${lw.value.toFixed(2)}pp)`);
 
 for (const kind of Object.keys(cs.SPECS)) {

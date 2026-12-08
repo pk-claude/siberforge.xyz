@@ -34,15 +34,17 @@
 <link rel="stylesheet" href="/lib/depth.css" />
 <script defer src="/lib/depth.js"></script>
 </head>
-<body data-section="macro" data-page="labor" data-page-sub="Labor" data-page-status-text="Initializing…" data-page-download="true">
+<body data-section="macro" data-page="labor" data-chart-range="10Y" data-page-sub="Labor" data-page-status-text="Initializing…" data-page-download="true">
 <main class="sf-page">
 <header class="sf-page-head">
   <div class="sf-eyebrow">Macro &middot; Labor</div>
-  <h1>How strong &mdash; or how fast weakening &mdash; is employment?</h1>
+  <h1>How strong, or how fast weakening, is employment?</h1>
   <p class="sf-dek" id="verdict">Reading the data&hellip;</p>
   <div class="sf-meta" id="asof"></div>
 </header>
-<p class="sf-intro">Employment drives household income and spending, and it turns late in the cycle. Five signals: <a class="meth-link" href="/macro/indicators/indicator.html?id=UNRATE">unemployment level</a>, the <a class="meth-link" href="/macro/indicators/indicator.html?id=UNRATE">Sahm Rule trigger</a>, <a class="meth-link" href="/macro/indicators/indicator.html?id=IC4WSA">initial claims</a>, <a class="meth-link" href="/macro/indicators/indicator.html?id=PAYEMS">payroll growth</a>, and <a class="meth-link" href="/macro/indicators/indicator.html?id=AHE">wage growth</a>.</p>
+<p class="sf-intro">Employment drives household income and spending, and it turns late in the cycle. Read it in this order: <a class="meth-link" href="#labor-payrolls">how many jobs are being added</a>, whether <a class="meth-link" href="#labor-unemployment">unemployment is rising</a> (the Sahm rule), whether <a class="meth-link" href="#labor-claims">layoffs are picking up</a> (weekly claims), and what <a class="meth-link" href="#labor-wages">pay is doing after inflation</a>.</p>
+
+<section class="sf-bottomline" id="labor-bottomline" aria-live="polite"><h2>Bottom line</h2><p>Reading the data&hellip;</p></section>
 
 <section class="cycle-score-section" id="labor-score-section"></section>
 
@@ -61,7 +63,8 @@
       The Sahm rule triggers when the 3-month average unemployment rate rises 0.5 percentage
       points above its lowest 3-month average of the previous 12 months. It has confirmed every
       recession since 1970 within a few months of the start; the July 2024 trigger was not
-      followed by one. The line shown is FRED&rsquo;s real-time series (first-release data).
+      followed by one. The red line is FRED&rsquo;s real-time series (first-release data), read on the
+      right axis against the dashed 0.50 trigger. Grey bands are recessions.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -88,15 +91,32 @@
   <p class="cycle-note" id="note-claims"></p>
 </section>
 
+<section class="cycle-section" id="labor-payrolls">
+  <div class="cycle-section-head">
+    <h2>3. Jobs added each month</h2>
+    <p class="cycle-section-sub">
+      The monthly change in nonfarm payrolls, in thousands, with its three-month average. This is the
+      number in the jobs-report headline. Single months are noisy and get revised twice, so the
+      three-month average is the better guide. Grey bands are recessions. The 2020 collapse and rebound
+      are cut off so that normal months stay readable.
+    </p>
+  </div>
+  <div class="cycle-chart-row">
+    <div class="cycle-chart-wrap"><canvas id="chart-payrolls"></canvas></div>
+    <div class="cycle-tiles" id="tiles-payrolls"></div>
+  </div>
+  <p class="cycle-note" id="note-payrolls"></p>
+</section>
+
 <section class="cycle-section" id="labor-wages">
   <div class="cycle-section-head">
-    <h2>3. Payrolls &amp; wage growth</h2>
+    <h2>4. Payroll pace &amp; wage growth</h2>
     <p class="cycle-section-sub">
       Payroll growth over six months, annualized, is the hiring pulse. Before 2025 a pace under 1%
       was a recession warning; slower labor-force growth since then has lowered the pace needed to
       hold unemployment steady, so the same reading means less. Wage growth (average hourly
       earnings, year over year) gauges bargaining power. When wages rise more slowly than the CPI,
-      real wages are falling.
+      real wages are falling. The axis is held at &minus;6% to +10%, which cuts off the 2020 swings.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -109,7 +129,7 @@
 <details class="sf-method-block" id="method">
   <summary>Methodology &amp; sources</summary>
   <p><b>Score.</b> Each input is ranked against its own last 20 years, with the direction set so that 100 means the most risk; the score is their weighted average. The inputs, weights and transforms are listed under &ldquo;How this score is built&rdquo; next to the score.</p>
-  <p><b>Data.</b> Data: FRED. UNRATE / PAYEMS / CES0500000003 from BLS; IC4WSA from DOL via FRED. Read from a static snapshot refreshed twice each weekday.</p>
+  <p><b>Data.</b> Data: FRED. UNRATE, CIVPART, PAYEMS, CES0500000003 and JTSJOL (job openings, published a month later than payrolls) from BLS; IC4WSA from DOL; recession dates from NBER (USREC), all via FRED. Read from a static snapshot refreshed twice each weekday.</p>
   <p><b>Limits.</b> History uses today&rsquo;s revised figures. BLS published no October 2025 CPI or household-survey data; that month is interpolated so year-over-year rates span 12 months. Thresholds quoted in the tiles are reference points from history, not rules. More on <a href="/about/">sources and method</a>.</p>
 </details>
 </main>

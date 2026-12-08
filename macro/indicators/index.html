@@ -35,9 +35,11 @@
   <span class="eyebrow">Macro &middot; All indicators</span>
   <h1 class="page-title">US Economic Indicators</h1>
   <p class="page-sub">
-    Growth, inflation, consumer health and housing at a glance. Each card shows the latest
-    reading, the change from the previous print, a five-year spark, and a strip showing where
-    today sits in its five-year range.
+    Growth, interest rates, inflation, consumer health and housing at a glance. Each card shows
+    the latest reading, the change from the previous print, a five-year spark, and a strip showing
+    where today sits in its five-year range (one year for existing home sales). Green and red on
+    the strip mean better or worse for the economy; rates, the yield curve and wage growth are
+    left uncoloured because higher is not simply better or worse.
   </p>
 
   <section class="release-strip" id="release-strip"></section>
@@ -49,6 +51,15 @@
       <span class="count" id="count-growth"></span>
     </div>
     <div class="grid" id="grid-growth"></div>
+  </section>
+
+  <section class="category" data-cat="rates">
+    <div class="category-header">
+      <span class="swatch" style="background:#f59e0b"></span>
+      <h2>Rates &amp; yield curve</h2>
+      <span class="count" id="count-rates"></span>
+    </div>
+    <div class="grid" id="grid-rates"></div>
   </section>
 
   <section class="category" data-cat="inflation">

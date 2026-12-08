@@ -1,5 +1,6 @@
 // This Week: surprise-vs-history scan across the key series.
 import { el, fmt, sgn, esc, addDays, todayIso, fred, fredInfo, prices, last, at, pctile, yoy, since, change, setStatus, asOfLine, dayName, monthName, daysBetween, ordinal } from '/lib/sf-kit.js';
+import { fomcBetween } from '/macro/this-week/schedule.js';
 
 // [id, label, transform, decimals, unit, page]
 const U = [
@@ -48,6 +49,36 @@ function transform(a, t) {
   return a;
 }
 
+// Size of the latest change against the usual size of this series' changes.
+// Median and median absolute deviation instead of mean and standard deviation,
+// and the pandemic months left out, so that one extreme episode does not set
+// the yardstick (with 2020 included, a normal jobs report looked like nothing).
+function robustZ(changes, dates, n, isYoy) {
+  const skip = d => (d >= '2020-03-01' && d <= '2020-12-31') || (isYoy && d >= '2021-01-01' && d <= '2021-12-31');
+  const pool = [];
+  for (let i = changes.length - 2; i >= 0 && pool.length < n; i--) if (!skip(dates[i])) pool.push(changes[i]);
+  if (pool.length < 24) return null;
+  const sorted = a => [...a].sort((x, y) => x - y);
+  const med = a => { const s2 = sorted(a), m = s2.length >> 1; return s2.length % 2 ? s2[m] : (s2[m - 1] + s2[m]) / 2; };
+  const m = med(pool);
+  let scale = 1.4826 * med(pool.map(v => Math.abs(v - m)));
+  if (!(scale > 0)) { // many identical changes (a rate that often does not move): fall back to the standard deviation
+    const mu = pool.reduce((a, v) => a + v, 0) / pool.length;
+    scale = Math.sqrt(pool.reduce((a, v) => a + (v - mu) ** 2, 0) / (pool.length - 1));
+  }
+  return scale > 0 ? (changes[changes.length - 1] - m) / scale : 0;
+}
+
+function sentence(r) {
+  const ch = r.l.value - r.p.value, az = Math.abs(r.z);
+  const tiny = Math.abs(ch) < 1.5 * Math.pow(10, -r.dec); // one unit of the last digit shown
+  const size = ch === 0 ? 'no change' : tiny ? 'little changed' : az >= 2 ? 'an unusually large move for this series' : az >= 1 ? 'a larger move than usual' : 'a normal-sized move';
+  const range = r.pct >= 90 ? ' The level is near the top of its 20-year range.' : r.pct <= 10 ? ' The level is near the bottom of its 20-year range.' : '';
+  let extra = '';
+  if (r.id === 'PAYEMS' && r.avg3 != null) extra = ` The 3-month average is ${sgn(r.avg3, 0)}k a month.`;
+  return `${size.charAt(0).toUpperCase() + size.slice(1)}.${extra}${range}`;
+}
+
 async function main() {
   setStatus('stale', 'Loading…');
   const ids = U.map(u => u[0]);
@@ -63,30 +94,59 @@ async function main() {
     if (x.length < 30) continue;
     const l = x[x.length - 1], p = x[x.length - 2];
     const ch = x.slice(1).map((o, i) => o.value - x[i].value);
-    const hist = ch.slice(-(daily ? 520 : 120) - 1, -1);
-    const mu = hist.reduce((s, v) => s + v, 0) / hist.length;
-    const sd = Math.sqrt(hist.reduce((s, v) => s + (v - mu) ** 2, 0) / (hist.length - 1));
-    const z = sd > 0 ? (ch[ch.length - 1] - mu) / sd : 0;
-    const info = man?.series?.[id];
-    const fresh = info && info.changedAt && info.changedAt.slice(0, 10) >= weekAgo && info.changedAt !== man.generatedAt ? true : daysBetween(l.date, todayIso()) <= 10;
     const weekly = !daily && x.length > 2 && daysBetween(x[x.length - 2].date, l.date) < 10;
-    rows.push({ id, label, dec, unit, page, l, p, z, pct: pctile(x, 20), fresh, daily, weekly });
+    const quarterly = !daily && !weekly && daysBetween(x[x.length - 2].date, l.date) > 80;
+    // About 10 years of changes: 520 weeks, 120 months or 40 quarters.
+    const z = robustZ(ch, x.slice(1).map(o => o.date), daily || weekly ? 520 : quarterly ? 40 : 120, t === 'yoy');
+    if (z == null) continue;
+    const info = man?.series?.[id];
+    const changed = info && info.changedAt ? info.changedAt.slice(0, 10) : null;
+    const fresh = changed && changed >= weekAgo ? true : daysBetween(l.date, todayIso()) <= 10;
+    const avg3 = id === 'PAYEMS' && x.length >= 3 ? (x[x.length - 1].value + x[x.length - 2].value + x[x.length - 3].value) / 3 : null;
+    rows.push({ id, label, dec, unit, page, l, p, z, pct: pctile(x, 20), fresh, daily, weekly, changed, avg3 });
   }
-  rows.sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
   const v = (r, val) => `${r.unit === '$' ? '$' : ''}${fmt(val, r.dec)}${r.unit && r.unit !== '$' ? r.unit : ''}`;
-  el('tbl-moves').innerHTML = `<thead><tr><th>Series</th><th>Period</th><th>Latest</th><th>Prior</th><th>Change</th><th>Surprise z</th><th>20y pct</th></tr></thead><tbody>` +
+  const period = r => r.daily ? 'wk to ' + dayName(r.l.date) : r.weekly ? 'wk of ' + dayName(r.l.date) : monthName(r.l.date);
+
+  // Released in the last 7 days: monthly, quarterly and weekly series whose
+  // data changed in the snapshot. Daily market series change every day and are
+  // covered by the markets table. Kept in catalog order (jobs first), so a
+  // release is listed whether or not its move was large.
+  const cut = addDays(todayIso(), -7);
+  const released = rows.filter(r => !r.daily && r.changed && r.changed >= cut);
+  if (el('tbl-new')) {
+    el('tbl-new').innerHTML = released.length
+      ? `<thead><tr><th>Release</th><th>Updated</th><th>Period</th><th>Latest</th><th>Prior</th><th>Change</th><th>How big is that?</th></tr></thead><tbody>` +
+        released.map(r => `<tr class="${Math.abs(r.z) >= 2 ? 'sf-hl' : ''}"><th><a href="${r.page}">${esc(r.label)}</a></th><td class="muted">${dayName(r.changed)}</td>
+          <td class="muted">${period(r)}</td><td>${v(r, r.l.value)}</td><td>${v(r, r.p.value)}</td>
+          <td class="${r.l.value - r.p.value >= 0 ? 'pos' : 'neg'}">${sgn(r.l.value - r.p.value, r.dec)}</td><td style="text-align:left;white-space:normal">${sentence(r)}</td></tr>`).join('') + '</tbody>'
+      : `<tbody><tr><td class="muted" style="text-align:left">No tracked monthly or weekly release changed in the data snapshot in the last 7 days${man?.generatedAt ? ' (snapshot of ' + dayName(man.generatedAt.slice(0, 10)) + ')' : ''}.</td></tr></tbody>`;
+  }
+
+  rows.sort((a, b) => Math.abs(b.z) - Math.abs(a.z));
+  el('tbl-moves').innerHTML = `<thead><tr><th>Series</th><th>Period</th><th>Latest</th><th>Prior</th><th>Change</th><th>Size vs usual</th><th>20y pct</th></tr></thead><tbody>` +
     rows.slice(0, 15).map(r => `<tr class="${Math.abs(r.z) >= 2 ? 'sf-hl' : ''}"><th><a href="${r.page}">${esc(r.label)}</a>${r.fresh ? ' <span class="muted">&middot; new</span>' : ''}</th>
-      <td class="muted">${r.daily ? 'wk to ' + dayName(r.l.date) : r.weekly ? 'wk of ' + dayName(r.l.date) : monthName(r.l.date)}</td><td>${v(r, r.l.value)}</td><td>${v(r, r.p.value)}</td>
+      <td class="muted">${period(r)}</td><td>${v(r, r.l.value)}</td><td>${v(r, r.p.value)}</td>
       <td class="${r.l.value - r.p.value >= 0 ? 'pos' : 'neg'}">${sgn(r.l.value - r.p.value, r.dec)}</td><td>${sgn(r.z, 1)}</td><td>${r.pct}</td></tr>`).join('') + '</tbody>';
 
   const ext = rows.filter(r => r.pct >= 95 || r.pct <= 5).sort((a, b) => Math.abs(b.pct - 50) - Math.abs(a.pct - 50));
   el('extremes').innerHTML = ext.map(r => `<li><b><a href="${r.page}" style="color:inherit">${esc(r.label)}</a></b> at ${v(r, r.l.value)}: <span style="color:var(--accent)">${r.pct >= 100 ? 'the highest' : r.pct <= 0 ? 'the lowest' : 'the ' + ordinal(r.pct) + ' percentile'}</span> of the last 20 years.</li>`).join('') || '<li class="muted">No tracked series is in the top or bottom 5% of its 20-year range.</li>';
 
-  // Calendar
-  try {
-    const rj = await (await fetch('/api/releases?days=14')).json();
-    el('calendar').innerHTML = (rj.releases || []).map(x => `<li><b>${esc(x.short)}</b> <span class="muted">${esc(x.name)}</span><br>${dayName(x.date)} &middot; ${x.days_until === 0 ? 'today' : x.days_until === 1 ? 'tomorrow' : 'in ' + x.days_until + ' days'}</li>`).join('') || '<li class="muted">No tracked releases in the next 14 days.</li>';
-  } catch (e) { el('calendar').innerHTML = '<li class="muted">Release calendar unavailable.</li>'; }
+  // Calendar: FRED release dates from the API, plus Fed decision days, which
+  // FRED does not list. Shown even if the API is unavailable.
+  {
+    const today = todayIso(), horizon = addDays(today, 14);
+    let items = [], apiOk = true;
+    try {
+      const rj = await (await fetch('/api/releases?days=14')).json();
+      items = (rj.releases || []).map(x => ({ date: x.date, short: x.short, name: x.name }));
+    } catch (e) { apiOk = false; }
+    items = items.concat(fomcBetween(today, horizon)).sort((a, b) => a.date.localeCompare(b.date));
+    const when = d => { const n = daysBetween(today, d); return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; };
+    el('calendar').innerHTML = (items.map(x => `<li><b>${esc(x.short)}</b> <span class="muted">${esc(x.name)}</span><br>${dayName(x.date)} &middot; ${when(x.date)}${x.scheduled ? ' <span class="muted">&middot; scheduled, from the Fed calendar</span>' : ''}</li>`).join('')
+      || '<li class="muted">No tracked releases in the next 14 days.</li>')
+      + (apiOk ? '' : '<li class="muted">Data release dates are unavailable right now; only Fed decision days are shown.</li>');
+  }
 
   // Markets
   const wk = s => { const a = px[s] || []; if (a.length < 6) return null; return (a[a.length - 1].value / a[a.length - 6].value - 1) * 100; };
@@ -98,10 +158,11 @@ async function main() {
   const big = rows.filter(r => Math.abs(r.z) >= 2);
   const spyW = wk('SPY');
   el('verdict').innerHTML = (big.length
-    ? `<strong>${big.length} series</strong> printed a move of two standard deviations or more: ${big.slice(0, 4).map(r => `${esc(r.label)} (${sgn(r.z, 1)} z)`).join(', ')}. `
-    : 'No tracked series moved by two standard deviations or more in its latest print. ') +
+    ? `<strong>${big.length} series</strong> moved at least twice as much as usual in the latest reading: ${big.slice(0, 4).map(r => `${esc(r.label)} (${sgn(r.z, 1)})`).join(', ')}. `
+    : 'No tracked series moved by twice its usual amount in its latest reading. ') +
+    (released.length ? `${released.length} tracked release${released.length === 1 ? '' : 's'} came out in the last 7 days${released.some(r => r.id === 'PAYEMS') ? ', including the jobs report' : ''}. ` : '') +
     (ext.length ? `${ext.length} sit at the edge of their 20-year range, led by ${esc(ext[0].label)} (${ext[0].pct >= 100 ? 'a 20-year high' : ext[0].pct <= 0 ? 'a 20-year low' : ordinal(ext[0].pct) + ' percentile'}). ` : '') +
-    (spyW != null ? `The S&P 500 is ${sgn(spyW, 1)}% on the week.` : '');
+    (spyW != null ? (Math.abs(spyW) < 0.05 ? 'The S&P 500 is flat on the week.' : `The S&P 500 is ${sgn(spyW, 1)}% on the week.`) : '');
 
   await asOfLine('asof', { a: d.IC4WSA, b: d.DGS10 });
   setStatus('live', 'Snapshot data');

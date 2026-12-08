@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/lib/depth.css" />
 <script defer src="/lib/depth.js"></script>
 </head>
-<body data-section="macro" data-page="housing" data-page-sub="Housing" data-page-status-text="Initializing…" data-page-download="true">
+<body data-section="macro" data-page="housing" data-chart-range="10Y" data-page-sub="Housing" data-page-status-text="Initializing…" data-page-download="true">
 <main class="sf-page">
 <header class="sf-page-head">
   <div class="sf-eyebrow">Macro &middot; Housing</div>
@@ -64,8 +64,12 @@
     <p class="cycle-section-sub">
       The cycle flows from permits (intent) to starts (actual breaking-ground) to completions
       (supply hitting the market) to sales (absorption). Permits lead starts by 1&ndash;2 months;
-      completions lag starts by 6&ndash;9 months. Single-family and multi-family run different
-      cycles &mdash; SF tracks owner-occupier demand and rates; MF tracks rent dynamics + cap rates.
+      completions lag starts by 7&ndash;9 months for houses and longer for apartments. Single-family
+      and multifamily run different cycles: single-family follows owner demand and mortgage rates,
+      multifamily follows rents and financing costs. Monthly readings of these series are noisy
+      (sampling error of 10% or more), so the chart and tiles show the year-over-year change of the
+      <b>3-month average</b>. Existing home sales has only about a year of history in this data,
+      so it is a single-month comparison.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -103,7 +107,9 @@
       Affordability depends on three things: the home price, the mortgage rate and income.
       The red line is the principal-and-interest payment on a 30-year fixed mortgage for the
       median <em>new</em> home (20% down) as a share of median household income, both in
-      current dollars. Lenders&rsquo; rule of thumb caps housing costs at about 28% of gross
+      dollars not adjusted for inflation. The Census income figure is annual and arrives with
+      a lag, so later months assume income has grown in line with average hourly earnings.
+      Lenders&rsquo; rule of thumb caps housing costs at about 28% of gross
       income, and that includes taxes and insurance, which this ratio leaves out.
     </p>
   </div>

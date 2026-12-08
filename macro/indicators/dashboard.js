@@ -256,7 +256,7 @@ function renderCardFromTransformed(ind, transformed) {
 
   // Sparkline — uses raw transformed slice, color derived from category accent
   const catColor = {
-    growth: '#3b82f6', inflation: '#ef4444', consumer: '#10b981', housing: '#a855f7',
+    growth: '#3b82f6', rates: '#f59e0b', inflation: '#ef4444', consumer: '#10b981', housing: '#a855f7',
   }[ind.category] || '#e5e9ee';
 
   const sparkEl = card.querySelector('.card-spark');
@@ -278,7 +278,12 @@ function renderCardFromTransformed(ind, transformed) {
     target: ind.target,
   });
   const pctl = stripEl.dataset.percentile;
-  pctlEl.textContent = pctl != null ? `${ordinal(pctl)} pctl` : '';
+  // Say what the rank is measured against. Most cards have five years of
+  // history; a few (existing home sales) have about one.
+  const spanDays = (new Date(latest.date) - new Date(recent[0].date)) / 864e5;
+  const spanText = spanDays >= 4.5 * 365 ? '5 years' : spanDays >= 700 ? `${Math.round(spanDays / 365)} years` : `${Math.max(1, Math.round(spanDays / 30.4))} months`;
+  pctlEl.textContent = pctl == null ? '' : Number(pctl) <= 0 ? `lowest of last ${spanText}` : Number(pctl) >= 100 ? `highest of last ${spanText}` : `${ordinal(pctl)} pctl of last ${spanText}`;
+  pctlEl.title = `Rank of the latest value within its own last ${spanText} (${historyValues.length} earlier readings).`;
 
   state.loaded++;
 }
@@ -379,8 +384,13 @@ async function loadAll() {
   } else {
     setStatus('error', 'No data loaded');
   }
-  const now = new Date();
-  $('last-updated').textContent = `Last refresh: ${now.toLocaleString()}.`;
+  // Date of the data snapshot, not the time this page was opened.
+  let stamp = '';
+  try {
+    const man = window.SF_FRED ? await window.SF_FRED.manifest() : null;
+    if (man && man.generatedAt) stamp = `Data snapshot: ${new Date(man.generatedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}. Each card shows the date of its own latest reading.`;
+  } catch (e) { /* fall through */ }
+  $('last-updated').textContent = stamp || 'Each card shows the date of its own latest reading.';
 }
 
 // ============================================================================

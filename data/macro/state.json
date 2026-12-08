@@ -1,11 +1,25 @@
 {
  "asOf": "2026-12-06",
  "headline": {
-  "regime": "stagflation",
-  "title": "Stagflation",
-  "color": "#ef4f5a",
-  "conviction": "low",
-  "sub": "growth close to its 10-year norm, core inflation close to its 10-year norm"
+  "regime": null,
+  "nominal": "reflation",
+  "title": "No clear regime",
+  "color": "#b8c1cc",
+  "conviction": "",
+  "sub": "growth slightly above its 10-year norm, core inflation close to its 10-year norm"
+ },
+ "call": {
+  "g": 0.17,
+  "i": 0.07,
+  "since": "2025-12",
+  "changesPerYear": 1.7
+ },
+ "inflation": {
+  "core12": 3.3,
+  "core3": 3.6,
+  "head12": 3.8,
+  "dir": "rising",
+  "month": "2026-10"
  },
  "latestMonth": "2026-10",
  "latestMonthRegime": "stagflation",
@@ -15,33 +29,35 @@
  "scores": {
   "cycle": {
    "score": 38,
-   "phase": "Late Expansion"
+   "phase": "Below average"
   },
   "labor": {
    "score": 37,
-   "phase": "Tight"
+   "phase": "Average"
   },
   "inflation": {
    "score": 61,
-   "phase": "Sticky"
+   "phase": "Average"
   },
   "credit": {
    "score": 48,
-   "phase": "Neutral"
+   "phase": "Average"
   },
   "housing": {
    "score": 67,
-   "phase": "Cooling"
+   "phase": "Elevated"
   },
   "consumer": {
    "score": 57,
-   "phase": "Mixed"
+   "phase": "High"
   }
  },
  "policy": {
-  "realFF": 0.63,
+  "realFF": 0.62,
   "neutralReal": 1.2,
-  "stance": "modestly accommodative"
+  "stance": "mixed",
+  "realLo": 0,
+  "realHi": 1.8
  },
  "nfci": -0.41,
  "recession": {

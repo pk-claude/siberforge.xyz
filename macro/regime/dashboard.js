@@ -14,6 +14,8 @@ import {
   buildRegimeMap,
   regimeDistribution,
   smoothCurrentRegime,
+  regimeCall,
+  NEUTRAL_Z,
   sixMonthAnnualized,
   toMonthlyMap,
   REGIMES,
@@ -644,7 +646,12 @@ async function renderRegimeReturns() {
   const currentInfoRaw = currentYm ? regimeMap.get(currentYm) : null;
   const smoothed = smoothCurrentRegime(regimeMap, 3);
   state.currentRegimeRaw = currentInfoRaw?.regime || null;
-  state.currentRegime = smoothed?.regime || null;
+  // The regime used for highlights, base rates and tilts is the dead-band call
+  // shared with the State of the Cycle page: null means "no clear regime".
+  const call = regimeCall(regimeMap, 3);
+  state.regimeCall = call;
+  state.currentRegime = call?.regime || null;
+  state.nominalRegime = call?.nominal || smoothed?.regime || null;
   state.currentRegimeInfo = smoothed;
 
   // Stash the raw observations for the live macro strip.
@@ -652,7 +659,7 @@ async function renderRegimeReturns() {
 
   renderMacroStrip(cpi, indpro, payems, rrsfs);
   renderRegimeTrajectory(regimeMap);
-  renderCurrentRegimeTile(currentYm, currentInfoRaw, regimeMap, smoothed);
+  renderCurrentRegimeTile(currentYm, currentInfoRaw, regimeMap, call);
   renderRegimeTable();
   renderRegimeSunburst();
   renderRegimeInterpretation();
@@ -790,57 +797,47 @@ function renderRegimeTrajectory(regimeMap) {
 
 // ---------- current regime tile ----------
 
-function renderCurrentRegimeTile(currentYm, info, regimeMap, smoothed) {
+function renderCurrentRegimeTile(currentYm, info, regimeMap, call) {
   const tile = el('regime-current');
   if (!tile) return;
-  if (!info || !smoothed) {
+  if (!info || !call) {
     tile.innerHTML = '<div class="regime-current-empty">Insufficient history to classify current regime.</div>';
     return;
   }
-  const meta = REGIMES[smoothed.regime];
-
-  const months = [...regimeMap.keys()].sort();
-  let streak = 0;
-  for (let i = months.length - 1; i >= 0; i--) {
-    if (regimeMap.get(months[i]).regime === smoothed.regime) streak++;
-    else break;
-  }
-
-  const [y, m] = currentYm.split('-').map(Number);
-  const monthName = new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-
-  let dissentLine = '';
-  if (info.regime !== smoothed.regime) {
-    const rawMeta = REGIMES[info.regime];
-    dissentLine = `<div class="regime-dissent">
-      <strong>Boundary watch:</strong> latest print (${monthName}) was
-      <span style="color:${rawMeta.color}">${rawMeta.label}</span>, but the
-      3-month vote remains <span style="color:${meta.color}">${meta.label}</span>.
-      A flip would require a confirming print next month.
+  const clear = !!call.regime;
+  const meta = clear ? REGIMES[call.regime] : { label: 'No clear regime', color: '#8a94a3',
+    desc: `Growth and core inflation both sit within ${NEUTRAL_Z} z of their 10-year norms on a 3-month average, so no quadrant is named. By sign alone the point is in ${REGIMES[call.nominal].label}, which says little this close to the centre.` };
+  const mName = ym => { const [y, m] = ym.split('-').map(Number); return new Date(y, m - 1, 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }); };
+  const sg = v => (v >= 0 ? '+' : '') + fmt(v, 2);
+  const rawMeta = REGIMES[info.regime];
+  const dissentLine = `<div class="regime-dissent">
+      <strong>Latest single month (${mName(currentYm)}):</strong> growth ${sg(info.growthZ)} z, inflation ${sg(info.inflationZ)} z,
+      which by sign is <span style="color:${rawMeta.color}">${rawMeta.label}</span>. One month does not move the call:
+      an axis changes side only when its 3-month average crosses zero, and a quadrant is named only when both averages clear &plusmn;${NEUTRAL_Z}.
+      On this rule the call has changed about ${fmt(call.changesPerYear, 1)} times a year since 1996.
     </div>`;
-  }
 
   tile.innerHTML = `
     <div class="regime-badge" style="--regime-color: ${meta.color}">
-      <div class="regime-badge-label">CURRENT REGIME &middot; 3-MONTH SMOOTHED</div>
+      <div class="regime-badge-label">CURRENT CALL &middot; 3-MONTH AVERAGE</div>
       <div class="regime-badge-name">${meta.label}</div>
       <div class="regime-badge-desc">${meta.desc}</div>
     </div>
     <div class="regime-stats">
       <div class="regime-stat">
-        <div class="regime-stat-label">Growth z-score</div>
-        <div class="regime-stat-value ${info.growthZ >= 0 ? 'pos' : 'neg'}">${info.growthZ >= 0 ? '+' : ''}${fmt(info.growthZ, 2)}</div>
-        <div class="regime-stat-sub">composite: INDPRO + payrolls + real retail</div>
+        <div class="regime-stat-label">Growth z, 3-mo avg</div>
+        <div class="regime-stat-value ${call.g >= 0 ? 'pos' : 'neg'}">${sg(call.g)}</div>
+        <div class="regime-stat-sub">industrial production, payrolls, real retail sales</div>
       </div>
       <div class="regime-stat">
-        <div class="regime-stat-label">Inflation z-score</div>
-        <div class="regime-stat-value ${info.inflationZ >= 0 ? 'pos' : 'neg'}">${info.inflationZ >= 0 ? '+' : ''}${fmt(info.inflationZ, 2)}</div>
-        <div class="regime-stat-sub">Core CPI 6m annualized</div>
+        <div class="regime-stat-label">Inflation z, 3-mo avg</div>
+        <div class="regime-stat-value ${call.i >= 0 ? 'pos' : 'neg'}">${sg(call.i)}</div>
+        <div class="regime-stat-sub">core CPI, 6-month annualized, vs its 10-year norm (not vs the 2% goal)</div>
       </div>
       <div class="regime-stat">
-        <div class="regime-stat-label">As of</div>
-        <div class="regime-stat-value">${monthName}</div>
-        <div class="regime-stat-sub">${streak} consecutive month${streak === 1 ? '' : 's'} in this regime</div>
+        <div class="regime-stat-label">Unchanged since</div>
+        <div class="regime-stat-value">${mName(call.since)}</div>
+        <div class="regime-stat-sub">${call.held} month${call.held === 1 ? '' : 's'}; data through ${mName(currentYm)}</div>
       </div>
     </div>
     ${dissentLine}
@@ -1065,7 +1062,13 @@ function wireRegimeTooltip() {
 
 function renderRegimeInterpretation() {
   const note = el('regime-interpretation');
-  if (!note || !state.currentRegime || !state.regimeTable) return;
+  if (!note || !state.regimeTable) return;
+  if (!state.currentRegime) {
+    note.innerHTML = `<strong>How to read this</strong>: no row is highlighted because the current call is <strong>no clear regime</strong>.
+      Each row shows what followed months that fell in that quadrant by sign, however close to the centre they were, so the rows describe history and none of them is "now".
+      Cells faded for n&lt;24; greyed for n&lt;12. Past base rates, not forecasts.`;
+    return;
+  }
   const horizon = state.currentHorizon;
   const sym = state.regimeSymbols.filter(s => s !== 'SPY');
   const cells = sym
@@ -1086,7 +1089,7 @@ function renderRegimeInterpretation() {
     ? `SPY averaged ${spy.mean >= 0 ? '+' : ''}${fmt(spy.mean, 1)}% (n=${spy.n}). `
     : '';
   note.innerHTML = `
-    <strong>How to read this</strong> — in <span style="color:${meta.color}">${meta.label}</span>
+    <strong>How to read this</strong>: in <span style="color:${meta.color}">${meta.label}</span>
     regimes since the data starts, the average forward ${horizonLabel} total return for
     ${spyTxt}
     Best sector: <strong>${best.s}</strong> (${lbl(best.s)}) at
@@ -1419,7 +1422,8 @@ function renderRegimeTransitions(regimeMap) {
     counts[from.regime][to.regime] += 1;
   }
 
-  const current = state.currentRegime;
+  const current = state.currentRegime || state.nominalRegime;
+  const unclear = !state.currentRegime;
   const fromCounts = counts[current];
   const total = Object.values(fromCounts).reduce((s, n) => s + n, 0);
   if (!total) { tgt.innerHTML = ''; return; }
@@ -1448,7 +1452,7 @@ function renderRegimeTransitions(regimeMap) {
       <span class="rb-head-sub">From every prior occurrence of <strong style="color:${meta.color}">${meta.label}</strong> · sample ${total} windows</span>
     </div>
     <div class="rb-bars">${bars}</div>
-    <p class="rb-foot">Past base rates, not forecasts.</p>
+    <p class="rb-foot">${unclear ? `The current call is <strong>no clear regime</strong>; these rates are for the quadrant the point falls in by sign (${meta.label}), counting single months. Near the centre a "move" to another quadrant can be a change of a few hundredths of a z. ` : ''}Counts use each month's quadrant by sign, without the dead band. Past base rates, not forecasts.</p>
   `;
 }
 
@@ -1578,16 +1582,31 @@ window.__SF_STATE = state;
 
 function renderPositioning() {
   const tgt = el('regime-positioning');
-  if (!tgt || !state.excess || !state.currentRegime) return;
+  if (!tgt || !state.excess) return;
+  if (!state.currentRegime) {
+    tgt.innerHTML = `
+      <div class="rp-header">
+        <div class="rp-eyebrow">Positioning &middot; no clear regime</div>
+        <div class="section-head"><h2>So what: is there a sector tilt?</h2></div>
+      </div>
+      <div class="rp-noedge"><strong>No tilt is shown.</strong> Growth and core inflation both sit within ${NEUTRAL_Z} z of their 10-year norms, so the regime call is "no clear regime".
+      A sector tilt keyed to a quadrant label would rest on a few hundredths of a z-score, which is noise. This panel fills in when both axes move clearly off their norms.
+      The table and sunburst above still show what followed each quadrant historically.</div>
+      <p class="rp-foot">Out-of-sample check: the <a href="/tools/backtest/">walk-forward regime backtest</a> runs the rotation month by month using only data available at the time, net of trading costs. <strong>Past base rates, not forecasts.</strong></p>`;
+    return;
+  }
   const regime = state.currentRegime;
   const meta = REGIMES[regime];
   const sample = state.positioningSample || 'full';
   const table = sample === 'post2022' ? state.excessPost2022 : state.excess;
-  const T_CRIT = 2.0;
+  // Eleven sectors are tested at once, so |t| >= 2 would flag one by chance
+  // about four times in ten. 2.8 holds the chance of any false tilt near 5%.
+  const T_CRIT = 2.8;
+  const MIN_N = 36; // about six independent 6-month windows
 
   const rows = Object.entries(table)
     .map(([s, byR]) => ({ s, c: byR?.[regime] }))
-    .filter(o => o.c && o.c.n >= 12)
+    .filter(o => o.c && o.c.n >= MIN_N)
     .sort((a, b) => b.c.mean - a.c.mean);
 
   const over  = rows.filter(r => r.c.mean > 0 && r.c.t >= T_CRIT);
@@ -1626,11 +1645,12 @@ function renderPositioning() {
   tgt.innerHTML = `
     <div class="rp-header">
       <div class="rp-eyebrow">Positioning &middot; ${meta.label} regime &middot; 6-month excess return vs SPY</div>
-      <div class="section-head"><h2>So what &mdash; is there a sector tilt?</h2></div>
+      <div class="section-head"><h2>So what: is there a sector tilt?</h2></div>
       <p class="rp-sub">
         A sector is called over- or under-weight only if its average 6-month return <em>relative to SPY</em>,
         in months that followed a ${meta.label} reading, clears |t| &ge; ${T_CRIT} with Newey-West standard errors
-        (six-month windows sampled monthly overlap, so n months carry roughly n/6 independent observations).
+        (six-month windows sampled monthly overlap, so n months carry roughly n/6 independent observations) and has at least ${MIN_N} months of history.
+        The bar is ${T_CRIT} and not 2 because eleven sectors are tested at once: at 2, chance alone would flag one of them about four times in ten.
         The regime is taken as known one month later, when its data is published.
       </p>
     </div>

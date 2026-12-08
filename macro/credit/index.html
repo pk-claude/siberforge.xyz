@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/lib/depth.css" />
 <script defer src="/lib/depth.js"></script>
 </head>
-<body data-section="macro" data-page="credit" data-page-sub="Credit" data-page-status-text="Initializing…" data-page-download="true">
+<body data-section="macro" data-page="credit" data-chart-range="10Y" data-page-sub="Credit" data-page-status-text="Initializing…" data-page-download="true">
 <main class="sf-page">
 <header class="sf-page-head">
   <div class="sf-eyebrow">Macro &middot; Credit</div>
@@ -42,12 +42,13 @@
   <p class="sf-dek" id="verdict">Reading the data&hellip;</p>
   <div class="sf-meta" id="asof"></div>
 </header>
-<p class="sf-intro">Credit conditions carry Fed policy into the real economy: when spreads widen and lenders pull back, borrowing gets dearer for everyone. Six signals: <a class="meth-link" href="#credit-conditions">NFCI and adjusted NFCI</a>, <a class="meth-link" href="#credit-spreads">Baa and Aaa corporate spreads</a>, the <a class="meth-link" href="#credit-curve">10Y&minus;3M curve</a> and the <a class="meth-link" href="#credit-curve">10-year real yield</a>.</p>
+<p class="sf-intro">Credit conditions carry Fed policy into the real economy. Two different prices are involved, and they can disagree: the <a class="meth-link" href="#credit-risk">price of risk</a> (the extra yield lenders want for lending to companies rather than the Treasury) and the <a class="meth-link" href="#credit-money">price of money</a> (the base rates every loan starts from).</p>
+
+<section class="sf-bottomline" id="credit-bottomline" aria-live="polite"><h2>Bottom line</h2><p>Reading the data&hellip;</p></section>
 
 <!-- Composite credit score hero -->
 <section class="cycle-score-section" id="credit-score-section"></section>
 
-<!-- Synthesis — moved above detail sections so the takeaway reads first -->
 <section class="cycle-section cycle-section-synthesis" id="credit-takeaway">
   <div class="cycle-section-head">
     <h2>What the score is made of</h2>
@@ -55,15 +56,41 @@
   </div>
 </section>
 
-<!-- Section 1: Financial conditions (NFCI + ANFCI) -->
+<section class="cycle-section" id="credit-risk">
+  <div class="cycle-section-head">
+    <h2>Price of risk</h2>
+    <p class="cycle-section-sub">How much extra lenders charge for taking credit and market risk. These numbers are low when investors are confident and jump when they are not, usually fast.</p>
+  </div>
+</section>
+
+<section class="cycle-section" id="credit-spreads">
+  <div class="cycle-section-head">
+    <h2>1. Credit spreads</h2>
+    <p class="cycle-section-sub">
+      A credit spread is the extra yield investors demand to hold corporate bonds instead of
+      Treasuries: the market's price of default risk. The long history here is Moody's Baa and
+      Aaa yields minus the 10-year Treasury, which is what the composite scores. FRED now carries
+      only about three years of the ICE BofA option-adjusted spreads (high yield and investment
+      grade), so those appear as short dashed lines and get no percentile. Grey bands are recessions:
+      spreads have widened sharply in each one.
+    </p>
+  </div>
+  <div class="cycle-chart-row">
+    <div class="cycle-chart-wrap"><canvas id="chart-spreads" data-range="Max"></canvas></div>
+    <div class="cycle-tiles" id="tiles-spreads"></div>
+  </div>
+  <p class="cycle-note" id="note-spreads"></p>
+</section>
+
 <section class="cycle-section" id="credit-conditions">
   <div class="cycle-section-head">
-    <h2>1. Financial conditions &mdash; NFCI &amp; ANFCI</h2>
+    <h2>2. Financial conditions: the Chicago Fed index</h2>
     <p class="cycle-section-sub">
-      Chicago Fed's National Financial Conditions Index aggregates 105 measures of money-market
-      stress, credit-market spreads, and leverage. Above 0 = tighter than average; below 0 = looser.
-      The adjusted version (ANFCI) controls for current cycle position, isolating "tightness vs.
-      what the cycle would imply." NFCI is largely coincident: it tightens as stress arrives, so treat readings above zero as confirmation rather than an early warning.
+      The National Financial Conditions Index combines 105 measures of risk, credit and leverage.
+      It is scaled so that zero is its average since 1971 and one unit is one standard deviation;
+      higher means tighter. The risk subindex (volatility and funding spreads) is the part closest to a
+      price of risk. The adjusted version (ANFCI) removes what the state of the economy would explain.
+      The index is coincident: it tightens as stress arrives, so it confirms trouble but does not warn of it.
     </p>
   </div>
   <div class="cycle-chart-row">
@@ -73,38 +100,40 @@
   <p class="cycle-note" id="note-conditions"></p>
 </section>
 
-<!-- Section 2: Credit spreads (HY + IG) -->
-<section class="cycle-section" id="credit-spreads">
+<section class="cycle-section" id="credit-money">
   <div class="cycle-section-head">
-    <h2>2. Credit spreads</h2>
-    <p class="cycle-section-sub">
-      A credit spread is the extra yield investors demand to hold corporate bonds instead of
-      Treasuries: the market's price of default risk. The long history here is Moody's Baa and
-      Aaa yields minus the 10-year Treasury, which is what the composite scores. FRED now carries
-      only about three years of the ICE BofA option-adjusted spreads (high yield and investment
-      grade), so those appear as short dashed lines. When high yield widens much faster than
-      investment grade, stress is concentrated in the weakest borrowers.
-    </p>
+    <h2>Price of money</h2>
+    <p class="cycle-section-sub">The base rates that loans are priced from. A company or household pays the base rate plus a spread, so high base rates make borrowing dear even when spreads are tight.</p>
   </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-spreads"></canvas></div>
-    <div class="cycle-tiles" id="tiles-spreads"></div>
-  </div>
-  <p class="cycle-note" id="note-spreads"></p>
 </section>
 
-<!-- Section 3: Yield curve & real yields -->
-<section class="cycle-section" id="credit-curve">
+<section class="cycle-section" id="credit-rates">
   <div class="cycle-section-head">
-    <h2>3. Yield curve &amp; real yields</h2>
+    <h2>3. The level of rates</h2>
     <p class="cycle-section-sub">
-      The 10Y-3M curve is the NY Fed's preferred recession-model input. Inversion (negative spread)
-      preceded every US recession since 1968 with a lag of roughly 6-18 months, and also inverted from 2022 into 2025 with no recession following. The 10-year real yield (TIPS) is the
-      long-term cost of borrowing after expected inflation; it averaged about 0.4% from 2010 to 2019.
+      The 10-year Treasury yield is the benchmark for long-term borrowing; the 30-year mortgage rate is what
+      it costs households; the 10-year real yield (from inflation-protected Treasuries, available since 2003)
+      is the cost after expected inflation. Each tile ranks today against the last 20 years.
     </p>
   </div>
   <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-curve"></canvas></div>
+    <div class="cycle-chart-wrap"><canvas id="chart-rates" data-range="Max"></canvas></div>
+    <div class="cycle-tiles" id="tiles-rates"></div>
+  </div>
+  <p class="cycle-note" id="note-rates"></p>
+</section>
+
+<section class="cycle-section" id="credit-curve">
+  <div class="cycle-section-head">
+    <h2>4. Yield curve</h2>
+    <p class="cycle-section-sub">
+      The 10-year Treasury yield minus the 3-month bill rate, the input to the NY Fed's recession model.
+      The curve inverted (went below zero) before every US recession since 1968, with a lag of roughly 6 to 18 months.
+      It also inverted from 2022 into 2025 with no recession following. Grey bands are recessions.
+    </p>
+  </div>
+  <div class="cycle-chart-row">
+    <div class="cycle-chart-wrap"><canvas id="chart-curve" data-range="Max"></canvas></div>
     <div class="cycle-tiles" id="tiles-curve"></div>
   </div>
   <p class="cycle-note" id="note-curve"></p>
@@ -113,7 +142,7 @@
 <details class="sf-method-block" id="method">
   <summary>Methodology &amp; sources</summary>
   <p><b>Score.</b> Each input is ranked against its own last 20 years, with the direction set so that 100 means the most risk; the score is their weighted average. The inputs, weights and transforms are listed under &ldquo;How this score is built&rdquo; next to the score.</p>
-  <p><b>Data.</b> Data: FRED. NFCI/ANFCI Chicago Fed; OAS spreads ICE BofA; curve / real yields US Treasury via FRED. Read from a static snapshot refreshed twice each weekday.</p>
+  <p><b>Data.</b> Data: FRED. NFCI, its risk, credit and leverage subindexes and ANFCI from the Chicago Fed; Baa and Aaa spreads from Moody's; OAS spreads from ICE BofA; Treasury yields, the curve and real yields from the US Treasury; the 30-year mortgage rate from Freddie Mac; recession dates from NBER, all via FRED. Every percentile on this page ranks the latest value within its own last 20 years. Read from a static snapshot refreshed twice each weekday.</p>
   <p><b>Limits.</b> History uses today&rsquo;s revised figures. BLS published no October 2025 CPI or household-survey data; that month is interpolated so year-over-year rates span 12 months. Thresholds quoted in the tiles are reference points from history, not rules. More on <a href="/about/">sources and method</a>.</p>
 </details>
 </main>

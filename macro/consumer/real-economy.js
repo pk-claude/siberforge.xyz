@@ -170,6 +170,7 @@ async function loadAllData() {
     ['PCE', 'DSPI', 'PSAVERT', 'TDSP'],
     ['CES0500000003', 'CPIAUCSL', 'IC4WSA', 'DRCCLACBS', 'UMCSENT'],
     ['DSPIC96', 'REVOLSL', 'DRALACBS'],
+    ['PCEPI', 'RRSFS'],
   ];
   const errors = [];
   for (const b of fredBatches) {
@@ -193,6 +194,14 @@ async function loadAllData() {
   state.series._realWages = shared_realWages(state.series);
   if (state.series.DSPIC96) state.series._dspic96Yoy = yoyPct(state.series.DSPIC96);
   if (state.series.REVOLSL) state.series._revolvingYoy = yoyPct(state.series.REVOLSL);
+  // Spending adjusted for inflation: PCE in dollars divided by the PCE price
+  // index. Plotting dollar spending beside real wages would mix two units.
+  if (state.series.PCE && state.series.PCEPI) {
+    const px = new Map(state.series.PCEPI.map(o => [o.date, o.value]));
+    const real = state.series.PCE.filter(o => px.get(o.date) > 0).map(o => ({ date: o.date, value: o.value / px.get(o.date) }));
+    state.series._realPceYoy = yoyPct(real);
+  }
+  if (state.series.RRSFS) state.series._rrsfsYoy = yoyPct(state.series.RRSFS);
 }
 
 
@@ -234,7 +243,7 @@ function renderIncome() {
       label: 'Real wages YoY',
       value: lrw ? `${lrw.value >= 0 ? '+' : ''}${fmt(lrw.value, 1)}%` : '—',
       meta: rw12m && lrw ? `12m change: ${(lrw.value - rw12m.value >= 0 ? '+' : '')}${fmt(lrw.value - rw12m.value, 1)}pp` : '',
-      threshold: 'hourly earnings growth less CPI inflation',
+      threshold: 'hourly earnings growth less CPI inflation · within 0.5pp of zero is roughly flat',
       status: lrw ? (lrw.value > 0.5 ? 'ok' : lrw.value > -0.5 ? 'caution' : 'warn') : '',
     },
     {
@@ -242,7 +251,7 @@ function renderIncome() {
       label: 'Personal saving rate',
       value: lsav ? `${fmt(lsav.value, 1)}%` : '—',
       meta: sav12m && lsav ? `12m ago: ${fmt(sav12m.value, 1)}%` : '',
-      threshold: '2015–19 average 6.1%',
+      threshold: '&gt; 5% comfortable · &lt; 3.5% very thin · 2015–19 average 6.1%',
       status: lsav ? (lsav.value > 5 ? 'ok' : lsav.value > 3.5 ? 'caution' : 'warn') : '',
     },
   ];
@@ -251,17 +260,17 @@ function renderIncome() {
   let note = '<strong>Current read:</strong> ';
   if (ldspic && lrw) {
     if (ldspic.value > 1 && lrw.value > 0) 
-      note += `Both real disposable income (+${fmt(ldspic.value, 1)}%) and real wages (+${fmt(lrw.value, 1)}%) positive — purchasing power expanding. Consumers can spend more in real terms. `;
+      note += `Both real disposable income (+${fmt(ldspic.value, 1)}%) and real wages (+${fmt(lrw.value, 1)}%) positive: purchasing power is rising. `;
     else if (ldspic.value < 0 && lrw.value < 0)
-      note += `Both real disposable income (${fmt(ldspic.value, 1)}%) and real wages (${fmt(lrw.value, 1)}%) negative — purchasing power contracting. `;
+      note += `Both real disposable income (${fmt(ldspic.value, 1)}%) and real wages (${fmt(lrw.value, 1)}%) negative: purchasing power is falling. `;
     else
-      note += `Mixed signal: real disposable income ${ldspic.value >= 0 ? '+' : ''}${fmt(ldspic.value, 1)}%, real wages ${lrw.value >= 0 ? '+' : ''}${fmt(lrw.value, 1)}%. `;
+      note += `Mixed: real disposable income ${ldspic.value >= 0 ? '+' : ''}${fmt(ldspic.value, 1)}%, real wages ${lrw.value >= 0 ? '+' : ''}${fmt(lrw.value, 1)}%. `;
   }
   if (ldspic && lrw && lsav) {
     if (ldspic.value > 1 && lrw.value >= 0 && lsav.value > 5)
-      note += `<em>Benign scenario: income growing, wages keeping up with inflation, saving rate healthy. Consumers have room to spend or build cushion.</em>`;
+      note += `<em>Income is growing, wages are keeping up with prices and the saving rate is above 5%, so households have room to spend.</em>`;
     else if (ldspic.value < 0 && lsav.value < 3.5)
-      note += `<em>Squeeze scenario: real income falling AND saving rate depleted. Consumers will cut discretionary spending or increase borrowing.</em>`;
+      note += `<em>Real income is falling and the saving rate is below 3.5%. Households can keep spending only by borrowing more or saving even less.</em>`;
   }
   el('note-income').innerHTML = note;
 }
@@ -275,7 +284,7 @@ function renderCredit() {
   const tdsp = state.series.TDSP || [];
 
   timeSeriesChart(el('chart-credit'), [
-    { label: 'Revolving Credit YoY', data: revolvingYoy.map(o => ({ x: o.date, y: o.value })),
+    { label: 'Revolving credit YoY (dollars)', data: revolvingYoy.map(o => ({ x: o.date, y: o.value })),
       borderColor: '#5a9cff', borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0.1 },
     { label: 'Credit Card Delinquency Rate', data: ccDelinq.map(o => ({ x: o.date, y: o.value })),
       borderColor: '#f7a700', borderWidth: 1.4, pointRadius: 0, fill: false, tension: 0.1 },
@@ -301,15 +310,15 @@ function renderCredit() {
       label: 'Revolving credit YoY',
       value: lrevolving ? `${lrevolving.value >= 0 ? '+' : ''}${fmt(lrevolving.value, 1)}%` : '—',
       meta: revolving12m && lrevolving ? `12m change: ${(lrevolving.value - revolving12m.value >= 0 ? '+' : '')}${fmt(lrevolving.value - revolving12m.value, 1)}pp` : '',
-      threshold: '&gt; 5% = aggressive borrowing · &lt; 0% = paydown',
-      status: lrevolving ? (lrevolving.value > 3 ? 'warn' : lrevolving.value > 0 ? 'caution' : 'ok') : '',
+      threshold: 'in dollars, not adjusted for inflation · neither good nor bad alone: read it with delinquencies',
+      status: '',
     },
     {
       metric: 'DRCCLACBS',
       label: 'Credit card delinquency',
       value: lccDelinq ? `${fmt(lccDelinq.value, 2)}%` : '—',
       meta: ccDelinqPct != null ? `${ordinal(ccDelinqPct)} %ile since 1991` : '',
-      threshold: 'peak 6.8% in Q2 2009',
+      threshold: '&lt; 2.5% low · &gt; 4% high · peak 6.8% in Q2 2009',
       status: lccDelinq ? (lccDelinq.value < 2.5 ? 'ok' : lccDelinq.value < 4 ? 'caution' : 'warn') : '',
     },
     {
@@ -325,7 +334,7 @@ function renderCredit() {
       label: 'Debt service ratio',
       value: ltdsp ? `${fmt(ltdsp.value, 1)}%` : '—',
       meta: tdspPct != null ? `${ordinal(tdspPct)} %ile since 2005` : '',
-      threshold: 'peak 15.8% in Q4 2007 · low 9.1% in Q1 2021',
+      threshold: '&lt; 11.5% low · &gt; 13.5% high · peak 15.8% in Q4 2007 · low 9.1% in Q1 2021',
       status: ltdsp ? (ltdsp.value < 11.5 ? 'ok' : ltdsp.value < 13.5 ? 'caution' : 'warn') : '',
     },
   ];
@@ -333,12 +342,15 @@ function renderCredit() {
 
   let note = '<strong>Current read:</strong> ';
   if (lrevolving && lccDelinq) {
-    if (lrevolving.value > 5 && lccDelinq.value > 3)
-      note += `Late-cycle pattern: revolving credit growing (${lrevolving.value >= 0 ? '+' : ''}${fmt(lrevolving.value, 1)}%) AND delinquencies elevated (${fmt(lccDelinq.value, 2)}%). Consumers borrowing AND defaulting at the margin. `;
-    else if (lrevolving.value < 0 && lccDelinq.value < 2.5)
-      note += `Healthy pattern: consumers paying down revolving credit (${fmt(lrevolving.value, 1)}%) with low delinquencies (${fmt(lccDelinq.value, 2)}%). `;
-    else
-      note += `Mixed: revolving credit ${lrevolving.value >= 0 ? '+' : ''}${fmt(lrevolving.value, 1)}%, CC delinquency ${fmt(lccDelinq.value, 2)}%. `;
+    const d4 = valueMonthsAgo(ccDelinq, 4);
+    const dir = d4 ? (lccDelinq.value > d4.value + 0.1 ? 'rising' : lccDelinq.value < d4.value - 0.1 ? 'falling' : 'flat') : null;
+    const g = `${lrevolving.value >= 0 ? '+' : ''}${fmt(lrevolving.value, 1)}%`;
+    note += `Card and other revolving balances are ${g} from a year earlier in dollars. Borrowing growth alone says little: it rises when households are confident and also when they are short of cash. `;
+    note += `Card delinquency is ${fmt(lccDelinq.value, 2)}%${d4 ? `, ${dir === 'flat' ? 'about the same as' : dir === 'rising' ? 'up from' : 'down from'} ${fmt(d4.value, 2)}% a year earlier` : ''}`;
+    if (ccDelinqPct != null) note += ` (${ordinal(ccDelinqPct)} percentile since 1991)`;
+    note += '. ';
+    if (lrevolving.value > 5 && dir === 'rising') note += `<em>Balances growing fast while more borrowers fall behind is the combination that points to strain.</em> `;
+    else if (lrevolving.value < 0 && dir === 'rising') note += `<em>Balances shrinking while delinquencies rise usually means lenders are cutting credit lines.</em> `;
   }
   if (lautoDelinq) note += `Delinquencies across all bank loans are ${fmt(lautoDelinq.value, 2)}%.`;
   el('note-credit').innerHTML = note;
@@ -348,6 +360,8 @@ function renderCredit() {
 
 function renderConsumer() {
   const pceYoy = state.series._pceYoy || [];
+  const realPceYoy = state.series._realPceYoy || [];
+  const rrsfsYoy = state.series._rrsfsYoy || [];
   const dspiYoy = state.series._dspiYoy || [];
   const savings = state.series.PSAVERT || [];
   const realW = state.series._realWages || [];
@@ -356,17 +370,17 @@ function renderConsumer() {
   const sentiment = state.series.UMCSENT || [];
 
   timeSeriesChart(el('chart-consumer'), [
-    { label: 'PCE YoY', data: pceYoy.map(o => ({ x: o.date, y: o.value })),
+    { label: 'Real consumer spending YoY (PCE after inflation)', data: realPceYoy.map(o => ({ x: o.date, y: o.value })),
       borderColor: '#5a9cff', borderWidth: 1.4, pointRadius: 0, fill: false, tension: 0.1 },
     { label: 'Real Wages YoY (AHE − CPI)', data: realW.map(o => ({ x: o.date, y: o.value })),
       borderColor: '#3ecf8e', backgroundColor: 'rgba(62, 207, 142, 0.10)', borderWidth: 1.7, pointRadius: 0, fill: true, tension: 0.1 },
     { label: 'Personal Saving Rate (right axis)', data: savings.map(o => ({ x: o.date, y: o.value })),
       borderColor: '#f7a700', borderWidth: 1.4, pointRadius: 0, fill: false, tension: 0.1, yAxisID: 'y1' },
   ], {
-    yTitle: 'YoY (%)',
-    y2: { yTitle: 'savings rate (%)', yTicks: v => `${v}%` },
+    yTitle: 'YoY, after inflation (%)',
+    y2: { yTitle: 'saving rate (%)', yTicks: v => `${v}%` },
     extraPlugins: [thresholdLinePlugin([
-      { value: 0, label: '0% real wages', color: 'rgba(138, 148, 163, 0.5)' },
+      { value: 0, label: '0%', color: 'rgba(138, 148, 163, 0.5)' },
     ])],
   });
 
@@ -374,65 +388,64 @@ function renderConsumer() {
   const lrw = latestValue(realW), ldel = latestValue(delinq), lcla = latestValue(claims), lsent = latestValue(sentiment);
   const tdsp = latestValue(state.series.TDSP || []);
 
+  const lrp = latestValue(realPceYoy), lrs = latestValue(rrsfsYoy);
+  // Claims: no fixed level marks a downturn, so colour by the rise from the 12-month low.
+  const cl52 = claims.slice(-52);
+  const claimsLow = cl52.length ? Math.min(...cl52.map(o => o.value)) : null;
+  const claimsRise = lcla && claimsLow != null ? lcla.value - claimsLow : null;
+
+  // Real wages, saving rate, debt service and card delinquency have their tiles
+  // in the two sections below; they are not repeated here.
   const tiles = [
     {
-      metric: 'REAL_WAGES',
-      label: 'Real wages',
-      value: lrw ? `${lrw.value >= 0 ? '+' : ''}${fmt(lrw.value, 1)}%` : '—',
-      meta: 'hourly earnings YoY − CPI YoY',
-      threshold: '&gt; 0 = rising purchasing power',
-      status: lrw ? (lrw.value > 0.5 ? 'ok' : lrw.value > -0.5 ? 'caution' : 'warn') : '',
+      metric: 'PCE',
+      label: 'Real consumer spending YoY',
+      value: lrp ? `${lrp.value >= 0 ? '+' : ''}${fmt(lrp.value, 1)}%` : '—',
+      meta: lpce ? `in dollars: ${lpce.value >= 0 ? '+' : ''}${fmt(lpce.value, 1)}% · the gap is inflation` : 'PCE divided by the PCE price index',
+      threshold: '2 to 3% is typical of expansions · below 0 has come with recessions',
+      status: lrp ? (lrp.value >= 2 ? 'ok' : lrp.value >= 0 ? 'caution' : 'warn') : '',
     },
     {
-      metric: 'PSAVERT',
-      label: 'Personal saving rate',
-      value: lsav ? `${fmt(lsav.value, 1)}%` : '—',
-      meta: 'monthly saving / disposable income',
-      threshold: '2015–19 average 6.1% · below 4% is a thin cushion',
-      status: lsav ? (lsav.value > 5 ? 'ok' : lsav.value > 3.5 ? 'caution' : 'warn') : '',
-    },
-    {
-      metric: 'TDSP',
-      label: 'Debt service ratio',
-      value: tdsp ? `${fmt(tdsp.value, 1)}%` : '—',
-      meta: 'household debt service / DPI',
-      threshold: 'peak 15.8% in Q4 2007 · low 9.1% in Q1 2021',
-      status: tdsp ? (tdsp.value < 11.5 ? 'ok' : tdsp.value < 13.5 ? 'caution' : 'warn') : '',
-    },
-    {
-      metric: 'DRCCLACBS',
-      label: 'CC delinquency rate',
-      value: ldel ? `${fmt(ldel.value, 2)}%` : '—',
-      meta: 'commercial banks, 30+ days past due',
-      threshold: 'peak 6.8% in Q2 2009',
-      status: ldel ? (ldel.value < 2.5 ? 'ok' : ldel.value < 4 ? 'caution' : 'warn') : '',
+      label: 'Real retail sales YoY',
+      value: lrs ? `${lrs.value >= 0 ? '+' : ''}${fmt(lrs.value, 1)}%` : '—',
+      meta: 'goods and restaurants, after inflation · about a third of spending',
+      threshold: 'below 0 = fewer goods bought than a year ago',
+      status: lrs ? (lrs.value >= 1 ? 'ok' : lrs.value >= 0 ? 'caution' : 'warn') : '',
     },
     {
       metric: 'IC4WSA',
       label: 'Jobless claims (4wk MA)',
       value: lcla ? `${(lcla.value / 1000).toFixed(0)}K` : '—',
-      meta: 'real-time labor demand',
-      threshold: '&gt; 300K historically marks turning points',
-      status: lcla ? (lcla.value < 240000 ? 'ok' : lcla.value < 300000 ? 'caution' : 'warn') : '',
+      meta: claimsRise != null ? `${(claimsRise / 1000).toFixed(0)}K above the 12-month low` : 'weekly layoffs signal',
+      threshold: 'no fixed level marks a downturn · a rise of 50K or more above the 12-month low is worth attention',
+      status: claimsRise != null ? (claimsRise < 25000 ? 'ok' : claimsRise < 50000 ? 'caution' : 'warn') : '',
     },
     {
       metric: 'UMCSENT',
       label: 'UMich Consumer Sentiment',
       value: lsent ? `${fmt(lsent.value, 0)}` : '—',
       meta: 'index, 1966 Q1 = 100',
-      threshold: 'average since 1978: about 84',
+      threshold: '&gt; 80 near the average since 1978 (84) · &lt; 65 very low',
       status: lsent ? (lsent.value > 80 ? 'ok' : lsent.value > 65 ? 'caution' : 'warn') : '',
     },
   ];
   renderTiles('tiles-consumer', tiles);
 
   let note = '<strong>Current read:</strong> ';
-  if (lrw && lsav) {
-    if (lrw.value > 0.5 && lsav.value > 5)            note += `Consumer in healthy shape: real wages ${lrw.value >= 0 ? '+' : ''}${fmt(lrw.value, 1)}%, saving rate ${fmt(lsav.value, 1)}%. Spending power supportive of demand. `;
-    else if (lrw.value < 0 && lsav.value < 4)         note += `<em>Consumer stretched: real wages ${fmt(lrw.value, 1)}% (negative) AND saving rate ${fmt(lsav.value, 1)}% (depleted). Spending will need to slow.</em> `;
-    else                                              note += `Consumer mixed: real wages ${lrw.value >= 0 ? '+' : ''}${fmt(lrw.value, 1)}%, saving ${fmt(lsav.value, 1)}%. `;
+  if (lrp) {
+    note += `Spending after inflation is ${lrp.value >= 0 ? 'up' : 'down'} ${fmt(Math.abs(lrp.value), 1)}% from a year earlier`;
+    if (lpce) note += ` (${lpce.value >= 0 ? '+' : ''}${fmt(lpce.value, 1)}% in dollars)`;
+    note += '. ';
   }
-  if (ldel) { const d4 = valueMonthsAgo(delinq, 4); note += `Credit card delinquency is ${fmt(ldel.value, 2)}%${d4 ? `, ${ldel.value > d4.value ? 'up' : 'down'} from ${fmt(d4.value, 2)}% a year earlier` : ''}.`; }
+  if (lrw && lsav) {
+    if (lrw.value > 0.5 && lsav.value > 5)       note += `Real wages are ${lrw.value >= 0 ? '+' : ''}${fmt(lrw.value, 1)}% and the saving rate is ${fmt(lsav.value, 1)}%: income, not savings, is paying for the spending. `;
+    else if (lrw.value < 0 && lrp && lrp.value > 0) note += `<em>Real wages are ${fmt(lrw.value, 1)}% while real spending is still growing, and the saving rate is ${fmt(lsav.value, 1)}%. Spending is running ahead of pay, which lasts only while households save less, borrow more or more people work.</em> `;
+    else if (lrw.value < 0 && lsav.value < 4)    note += `<em>Real wages are ${fmt(lrw.value, 1)}% and the saving rate is only ${fmt(lsav.value, 1)}%: little room to keep spending.</em> `;
+    else                                         note += `Real wages are ${lrw.value >= 0 ? '+' : ''}${fmt(lrw.value, 1)}% and the saving rate is ${fmt(lsav.value, 1)}%. `;
+  }
+  if (lsent) note += lsent.value < 65
+    ? `Sentiment is ${fmt(lsent.value, 0)}, much weaker than spending. Since 2021 it has tracked prices and politics more than purchases.`
+    : `Sentiment is ${fmt(lsent.value, 0)}.`;
   el('note-consumer').innerHTML = note;
 }
 
@@ -502,7 +515,7 @@ function renderSynthesis() {
 
 async function main() {
   try {
-    setStatus('stale', 'Loading consumer + housing data…');
+    setStatus('stale', 'Loading consumer data…');
     await Promise.all([loadRecessionRanges(), loadAllData()]);
 
     renderHealthScore();

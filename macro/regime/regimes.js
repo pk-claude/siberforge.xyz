@@ -256,3 +256,68 @@ export function regimeConviction(latest, smoothed) {
   if (margin < 0.75)            return { label: 'MEDIUM', color: '#f7a700', margin, desc: `Clear of the boundary (${why}).` };
   return                               { label: 'HIGH',   color: '#3ecf8e', margin, desc: `Deep in the quadrant (${why}).` };
 }
+
+// ---------------------------------------------------------------------------
+// The live call (Dec 2026).
+//
+// The raw monthly quadrant is a sign test at zero, and since 1996 it has
+// changed 98 times in 368 months (median run: two months; 38% of months sit
+// within a quarter of a standard deviation of a boundary). A 3-month vote on
+// top of that still printed "Stagflation" from a 1-1-1 tie with both axes at
+// zero. The call below is built to say nothing when there is nothing to say:
+//
+//   1. Average each axis over the last three complete months.
+//   2. Dead band: an axis only counts as above/below its norm once the average
+//      is more than NEUTRAL_Z from zero.
+//   3. Hysteresis: once an axis is "above", it stays above until the average
+//      crosses zero (and the same below), so a reading hovering at +/-0.25
+//      does not flip the call month after month.
+//   4. A quadrant is named only when BOTH axes are off the norm. Otherwise the
+//      call is null: "no clear regime".
+//
+// Historical tables (base rates, sector returns, the backtest) still use the
+// raw monthly classification; this function only governs what the site SAYS
+// about today.
+// ---------------------------------------------------------------------------
+export const NEUTRAL_Z = 0.25;
+
+export function regimeCall(regimeMap, window = 3) {
+  const months = [...regimeMap.keys()].sort();
+  if (!months.length) return null;
+  const step = (s, z) => z > NEUTRAL_Z ? 1 : z < -NEUTRAL_Z ? -1 : ((s > 0 && z > 0) || (s < 0 && z < 0)) ? s : 0;
+  let sg = 0, si = 0;
+  const history = [];
+  for (let k = 0; k < months.length; k++) {
+    const tail = months.slice(Math.max(0, k - window + 1), k + 1).map(ym => regimeMap.get(ym));
+    const g = tail.reduce((t, o) => t + o.growthZ, 0) / tail.length;
+    const i = tail.reduce((t, o) => t + o.inflationZ, 0) / tail.length;
+    sg = step(sg, g); si = step(si, i);
+    history.push({ ym: months[k], g, i, sg, si, regime: sg && si ? classifyRegime(sg, si) : null });
+  }
+  const cur = history[history.length - 1];
+  // How often the call itself has changed (a move into or out of "no clear
+  // regime" counts), and how much of the time it names a quadrant at all.
+  const h = history.filter(o => o.ym >= '1996-01');
+  let changes = 0, named = 0;
+  for (let k = 0; k < h.length; k++) { if (k && h[k].regime !== h[k - 1].regime) changes++; if (h[k].regime) named++; }
+  // Months the current call has stood.
+  let held = 1;
+  for (let k = history.length - 2; k >= 0 && history[k].regime === cur.regime; k--) held++;
+  const margin = Math.min(Math.abs(cur.g), Math.abs(cur.i));
+  return {
+    ...cur, window, history, held, since: history[history.length - held].ym,
+    nominal: classifyRegime(cur.g, cur.i),
+    margin,
+    conviction: !cur.regime ? null : margin < 0.5 ? 'low' : margin < 1 ? 'medium' : 'high',
+    changesPerYear: h.length > 24 ? changes / (h.length / 12) : null,
+    namedShare: h.length ? named / h.length : null,
+  };
+}
+
+// Plain words for one axis of the call.
+export function axisWords(z, state, what) {
+  if (!Number.isFinite(z)) return '';
+  if (!state) return `${what} close to its 10-year norm`;
+  const far = Math.abs(z) >= 1 ? 'well ' : Math.abs(z) < NEUTRAL_Z ? 'slightly ' : '';
+  return `${what} ${far}${state > 0 ? 'above' : 'below'} its 10-year norm`;
+}

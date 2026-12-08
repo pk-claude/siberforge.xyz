@@ -102,15 +102,12 @@ export default async function handler(req, res) {
         };
       });
 
-    // Deduplicate: a single release can appear multiple times if FRED lists it
-    // per-series. Keep the earliest date per release_id.
-    const byId = new Map();
-    for (const it of items) {
-      if (!byId.has(it.release_id) || it.date < byId.get(it.release_id).date) {
-        byId.set(it.release_id, it);
-      }
-    }
-    const releases = [...byId.values()].sort((a, b) => a.date.localeCompare(b.date));
+    // Deduplicate exact repeats only (same release on the same date). Weekly
+    // releases such as jobless claims and mortgage rates legitimately appear
+    // several times inside the horizon, so every date is kept.
+    const seen = new Map();
+    for (const it of items) seen.set(`${it.release_id}|${it.date}`, it);
+    const releases = [...seen.values()].sort((a, b) => a.date.localeCompare(b.date) || a.release_id - b.release_id);
 
     res.setHeader('Cache-Control', 'public, s-maxage=21600, stale-while-revalidate=86400');
     return res.status(200).json({

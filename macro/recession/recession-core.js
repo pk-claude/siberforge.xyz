@@ -206,7 +206,17 @@ export function calibrate(series, test, usrec) {
     falseAlarms.push(ymOf(ep.start).slice(0, 4));
   }
   leads.sort((a, b) => a - b);
+  // Of the months the signal was on outside a recession (and old enough to
+  // judge), the share followed by a recession start within 12 months. This is
+  // the number a reader wants: "it is on, so how often did one follow?"
+  const inRec = k => ranges.some(([s, e]) => k >= idx(s) && k <= idx(e));
+  const judged = fireMonths.filter(k => !inRec(k) && idx(lastYm) - k >= 12);
+  const followed = judged.filter(k => ranges.some(([s]) => idx(s) > k && idx(s) - k <= 12)).length;
+  const allMonths = [...vals.keys()].map(idx).filter(k => !inRec(k) && idx(lastYm) - k >= 12);
+  const baseFollowed = allMonths.filter(k => ranges.some(([s]) => idx(s) > k && idx(s) - k <= 12)).length;
   return {
+    onMonths: judged.length, onFollowed: followed,
+    baseRate: allMonths.length ? baseFollowed / allMonths.length * 100 : null,
     covered: covered.length, caught: leads.length,
     medianLead: leads.length ? leads[Math.floor((leads.length - 1) / 2)] : null,
     episodes: episodes.length, falseAlarms, open,

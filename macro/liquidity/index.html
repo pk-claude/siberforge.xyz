@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/lib/depth.css" />
 <script defer src="/lib/depth.js"></script>
 </head>
-<body data-section="macro" data-page="liquidity" data-page-sub="Liquidity & Fiscal" data-page-status-text="Loading&hellip;">
+<body data-section="macro" data-page="liquidity" data-chart-range="10Y" data-page-sub="Liquidity & Fiscal" data-page-status-text="Loading&hellip;">
 <main class="sf-page">
 <header class="sf-page-head">
   <div class="sf-eyebrow">Macro &middot; Liquidity &amp; Fiscal</div>
@@ -46,18 +46,19 @@
 <section class="cycle-section">
   <div class="cycle-section-head">
     <h2>1. Net Fed liquidity</h2>
-    <p class="cycle-section-sub">Fed balance sheet minus the Treasury's cash account (TGA) minus overnight reverse repo: the part of the Fed's balance sheet that sits in the banking system and markets. It tracked equities closely in 2020&ndash;2023; the relationship is loose over longer periods, so read it as a flow gauge, not a price target.</p>
+    <p class="cycle-section-sub">Fed balance sheet minus the Treasury's cash account (TGA) minus overnight reverse repo: the part of the Fed's balance sheet that sits in the banking system and markets. It is widely charted against the S&amp;P 500. The note under the chart tests that link with the data: read this as a gauge of what the Fed and Treasury are doing to cash in the system, not as a guide to stock prices.</p>
   </div>
   <div class="cycle-chart-row">
     <div class="cycle-chart-wrap"><canvas id="chart-netliq"></canvas></div>
     <div class="cycle-tiles" id="tiles-netliq"></div>
   </div>
+  <p class="cycle-note" id="note-netliq"></p>
 </section>
 
 <section class="cycle-section">
   <div class="cycle-section-head">
     <h2>2. Bank reserves</h2>
-    <p class="cycle-section-sub">Reserves as a share of GDP. When reserves become scarce, repo rates spike (September 2019). The Fed ended balance-sheet runoff on 1 December 2025 and has let its balance sheet grow since, to keep reserves ample.</p>
+    <p class="cycle-section-sub">Reserves are the cash banks hold at the Fed, shown as a share of GDP. When they become scarce, overnight lending rates spike, as in September 2019. The Fed ended balance-sheet runoff on 1 December 2025 to keep reserves ample. The two dashed lines are both read from this series: the September 2019 low and the level on the day runoff ended.</p>
   </div>
   <div class="cycle-chart-row">
     <div class="cycle-chart-wrap"><canvas id="chart-res"></canvas></div>
@@ -68,7 +69,7 @@
 <section class="cycle-section">
   <div class="cycle-section-head">
     <h2>3. Deficit and the interest burden</h2>
-    <p class="cycle-section-sub">A running 12-month federal deficit (Monthly Treasury Statement) against nominal GDP, and federal interest payments as a share of federal receipts. Large deficits outside recessions add Treasury supply and can lift the term premium.</p>
+    <p class="cycle-section-sub">A running 12-month federal deficit (Monthly Treasury Statement) against nominal GDP, and gross federal interest payments as a share of federal receipts (national-accounts basis). Large deficits outside recessions add Treasury supply and can lift the term premium.</p>
   </div>
   <div class="cycle-chart-row">
     <div class="cycle-chart-wrap"><canvas id="chart-fiscal"></canvas></div>
@@ -78,8 +79,8 @@
 
 <details class="sf-method-block" id="method">
   <summary>Methodology &amp; sources</summary>
-  <p>FRED: WALCL (Fed total assets, $mn, weekly), WTREGEN (TGA, $mn, weekly), RRPONTSYD (overnight reverse repo, $bn, daily; weekly average used), WRESBAL (reserve balances, $mn), SP500, MTSDS133FMS (monthly federal surplus/deficit, $mn), GDP (nominal, SAAR), A091RC1Q027SBEA (federal interest payments, SAAR), FGRECPT (federal current receipts, SAAR), GFDEGDQ188S (federal debt held by the public and intragovernmental, % of GDP).</p>
-  <p>Net liquidity = WALCL &minus; TGA &minus; RRP, all converted to $bn. The 12-month deficit sums the last 12 monthly statements and divides by the latest quarterly nominal GDP (annualized). FRED's S&amp;P 500 series only covers the last 10 years.</p>
+  <p>FRED: WALCL (Fed total assets, $mn, weekly), WTREGEN (TGA, $mn, weekly), RRPONTSYD (overnight reverse repo, $bn, daily; the value on each Wednesday balance-sheet date is used, and the facility is counted from 23 September 2013), WRESBAL (reserve balances, $mn), SP500, MTSDS133FMS (monthly federal surplus/deficit, $mn), GDP (nominal, SAAR), A091RC1Q027SBEA (federal gross interest payments, national accounts, SAAR), FGRECPT (federal current receipts, SAAR), GFDEGDQ188S (gross federal debt, which includes debt held in government trust funds, % of GDP), USREC (NBER recession months).</p>
+  <p>Net liquidity = WALCL &minus; TGA &minus; RRP, all converted to $bn. Reserves and each 12-month deficit are divided by the nominal GDP (annualized) of the latest quarter published on or before that date, so the newest points use GDP that is one or two quarters old and read slightly high. The 12-month deficit sums the last 12 monthly statements. The deficit benchmark is the average of that series since 1990 over months that NBER does not date as recession. Interest is compared with receipts of the same quarter. The S&amp;P 500 correlations use 13-week percentage changes of both series on Wednesday dates; FRED's S&amp;P 500 series only covers the last 10 years.</p>
 </details>
 
 </main>

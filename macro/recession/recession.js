@@ -374,17 +374,18 @@ function renderCalibration(signals, seriesBySignal, composite, usrec) {
   const tgt = document.getElementById('calibration');
   if (!tgt) return;
   const row = (label, cal) => {
-    if (!cal) return `<tr><th>${label}</th><td colspan="4">insufficient history</td></tr>`;
+    if (!cal) return `<tr><th>${label}</th><td colspan="5">insufficient history</td></tr>`;
     const lead = cal.medianLead == null ? '—' : cal.medianLead > 0 ? `${cal.medianLead} mo before` : cal.medianLead === 0 ? 'same month' : `${-cal.medianLead} mo after`;
     const fa = cal.falseAlarms.length
       ? `${cal.falseAlarms.length} of ${cal.episodes} episodes <span class="muted">(${[...new Set(cal.falseAlarms)].join(', ')})</span>`
       : `0 of ${cal.episodes} episodes`;
-    return `<tr><th>${label}</th><td>${cal.caught} of ${cal.covered}</td><td>${lead}</td><td>${fa}${cal.open ? ` <span class="muted">+ ${cal.open} too recent to judge</span>` : ''}</td><td>${cal.since.slice(0, 4)}</td></tr>`;
+    const cond = cal.onMonths ? `${Math.round(cal.onFollowed / cal.onMonths * 100)}% <span class="muted">of ${cal.onMonths} months; ${cal.baseRate == null ? '' : Math.round(cal.baseRate) + '% for any month'}</span>` : '—';
+    return `<tr><th>${label}</th><td>${cal.caught} of ${cal.covered}</td><td>${lead}</td><td>${cond}</td><td>${fa}${cal.open ? ` <span class="muted">+ ${cal.open} too recent to judge</span>` : ''}</td><td>${cal.since.slice(0, 4)}</td></tr>`;
   };
   const rows = signals.map(sig => row(sig.label, calibrate(seriesBySignal[sig.id], v => isTriggered(v, sig), usrec)));
   rows.push(row('<em>Composite: 2 or more</em>', calibrate(composite.map(o => ({ date: o.date, value: o.count })), v => v >= 2, usrec)));
-  tgt.innerHTML = `<table class="sf-table"><thead><tr><th>Signal</th><th>Recessions caught</th><th>Median timing vs start</th><th>False alarms</th><th>Data since</th></tr></thead><tbody>${rows.join('')}</tbody></table>
-    <p class="timeline-note">Caught = fired between 24 months before and 6 months after an NBER recession start. An episode is a run of months with the signal on; it is a false alarm when it began more than 24 months before the next recession and more than 12 months after the last one (the year it began is shown). Computed on load from the latest revised FRED data, so real-time performance was somewhat worse. The composite row covers periods when fewer than four signals had data: two before 1982, three before 1986.</p>`;
+  tgt.innerHTML = `<table class="sf-table"><thead><tr><th>Signal</th><th>Recessions caught</th><th>Median timing vs start</th><th>When on, recession began within 12 months</th><th>False alarms</th><th>Data since</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+    <p class="timeline-note">Caught = fired between 24 months before and 6 months after an NBER recession start. An episode is a run of months with the signal on; it is a false alarm when it began more than 24 months before the next recession and more than 12 months after the last one (the year it began is shown). The fourth column counts months, outside recessions, when the signal was on, and the share of them followed by a recession start within a year; compare it with the rate for any month. A signal can catch every recession and still be on mostly at times when none followed. Computed on load from the latest revised FRED data, so real-time performance was somewhat worse. The composite row covers periods when fewer than four signals had data: two before 1982, three before 1986.</p>`;
 }
 
 main();

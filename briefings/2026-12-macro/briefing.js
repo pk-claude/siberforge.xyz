@@ -12,9 +12,9 @@ const OUTSTANDING_RATE = 4.4;            // FHFA NMDB, avg rate on outstanding m
 const LOCK_IN = [                        // FHFA NMDB, share of outstanding loans by rate, Q2 2026
   ['Below 3%', 19.2], ['3% to 4%', 29.9], ['4% to 5%', 16.5], ['5% to 6%', 12.0], ['6% and above', 22.5],
 ];
-const NAR_ANNUAL = {                     // NAR existing-home sales, millions, calendar-year totals
-  2000: 5.17, 2001: 5.33, 2002: 5.63, 2003: 6.18, 2004: 6.78, 2005: 7.08, 2006: 6.48, 2007: 5.65,
-  2008: 4.91, 2009: 5.16, 2010: 4.91, 2011: 4.26, 2012: 4.66, 2013: 5.09, 2014: 4.94, 2015: 5.25,
+const NAR_ANNUAL = {                     // NAR existing-home sales, millions, calendar-year totals (2007-2010 as rebenchmarked by NAR in 2011)
+  2000: 5.17, 2001: 5.33, 2002: 5.63, 2003: 6.18, 2004: 6.78, 2005: 7.08, 2006: 6.48, 2007: 5.03,
+  2008: 4.11, 2009: 4.34, 2010: 4.19, 2011: 4.26, 2012: 4.66, 2013: 5.09, 2014: 4.94, 2015: 5.25,
   2016: 5.45, 2017: 5.51, 2018: 5.34, 2019: 5.34, 2020: 5.64, 2021: 6.12, 2022: 5.03, 2023: 4.09, 2024: 4.06,
 };
 const HD_Q3 = { comp: 2.2, ticket: 3.0, trans: -0.5, ticketUsd: 93.09 }; // Q3 FY2026 release
@@ -209,7 +209,7 @@ async function main() {
   setStatus('loading', 'Loading data…');
   const S = await fred([
     'CPIAUCSL', 'CPILFESL', 'CUSR0000SAH1', 'PCEPILFE', 'DFF', 'DFEDTARL', 'DFEDTARU', 'DGS10',
-    'MORTGAGE30US', 'MSPUS', 'MEHOINUSA672N', 'EXHOSLUSM495S', 'HSN1F', 'HOUST', 'MSACSR', 'PRRESCONS', 'USREC',
+    'MORTGAGE30US', 'MSPUS', 'MEHOINUSA646N', 'EXHOSLUSM495S', 'HSN1F', 'HOUST', 'MSACSR', 'PRRESCONS', 'USREC',
   ], '1954-01-01');
   RECESSIONS = recessionRanges(S.USREC || []);
   const get = id => (S[id] || []).filter(o => Number.isFinite(o.value));
@@ -244,7 +244,7 @@ async function main() {
   // Payment-to-income, quarterly from 1984
   const mq = quarterly(mort);
   const pq = get('MSPUS').filter(o => o.date >= '1984-01-01');
-  const inc = get('MEHOINUSA672N');
+  const inc = get('MEHOINUSA646N'); // nominal income: prices and payments are in current dollars, so income must be too
   const incOn = annualOn(pq.map(o => o.date), inc);
   const mqMap = new Map(mq.map(o => [o.date, o.value]));
   const pti = pq.map((o, i) => {
@@ -270,9 +270,13 @@ async function main() {
   // ---------- slide 1: chain ----------
   $('c-cpi').textContent = f1(cpiL.value) + '%';
   $('c-ff').textContent = tL && tU ? `${f2(tL.value)}–${f2(tU.value)}%` : f2(ffL.value) + '%';
-  $('c-ff-m').textContent = tU1y && tU ? (tU.value > tU1y.value ? `Up ${f2(tU.value - tU1y.value)} pts in a year; a hike is expected Dec 9` : tU.value < tU1y.value ? `Down ${f2(tU1y.value - tU.value)} pts in a year` : 'Same as a year ago; a hike is expected Dec 9') : 'Its target range today';
+  // Last change in the target, from the data; no claim about what the Fed will do next.
+  const tSer = get('DFEDTARU'); let lastMove = null;
+  for (let k = tSer.length - 1; k > 0; k--) if (tSer[k].value !== tSer[k - 1].value) { lastMove = { date: tSer[k].date, d: tSer[k].value - tSer[k - 1].value }; break; }
+  const nextFed = FOMC.date >= new Date().toISOString().slice(0, 10) ? '; next decision Dec 9' : '';
+  $('c-ff-m').textContent = lastMove ? `${lastMove.d > 0 ? 'Raised' : 'Cut'} ${f2(Math.abs(lastMove.d))} pts in ${monthName(lastMove.date)}${nextFed}` : 'Its target range today';
   $('c-mort').textContent = f2(mortL.value) + '%';
-  $('c-mort-m').textContent = `Most owners pay about ${OUTSTANDING_RATE}%`;
+  $('c-mort-m').textContent = `The average existing mortgage: about ${OUTSTANDING_RATE}%`;
   $('c-ehs').textContent = f2(ehsL.value / 1e6) + 'M';
   $('c-ehs-m').textContent = `${monthName(ehsL.date)} pace, vs a ${narAvg.toFixed(1)}M long-run average`;
   document.querySelectorAll('.js-mort').forEach(e => { e.textContent = f2(mortL.value) + '%'; });
@@ -335,7 +339,7 @@ async function main() {
     { k: '30-year mortgage', v: f2(mortL.value) + '%', m: `Week of ${dayName(mortL.date)}` },
     { k: 'A year ago', v: mort1y ? f2(mort1y.value) + '%' : '—', m: mort1y ? `${sg(mortL.value - mort1y.value, 2)} pts since then` : '', tone: mort1y && mortL.value > mort1y.value ? 'warn' : '' },
     { k: 'What owners already pay', v: `~${OUTSTANDING_RATE}%`, m: 'Average outstanding mortgage (FHFA)' },
-    { k: 'Same house, new loan', v: '+' + usd(payNow - payOld) + '/mo', m: `${usd(price.value)} median home, 20% down: ${usd(payNow)} vs ${usd(payOld)}`, tone: 'warn' },
+    { k: 'Same house, new loan', v: '+' + usd(payNow - payOld) + '/mo', m: `${usd(price.value)} median new home, 20% down: ${usd(payNow)} vs ${usd(payOld)}`, tone: 'warn' },
   ]);
   const gapFrom = mort.filter(o => o.date >= '2022-01-01');
   ts('ch-mort', [
@@ -344,7 +348,7 @@ async function main() {
       fill: { target: 0, below: 'rgba(239,79,90,0.22)', above: 'rgba(0,0,0,0)' } },
   ], {
     suffix: '%', dec: 2, yMin: 0,
-    lines: [{ value: mortAvg, label: `Avg since 1971: ${f1(mortAvg)}%`, color: C.grey }, { value: OUTSTANDING_RATE, label: `Owners pay ~${OUTSTANDING_RATE}%`, color: C.green, below: true }],
+    lines: [{ value: mortAvg, label: `Avg since 1971: ${f1(mortAvg)}%`, color: C.grey }, { value: OUTSTANDING_RATE, label: `Avg existing loan ~${OUTSTANDING_RATE}%`, color: C.green, below: true }],
     marks: [
       { x: mortPeak.date, y: mortPeak.value, text: `${yr(mortPeak.date)}: ${f1(mortPeak.value)}%`, color: C.red, dy: 4 },
       mortLow && { x: mortLow.date, y: mortLow.value, text: `${yr(mortLow.date)} low: ${f2(mortLow.value)}%`, color: C.green, side: 'left', dy: 14 },
@@ -360,8 +364,13 @@ async function main() {
       { x: ptiL.date, y: ptiL.value, text: `Now ${f1(ptiL.value)}%`, color: C.red, side: 'left', dy: 14 },
     ],
   });
-  const share = pti.filter(o => o.value < ptiL.value).length / pti.length * 100;
-  $('an-pti').innerHTML = `The payment on a typical home takes <b>${f1(ptiL.value)}%</b> of the median household's income, vs a ${f1(ptiAvg)}% average. That is higher than in <b>${Math.round(share)}%</b> of quarters since 1984. Add taxes and insurance and it is worse.`;
+  // Honest framing: against 40 years the burden is ordinary; the squeeze is the
+  // change since the low, which is when most current owners bought or refinanced.
+  const ptiLow = pti.filter(o => o.date >= '2012-01-01').reduce((m, o) => (o.value < m.value ? o : m));
+  const ptiGap = ptiL.value - ptiAvg;
+  const incY = last(inc).date.slice(0, 4);
+  $('an-pti').innerHTML = `The payment takes <b>${f1(ptiL.value)}%</b> of the median household's income, ${Math.abs(ptiGap) < 1.5 ? 'about the same as' : ptiGap > 0 ? 'above' : 'below'} the ${f1(ptiAvg)}% average since 1984 and far below the ${f1(ptiPeak.value)}% of ${yr(ptiPeak.date)}. ` +
+    `The squeeze is the change: it was <b>${f1(ptiLow.value)}%</b> in ${yr(ptiLow.date)}, when many owners locked in. Taxes and insurance are extra; income is the ${incY} figure.`;
   $('tk3').textContent = `New loans cost ${f1(mortL.value - OUTSTANDING_RATE)} points more than what owners pay.`;
 
   // Calculator
@@ -411,7 +420,7 @@ async function main() {
   $('tk4').textContent = `About ${f1(narAvg - ehsL.value / 1e6)} million fewer moves a year than normal.`;
 
   bars('ch-ehs-m', ehs.map(o => monthName(o.date).replace(' 20', " '")), ehs.map(o => +(o.value / 1e6).toFixed(2)), {
-    label: 'Annual pace', fmt: v => v.toFixed(2) + 'M', tick: v => v.toFixed(1) + 'M', yMin: 3.4, yMax: 4.4,
+    label: 'Annual pace', fmt: v => v.toFixed(2) + 'M', tick: v => v.toFixed(1) + 'M', yMin: 0, sMax: 5,
     colors: ehs.map((o, i) => (i === ehs.length - 1 ? C.red : C.accent)),
   });
   ts('ch-nhs', [{ label: 'New home sales (thousands, annual pace)', data: nhs, color: C.teal, width: 1.6 }], {
@@ -472,7 +481,7 @@ function poll() {
     if (v) {
       const t = { higher: 'higher', lower: 'lower', same: 'about the same' }[v];
       out.textContent = `You said: ${t}. We'll come back to it at the end.`;
-      back.innerHTML = `You guessed <b>${t}</b>. Most forecasters expect rates to stay above 6% while inflation runs near 4%. What would change your mind?`;
+      back.innerHTML = `You guessed <b>${t}</b>. While inflation runs near 4%, there is little room for mortgage rates to fall far. What would change your mind?`;
     }
   };
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; v = b.dataset.v; try { localStorage.setItem('bf-2026-12-poll', v); } catch (er) { /* ignore */ } show(); });

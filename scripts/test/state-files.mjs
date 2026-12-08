@@ -20,7 +20,7 @@ ok(ageDays >= 0 && ageDays <= 7, `state.json is at most a week behind the snapsh
 const data = await fredLocal(core.STATE_SERIES, '1960-01-01');
 const S = core.computeState(data);
 if (ageDays === 0) {
-  ok(S.smoothed && S.smoothed.regime === state.headline.regime, `state.json regime matches the live computation (${state.headline.title})`);
+  ok(S.call && S.call.regime === state.headline.regime, `state.json regime matches the live computation (${state.headline.title})`);
   ok(core.KINDS.every(k => Math.abs(S.scores[k].score - state.scores[k].score) <= 1), 'state.json scores match the live computation');
 } else {
   console.log('SKIP  live-vs-file comparison (state.json predates the snapshot; the data job rebuilds it)');

@@ -12,7 +12,7 @@
 //   fredId      : FRED series ID (for source='fred')
 //   dependsOn   : array of indicator IDs this derived series needs
 //   deriveFn    : (depsMap) => [{date, value}, ...] (for source='derived')
-//   category    : 'growth' | 'inflation' | 'consumer' | 'housing'
+//   category    : 'growth' | 'rates' | 'inflation' | 'consumer' | 'housing'
 //   label       : full display name
 //   shortLabel  : compact label for dense grids
 //   unit        : display unit suffix ('%', ' bps', 'K', '')
@@ -34,6 +34,7 @@
 
 export const CATEGORIES = {
   growth:    { label: 'Growth',           accent: '#3b82f6' },
+  rates:     { label: 'Rates & yield curve', accent: '#f59e0b' },
   inflation: { label: 'Inflation',        accent: '#ef4444' },
   consumer:  { label: 'Consumer & Labor', accent: '#10b981' },
   housing:   { label: 'Housing',          accent: '#a855f7' },
@@ -78,7 +79,7 @@ export const INDICATORS = [
     id: 'T10Y3M',
     source: 'fred',
     fredId: 'T10Y3M',
-    category: 'growth',
+    category: 'rates',
     label: '10Y–3M Treasury Spread',
     shortLabel: '10Y–3M Spread',
     unit: ' bps',
@@ -86,8 +87,8 @@ export const INDICATORS = [
     freq: 'daily',
     transform: 'level_bps', // FRED returns %; multiply by 100
     release: 'Daily',
-    context: 'Yield-curve recession signal. Sustained inversion (<0) preceded every US recession since 1968; the 2022-2025 inversion has not (yet) been followed by one.',
-    direction: 'higher_better',
+    context: 'Yield-curve recession signal. Inversion (below 0) preceded every US recession since 1968; the 2022-2025 inversion has not been followed by one so far.',
+    direction: 'neutral',
     methodology: 'Spread between the 10-year constant-maturity Treasury yield and the 3-month Treasury bill rate. The NY Fed\'s preferred recession-probability input (per Estrella-Mishkin). Inversion preceded every US recession since 1968, with leads of roughly 6 to 18 months; the 2022-25 inversion was not followed by one. More reliable than 2s10s for recession signaling per most academic studies, though 2s10s draws more financial-press attention.',
   },
   {
@@ -127,7 +128,7 @@ export const INDICATORS = [
     id: 'DGS2',
     source: 'fred',
     fredId: 'DGS2',
-    category: 'growth',
+    category: 'rates',
     label: '2Y Treasury Yield',
     shortLabel: '2Y Yield',
     unit: '%',
@@ -143,7 +144,7 @@ export const INDICATORS = [
     id: 'DGS5',
     source: 'fred',
     fredId: 'DGS5',
-    category: 'growth',
+    category: 'rates',
     label: '5Y Treasury Yield',
     shortLabel: '5Y Yield',
     unit: '%',
@@ -159,7 +160,7 @@ export const INDICATORS = [
     id: 'T10Y2Y',
     source: 'fred',
     fredId: 'T10Y2Y',
-    category: 'growth',
+    category: 'rates',
     label: '10Y–2Y Spread (2s10s)',
     shortLabel: '10Y–2Y Spread',
     unit: ' bps',
@@ -167,8 +168,8 @@ export const INDICATORS = [
     freq: 'daily',
     transform: 'level_bps',
     release: 'Daily',
-    context: 'The widely quoted 2s10s curve. Inversions have led recessions by roughly 6 to 24 months.',
-    direction: 'higher_better',
+    context: 'The widely quoted 2s10s curve. Inversions have led recessions by roughly 6 to 24 months. Steeper is not simply better: the curve often re-steepens just as a recession starts.',
+    direction: 'neutral',
     methodology: 'Spread between 10Y and 2Y constant-maturity Treasury yields. The classic "2s10s" curve that financial press covers. Inversion preceded every US recession since 1976, but with long and variable leads (12–24 months). Less statistically robust than T10Y3M per NY Fed research, but more closely watched.',
   },
 
@@ -202,9 +203,9 @@ export const INDICATORS = [
     freq: 'monthly',
     transform: 'yoy',
     release: 'Mid-month, prior month',
-    context: 'All-items consumer prices, including food and energy. The number households and wage contracts respond to.',
+    context: 'All-items consumer prices, including food and energy. Marker at 2.4%: the Fed goal of 2% is on PCE, and CPI runs about 0.4 points higher.',
     direction: 'target_band',
-    target: 2.0,
+    target: 2.4, // the Fed's 2% goal is on PCE; CPI-based measures run about 0.4 points higher,
     methodology: 'Consumer Price Index for All Urban Consumers, all items, seasonally adjusted (BLS). Includes food and energy, so it moves with oil and grocery prices far more than core does. BLS did not publish an October 2025 index (data collection stopped during the federal shutdown); this site interpolates that month so year-over-year rates span exactly 12 months.',
   },
   {
@@ -219,9 +220,9 @@ export const INDICATORS = [
     freq: 'monthly',
     transform: 'yoy',
     release: 'Mid-month, prior month',
-    context: 'Consumer price inflation ex food & energy. Typically runs ~0.4ppt above Core PCE.',
+    context: 'Consumer prices excluding food and energy. Usually runs about 0.4 points above core PCE, so 2.4% here matches the Fed goal.',
     direction: 'target_band',
-    target: 2.0,
+    target: 2.4, // the Fed's 2% goal is on PCE; CPI-based measures run about 0.4 points higher,
     methodology: 'Core CPI from the Bureau of Labor Statistics, excluding food and energy. Released ~2 weeks before Core PCE, making it the market\'s first inflation read each month. Uses a fixed basket (no substitution adjustment) — that structural difference is why it systematically runs above Core PCE.',
   },
   {
@@ -238,7 +239,7 @@ export const INDICATORS = [
     release: 'Mid-month, with CPI',
     context: 'Subset of CPI basket with slow-moving prices. A cleaner read on inflation persistence than headline.',
     direction: 'target_band',
-    target: 2.0,
+    target: 2.4, // the Fed's 2% goal is on PCE; CPI-based measures run about 0.4 points higher,
     methodology: 'Atlanta Fed measure that isolates CPI basket components with prices that change infrequently — rent, medical services, education, etc. Excludes the volatile half of the basket (food, energy, used cars, airfare) that introduces month-to-month noise. A cleaner read on underlying inflation persistence than headline or even core CPI.',
   },
   {
@@ -255,7 +256,7 @@ export const INDICATORS = [
     release: 'Daily',
     context: "Market's pricing of average inflation 5–10y ahead. The Fed watches this for anchored expectations.",
     direction: 'target_band',
-    target: 2.0,
+    target: 2.4, // the Fed's 2% goal is on PCE; CPI-based measures run about 0.4 points higher,
     methodology: 'Five-year average inflation rate expected to prevail between 5 and 10 years from now, derived from TIPS breakevens. The Fed\'s most-watched market-based measure of long-term inflation expectations. Anchored around 2% signals that policy credibility is intact. Moves less than near-term breakevens since it strips out current inflation dynamics.',
   },
 
@@ -305,8 +306,8 @@ export const INDICATORS = [
     freq: 'monthly',
     transform: 'yoy',
     release: 'First Friday of month, with payrolls',
-    context: 'Nominal wage growth. Pairs with real wage card below to show purchasing-power change.',
-    direction: 'higher_better',
+    context: 'Wage growth in dollars. Faster is good for workers and a cost for employers; about 3 to 3.5% fits 2% inflation.',
+    direction: 'neutral',
     methodology: 'Average hourly earnings of all private-sector employees from the BLS CES establishment survey. Released with payrolls. Prone to composition effects — shifts in low-wage vs high-wage employment can move the aggregate without underlying wage pressure. The Atlanta Fed Wage Growth Tracker is a cleaner same-worker measure, though not available in this dashboard yet.',
   },
   {
@@ -437,7 +438,7 @@ export const INDICATORS = [
     freq: 'monthly',
     transform: 'level_m',
     release: 'Third week of month, prior month',
-    context: '~90% of total home sales. Reported as seasonally-adjusted annualized rate in millions of units.',
+    context: 'About 85% of home sales. Annual rate, millions of units. FRED carries only 13 months, so the range shown is one year, not five.',
     direction: 'higher_better',
     methodology: 'Existing home sales from the National Association of Realtors, published on FRED as a seasonally-adjusted annualized rate in millions of units. FRED carries only the latest 13 months of this NAR series, which is why the card shows the level rather than a year-over-year rate.',
   },
