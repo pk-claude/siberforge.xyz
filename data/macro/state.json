@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-08",
+ "asOf": "2026-12-09",
  "headline": {
   "regime": null,
   "nominal": "reflation",
@@ -61,7 +61,7 @@
  },
  "nfci": -0.41,
  "recession": {
-  "curveOdds": 16.3,
+  "curveOdds": 16.5,
   "sahm": -0.03
  },
  "trail": [
