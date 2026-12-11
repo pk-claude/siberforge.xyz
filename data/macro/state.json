@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-10",
+ "asOf": "2026-12-11",
  "headline": {
   "regime": null,
   "nominal": "reflation",
@@ -28,7 +28,7 @@
  "inflationZ": 0.05,
  "scores": {
   "cycle": {
-   "score": 38,
+   "score": 37,
    "phase": "Below average"
   },
   "labor": {
@@ -36,11 +36,11 @@
    "phase": "Average"
   },
   "inflation": {
-   "score": 61,
-   "phase": "Average"
+   "score": 65,
+   "phase": "Elevated"
   },
   "credit": {
-   "score": 48,
+   "score": 49,
    "phase": "Average"
   },
   "housing": {
@@ -61,7 +61,7 @@
  },
  "nfci": -0.42,
  "recession": {
-  "curveOdds": 16.9,
+  "curveOdds": 17.1,
   "sahm": -0.03
  },
  "trail": [
