@@ -1,4 +1,4 @@
-# Cass Freight Index — Shipments  source=scrape:cass  generated=2026-12-07T18:00:52.088Z
+# Cass Freight Index — Shipments  source=scrape:cass  generated=2026-12-15T00:02:32.306Z
 date,value
 2016-01-01,0.974
 2016-02-01,1.055
@@ -130,3 +130,4 @@ date,value
 2026-08-01,1.038
 2026-09-01,1.062
 2026-10-01,1.056
+2026-11-01,1.073
