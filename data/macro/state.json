@@ -9,8 +9,8 @@
   "sub": "growth slightly above its 10-year norm, core inflation close to its 10-year norm"
  },
  "call": {
-  "g": 0.17,
-  "i": 0.07,
+  "g": 0.04,
+  "i": 0.12,
   "since": "2025-12",
   "changesPerYear": 1.7
  },
@@ -21,11 +21,11 @@
   "dir": "rising",
   "month": "2026-10"
  },
- "latestMonth": "2026-10",
+ "latestMonth": "2026-11",
  "latestMonthRegime": "stagflation",
  "differs": false,
- "growthZ": -0.02,
- "inflationZ": 0.05,
+ "growthZ": -0.15,
+ "inflationZ": 0.12,
  "scores": {
   "cycle": {
    "score": 38,
@@ -48,7 +48,7 @@
    "phase": "Elevated"
   },
   "consumer": {
-   "score": 57,
+   "score": 58,
    "phase": "High"
   }
  },
@@ -59,18 +59,12 @@
   "realLo": 0.1,
   "realHi": 1.9
  },
- "nfci": -0.42,
+ "nfci": -0.43,
  "recession": {
-  "curveOdds": 17.9,
+  "curveOdds": 18,
   "sahm": -0.03
  },
  "trail": [
-  {
-   "ym": "2024-11",
-   "g": -0.75,
-   "i": 0.49,
-   "r": "stagflation"
-  },
   {
    "ym": "2024-12",
    "g": -0.27,
@@ -133,13 +127,13 @@
   },
   {
    "ym": "2025-10",
-   "g": -1.27,
+   "g": -1.28,
    "i": 0.05,
    "r": "stagflation"
   },
   {
    "ym": "2025-11",
-   "g": -0.82,
+   "g": -0.84,
    "i": -0.02,
    "r": "disinflation"
   },
@@ -151,7 +145,7 @@
   },
   {
    "ym": "2026-01",
-   "g": -1.38,
+   "g": -1.37,
    "i": -0.06,
    "r": "disinflation"
   },
@@ -169,44 +163,50 @@
   },
   {
    "ym": "2026-04",
-   "g": -0.28,
+   "g": -0.26,
    "i": 0.25,
    "r": "stagflation"
   },
   {
    "ym": "2026-05",
-   "g": -0.08,
+   "g": -0.06,
    "i": 0.44,
    "r": "stagflation"
   },
   {
    "ym": "2026-06",
-   "g": 0.12,
+   "g": 0.11,
    "i": -0.04,
    "r": "goldilocks"
   },
   {
    "ym": "2026-07",
-   "g": 0.28,
+   "g": 0.3,
    "i": -0.2,
    "r": "goldilocks"
   },
   {
    "ym": "2026-08",
-   "g": 0.32,
+   "g": 0.35,
    "i": -0.05,
    "r": "goldilocks"
   },
   {
    "ym": "2026-09",
-   "g": 0.22,
+   "g": 0.25,
    "i": 0.21,
    "r": "reflation"
   },
   {
    "ym": "2026-10",
-   "g": -0.02,
+   "g": 0.03,
    "i": 0.05,
+   "r": "reflation"
+  },
+  {
+   "ym": "2026-11",
+   "g": -0.15,
+   "i": 0.12,
    "r": "stagflation"
   }
  ]
