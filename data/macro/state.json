@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-15",
+ "asOf": "2026-12-16",
  "headline": {
   "regime": null,
   "nominal": "reflation",
@@ -40,7 +40,7 @@
    "phase": "Elevated"
   },
   "credit": {
-   "score": 49,
+   "score": 50,
    "phase": "Average"
   },
   "housing": {
@@ -53,15 +53,15 @@
   }
  },
  "policy": {
-  "realFF": 0.64,
+  "realFF": 0.67,
   "neutralReal": 1.4,
   "stance": "neutral to accommodative",
   "realLo": 0.1,
-  "realHi": 1.8
+  "realHi": 1.9
  },
  "nfci": -0.42,
  "recession": {
-  "curveOdds": 17.6,
+  "curveOdds": 17.9,
   "sahm": -0.03
  },
  "trail": [
