@@ -28,7 +28,7 @@
  "inflationZ": 0.12,
  "scores": {
   "cycle": {
-   "score": 38,
+   "score": 37,
    "phase": "Below average"
   },
   "labor": {
@@ -44,8 +44,8 @@
    "phase": "Average"
   },
   "housing": {
-   "score": 67,
-   "phase": "Elevated"
+   "score": 70,
+   "phase": "High"
   },
   "consumer": {
    "score": 58,
