@@ -1,4 +1,4 @@
-# Empire State Mfg Delivery Time  source=fred  generated=2026-12-15T00:02:13.681Z
+# Empire State Mfg Delivery Time  source=fred  generated=2026-12-21T13:55:21.944Z
 date,value
 2010-01-01,6.7
 2010-02-01,-6.9
@@ -203,3 +203,4 @@ date,value
 2026-09-01,18.8
 2026-10-01,19.8
 2026-11-01,13.8
+2026-12-01,7.4
