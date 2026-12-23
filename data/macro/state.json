@@ -15,11 +15,11 @@
   "changesPerYear": 1.7
  },
  "inflation": {
-  "core12": 3.3,
-  "core3": 3.6,
+  "core12": 3.4,
+  "core3": 3.7,
   "head12": 3.8,
-  "dir": "rising",
-  "month": "2026-10"
+  "dir": "steady",
+  "month": "2026-11"
  },
  "latestMonth": "2026-11",
  "latestMonthRegime": "stagflation",
@@ -44,7 +44,7 @@
    "phase": "Average"
   },
   "housing": {
-   "score": 70,
+   "score": 77,
    "phase": "High"
   },
   "consumer": {
@@ -53,13 +53,13 @@
   }
  },
  "policy": {
-  "realFF": 0.73,
+  "realFF": 0.57,
   "neutralReal": 1.4,
   "stance": "neutral to accommodative",
-  "realLo": 0.1,
+  "realLo": 0.2,
   "realHi": 1.8
  },
- "nfci": -0.43,
+ "nfci": -0.44,
  "recession": {
   "curveOdds": 18.2,
   "sahm": -0.03
