@@ -5,45 +5,77 @@
 
    Theming: dark by default, light theme via :root[data-theme="light"].
    theme-toggle.js writes data-theme to <html> and persists in localStorage.
-   ========================================================================== */
-:root {
-  /* Colors — dark theme defaults */
-  --bg:        #0b0d10;
-  --panel:     #13171c;
-  --panel-2:   #1a2028;
-  --line:      #232b35;
-  --text:      #e5e9ee;
-  --muted:     #8a94a3;
-  --accent:    #f7a700;
-  --green:     #3ecf8e;
-  --red:       #ef4f5a;
-  --blue:      #5a9cff;
 
-  /* Accent surfaces. --accent-bg is a tinted panel that accent-coloured text
-     sits on; --on-accent is the text colour for text sitting ON --accent.
-     Both must be defined per theme or one of the pair goes unreadable when
-     the other flips (this was a real 1.85:1 failure on the Plug pages). */
-  --accent-bg:  #2a1f00;
-  --on-accent:  #13171c;
+   Fonts are served from this site (lib/fonts, SIL Open Font License), so a
+   page never waits on, or breaks with, somebody else's server.
+   ========================================================================== */
+@font-face {
+  font-family: 'Inter';
+  src: url('/lib/fonts/inter-latin-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('/lib/fonts/source-serif-4-latin-var.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Surfaces and ink — dark theme defaults */
+  --bg:        #0e1217;
+  --panel:     #14181e;
+  --panel-2:   #1c222a;
+  --line:      #28303a;
+  --text:      #e6eaef;
+  --muted:     #9aa5b3;
+
+  /* One interactive color: links, active tabs, focus. Never a data series
+     and never a warning. */
+  --accent:    #7fb2ee;
+  --accent-bg: #17283b;
+  --on-accent: #0e1217;
+
+  /* State. Always paired with a word or a sign, never color alone. */
+  --green:     #45c98d;
+  --red:       #f0707a;
+  --blue:      #7fb2ee;
+  --amber:     #dca23a;
 
   /* Freshness states -- used by freshness.js badges. */
-  --stale:      #d98324;
-  --stale-bg:   #2a1f00;
+  --stale:     #dca23a;
+  --stale-bg:  #2a2213;
 
-  /* Brand colors (used in inline SVG marks) */
-  --brand-red:   #E63946;
+  /* Chart series, in fixed order. Validated for color-blind separation and
+     contrast on the panel color of each theme (docs/chart-style.md). */
+  --c1: #4a90dc;
+  --c2: #e06a48;
+  --c3: #2fa587;
+  --c4: #c28f2c;
+  --c5: #9a7fd6;
+  --c-ref:  #8b96a4;                     /* comparison lines, prior year */
+  --grid:   rgba(255, 255, 255, 0.07);
+  --axis:   rgba(255, 255, 255, 0.22);   /* zero line */
+  --band:   rgba(255, 255, 255, 0.07);   /* recession shading */
+
+  /* Brand colors (logo only) */
+  --brand-red:   #e5484d;
   --brand-ice:   #3EB8E0;
   --brand-amber: #E09A3E;
 
   /* Typography */
   --font-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --fs-xs:    11px;
-  --fs-sm:    12px;
+  --fs-xs:    11.5px;
+  --fs-sm:    12.5px;
   --fs-base:  14px;
   --fs-lg:    16px;
   --fs-xl:    20px;
-  --fs-2xl:   26px;
+  --fs-2xl:   28px;
 
   /* Spacing scale — 4px grid */
   --sp-1: 4px;
@@ -55,14 +87,18 @@
   --sp-8: 32px;
   --sp-10: 40px;
 
+  /* Page frame: content runs to this width, with this gutter. */
+  --page-max: 1760px;
+  --gutter:   28px;
+
   /* Radii */
   --r-sm:  3px;
   --r-md:  4px;
   --r-lg:  6px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.42);
+  /* Shadows: only for things that float (menus, dialogs). */
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -78,25 +114,37 @@
 
 /* Light theme — same names, swapped values. */
 :root[data-theme="light"] {
-  --bg:       #f7f9fb;
+  --bg:       #f6f7f9;
   --panel:    #ffffff;
-  --panel-2:  #f0f3f7;
-  --line:     #d8dee5;
-  --text:     #1a2028;
-  --muted:    #5a6470;
-  /* Darkened from #b56700 / #1f8a55: both failed WCAG AA body text (4.06:1
-     and 4.12:1 on --bg). Now 5.03:1 and 5.21:1. */
-  --accent:   #a05a00;
+  --panel-2:  #eef1f5;
+  --line:     #dde2e8;
+  --text:     #131a22;
+  --muted:    #56616e;
+
+  --accent:    #1a5391;
+  --accent-bg: #e8f0f9;
+  --on-accent: #ffffff;
+
   --green:    #17784a;
-  --red:      #c4283c;
-  --blue:     #1f5fc4;
+  --red:      #bf2f3c;
+  --blue:     #1a5391;
+  --amber:    #8a5a00;
 
-  --accent-bg:  #fff5dc;
-  --on-accent:  #ffffff;
+  --stale:    #8a4f00;
+  --stale-bg: #fdf3e0;
 
-  --stale:      #8a4f00;
-  --stale-bg:   #fdf3e0;
+  --c1: #2563a8;
+  --c2: #cf4a2a;
+  --c3: #148a72;
+  --c4: #b07a10;
+  --c5: #7a5bb5;
+  --c-ref:  #7b8794;
+  --grid:   rgba(19, 26, 34, 0.08);
+  --axis:   rgba(19, 26, 34, 0.32);
+  --band:   rgba(19, 26, 34, 0.07);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.10);
+  --brand-red: #c8343b;
+
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgba(19, 26, 34, 0.14);
 }

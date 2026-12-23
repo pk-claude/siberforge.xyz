@@ -142,8 +142,8 @@
    pulled above detail sections. Accent border + subtle tint so the eye
    stops here first. */
 .cycle-section-synthesis {
-  background: rgba(247, 167, 0, 0.04);
-  border: 1px solid rgba(247, 167, 0, 0.22);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   --lit: var(--accent);
   border-radius: 6px;
   padding: 16px 20px 20px;
@@ -214,7 +214,7 @@
 }
 .cycle-tile:hover { background: var(--panel-2); }
 .cycle-tile-ok      { --lit: var(--green); }
-.cycle-tile-caution { --lit: var(--accent); }
+.cycle-tile-caution { --lit: var(--amber); }
 .cycle-tile-warn    { --lit: var(--red); }
 
 .cycle-tile-label {
@@ -233,7 +233,7 @@
   line-height: 1.1;
 }
 .cycle-tile-ok      .cycle-tile-value { color: var(--green); }
-.cycle-tile-caution .cycle-tile-value { color: var(--accent); }
+.cycle-tile-caution .cycle-tile-value { color: var(--amber); }
 .cycle-tile-warn    .cycle-tile-value { color: var(--red); }
 .cycle-tile-meta {
   color: var(--muted);
@@ -263,7 +263,7 @@
 .cycle-note em { color: var(--accent); font-style: normal; }
 
 .cycle-note-ok      { --lit: var(--green); }
-.cycle-note-caution { --lit: var(--accent); }
+.cycle-note-caution { --lit: var(--amber); }
 .cycle-note-warn    { --lit: var(--red); }
 
 /* Synthesis */

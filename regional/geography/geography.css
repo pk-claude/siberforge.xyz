@@ -179,7 +179,7 @@
   transition: border-color .15s, transform .15s;
 }
 .ml-card:hover {
-  border-color: rgba(247, 167, 0, 0.45);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   transform: translateY(-1px);
 }
 .ml-card-label {
@@ -251,7 +251,7 @@
   line-height: 1.55;
 }
 .metric-tooltip .mt-section.mt-sowhat {
-  background: rgba(247, 167, 0, 0.05);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
   --lit: var(--accent);
   padding: 7px 10px;
   border-radius: 0 4px 4px 0;

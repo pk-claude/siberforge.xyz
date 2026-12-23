@@ -17,7 +17,7 @@
 }
 .ov-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-md); }
 .ov-card-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-.ov-card-meta .tag { background: rgba(247, 167, 0, 0.14); color: var(--accent); padding: 2px 8px; border-radius: 3px; font-weight: 700; }
+.ov-card-meta .tag { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); padding: 2px 8px; border-radius: 3px; font-weight: 700; }
 :root[data-theme="light"] .ov-card-meta .tag { background: rgba(181, 103, 0, 0.16); }
 .ov-count { color: var(--muted); }
 .ov-card h2 { font-size: 20px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
@@ -38,7 +38,7 @@
   font-family: inherit; transition: .12s;
 }
 .sb-btn:hover { color: var(--text); border-color: var(--accent); }
-.sb-btn.active { background: rgba(247, 167, 0, 0.12); border-color: var(--accent); color: var(--accent); }
+.sb-btn.active { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); color: var(--accent); }
 :root[data-theme="light"] .sb-btn.active { background: rgba(181, 103, 0, 0.12); }
 .sb-help { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; font-style: italic; }
 

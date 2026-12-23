@@ -2,28 +2,15 @@
    Builds on the shared dark palette used by the macro dashboard. */
 
 :root {
-  --bg: #0b0d10;
-  --panel: #13171c;
-  --panel-2: #1a2028;
-  --line: #232b35;
-  --text: #e5e9ee;
-  --muted: #8a94a3;
-  --accent: #f7a700;
-  --green: #3ecf8e;
-  --red: #ef4f5a;
-  --blue: #5a9cff;
 
-  --cat-growth:    #3b82f6;
-  --cat-rates:     #f59e0b;
-  --cat-inflation: #ef4444;
-  --cat-consumer:  #10b981;
-  --cat-housing:   #a855f7;
+  --cat-growth:    var(--c1);
+  --cat-rates:     var(--c4);
+  --cat-inflation: var(--c2);
+  --cat-consumer:  var(--c3);
+  --cat-housing:   var(--c5);
 
   /* ornamental tokens (styling pass) */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.42);
   --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
-  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; }
@@ -105,7 +92,7 @@ html, body {
   transition: background-color .2s;
 }
 .dot.live   { background: var(--green); box-shadow: 0 0 8px rgba(62, 207, 142, .7); }
-.dot.stale  { background: var(--accent); }
+.dot.stale  { background: var(--amber); }
 .dot.error  { background: var(--red); }
 
 /* --------------------------------- layout --------------------------------- */
@@ -199,7 +186,7 @@ main {
 
 .rs-chip.rs-soon .rs-chip-countdown {
   color: var(--accent);
-  background: rgba(247, 167, 0, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .rs-chip.rs-today .rs-chip-countdown {
   color: var(--green);
@@ -215,8 +202,8 @@ main {
 
 /* card pulse when targeted by a release chip */
 @keyframes card-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 167, 0, 0); }
-  30%      { box-shadow: 0 0 0 4px rgba(247, 167, 0, 0.35); }
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  30%      { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
 }
 .card.pulse { animation: card-pulse 1.5s ease; }
 
@@ -429,7 +416,7 @@ footer a:hover { color: var(--accent); }
 }
 .card.clickable:hover {
   transform: translateY(-1px);
-  border-color: rgba(247, 167, 0, 0.25);
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 .card.clickable:focus-visible {
@@ -587,7 +574,7 @@ footer a:hover { color: var(--accent); }
 .range-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
 .range-btn.active {
   background: var(--accent);
-  color: #0b0d10;
+  color: var(--bg);
   font-weight: 600;
 }
 .range-btn + .range-btn { border-left: 1px solid var(--line); }
@@ -651,10 +638,10 @@ footer a:hover { color: var(--accent); }
 /* uPlot theme overrides — match panel palette. */
 .chart-wrap .u-wrap { background: transparent; }
 .chart-wrap .u-legend { display: none; }
-.chart-wrap .u-cursor-pt { box-shadow: 0 0 0 2px rgba(247, 167, 0, 0.2); }
+.chart-wrap .u-cursor-pt { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent); }
 .chart-wrap .u-select {
-  background: rgba(247, 167, 0, 0.08);
-  border: 1px solid rgba(247, 167, 0, 0.25);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 /* -------------------------- info panels --------------------------- */
@@ -853,7 +840,7 @@ footer a:hover { color: var(--accent); }
   margin-bottom: 4px;
   font-weight: 600;
 }
-.picker-label.picker-a { color: #5a9cff; }
+.picker-label.picker-a { color: var(--c1); }
 .picker-label.picker-b { color: var(--accent); }
 
 .picker select {
@@ -924,7 +911,7 @@ footer a:hover { color: var(--accent); }
 .mode-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
 .mode-btn.active {
   background: var(--accent);
-  color: #0b0d10;
+  color: var(--bg);
   font-weight: 600;
 }
 .mode-btn + .mode-btn { border-left: 1px solid var(--line); }
@@ -1152,8 +1139,8 @@ body.recession .breadcrumb { margin-bottom: 12px; }
 .gauge-tier.tier-benign   .tier-label { color: var(--green); }
 .gauge-tier.tier-low      { --lit: var(--blue);   background: rgba(90, 156, 255, 0.06); }
 .gauge-tier.tier-low      .tier-label { color: var(--blue); }
-.gauge-tier.tier-elevated { --lit: var(--accent); background: rgba(247, 167, 0, 0.08); }
-.gauge-tier.tier-elevated .tier-label { color: var(--accent); }
+.gauge-tier.tier-elevated { --lit: var(--amber); background: color-mix(in srgb, var(--amber) 8%, transparent); }
+.gauge-tier.tier-elevated .tier-label { color: var(--amber); }
 .gauge-tier.tier-high     { --lit: var(--red);    background: rgba(239, 79, 90, 0.10); }
 .gauge-tier.tier-high     .tier-label { color: var(--red); }
 
@@ -1399,8 +1386,8 @@ body.recession .breadcrumb { margin-bottom: 12px; }
   text-transform: uppercase;
   margin: 0 0 10px;
   padding: 3px 10px;
-  background: rgba(247, 167, 0, 0.12);
-  border: 1px solid rgba(247, 167, 0, 0.22);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   border-radius: 999px;
 }
 
@@ -1449,7 +1436,7 @@ body.recession .breadcrumb { margin-bottom: 12px; }
   gap: 8px;
   padding: 9px 18px;
   background: var(--accent);
-  color: #0b0d10;
+  color: var(--bg);
   border: 1px solid var(--accent);
   border-radius: 6px;
   font-size: 13px;
@@ -1460,7 +1447,7 @@ body.recession .breadcrumb { margin-bottom: 12px; }
 }
 .cta-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(247, 167, 0, 0.25);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 25%, transparent);
   filter: brightness(1.06);
 }
 .cta-secondary {
@@ -1511,8 +1498,8 @@ body.recession .breadcrumb { margin-bottom: 12px; }
   gap: 8px;
   margin: 6px 0 16px 12px;
   padding: 5px 14px 5px 11px;
-  background: rgba(247, 167, 0, 0.06);
-  border: 1px solid rgba(247, 167, 0, 0.22);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   border-radius: 999px;
   font-size: 11.5px;
   text-decoration: none;
@@ -1520,8 +1507,8 @@ body.recession .breadcrumb { margin-bottom: 12px; }
   transition: background-color .15s, border-color .15s, transform .15s;
 }
 .regime-banner-pill:hover {
-  background: rgba(247, 167, 0, 0.10);
-  border-color: rgba(247, 167, 0, 0.45);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   transform: translateY(-1px);
 }
 .regime-banner-pill.loading { opacity: 0.6; }
@@ -1585,8 +1572,8 @@ body.recession .breadcrumb { margin-bottom: 12px; }
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 4px;
-  background: rgba(247, 167, 0, 0.08);
-  border: 1px solid rgba(247, 167, 0, 0.22);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   margin: 0 6px 0 2px;
   white-space: nowrap;
 }
@@ -1606,8 +1593,8 @@ body.recession .breadcrumb { margin-bottom: 12px; }
 }
 .dd-link.active {
   color: var(--accent);
-  background: rgba(247, 167, 0, 0.10);
-  border-color: rgba(247, 167, 0, 0.30);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
   font-weight: 600;
 }
 .dd-link-secondary {
@@ -1625,31 +1612,31 @@ body.recession .breadcrumb { margin-bottom: 12px; }
   gap: 4px;
 }
 .dd-group-master {
-  background: rgba(247, 167, 0, 0.05);
-  border: 1px solid rgba(247, 167, 0, 0.18);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
   border-radius: 6px;
   padding: 3px 6px;
 }
 .dd-master {
   font-weight: 700;
   letter-spacing: 0.4px;
-  background: rgba(247, 167, 0, 0.14);
-  border: 1px solid rgba(247, 167, 0, 0.40);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   color: var(--accent);
   font-size: 12.5px;
   padding: 6px 14px;
 }
 .dd-master:hover {
-  background: rgba(247, 167, 0, 0.22);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
   color: var(--accent);
 }
 .dd-master.active {
   background: var(--accent);
-  color: #13171c;
+  color: var(--panel);
   border-color: var(--accent);
 }
 .dd-tree {
-  color: rgba(247, 167, 0, 0.55);
+  color: color-mix(in srgb, var(--accent) 55%, transparent);
   font-size: 14px;
   font-weight: 700;
   margin: 0 2px;
@@ -1661,8 +1648,8 @@ body.recession .breadcrumb { margin-bottom: 12px; }
 }
 .dd-sub.active {
   color: var(--accent);
-  background: rgba(247, 167, 0, 0.12);
-  border-color: rgba(247, 167, 0, 0.32);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
   font-weight: 700;
 }
 .dd-divider {
