@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-11-21",
-  "oneLiner": "The only wafer-scale inference platform running in production at scale, sold mostly as a cloud service to a handful of anchor customers. The market is betting that a contracted backlog turns into the promised 2027 revenue step-up, and after Q3 the open question is no longer whether customers want the capacity but whether Cerebras can get the data centers built on time and paid for.",
+  "asOf": "2026-12-05",
+  "oneLiner": "The only wafer-scale inference platform running in production at scale, sold mostly as a cloud service to a handful of anchor customers. The market is betting that a contracted backlog turns into the promised 2027 revenue step-up, and the open questions are whether Cerebras can get the data centers built on time and whether its anchor customer can still afford everything it ordered.",
   "verdict": {
-    "stance": "Neutral - demand passed, delivery did not",
-    "summary": "Q3 cleared both numbers we said would turn us Positive (backlog held, Q4 guide far above our bar), and we are still not upgrading. The Q4 step-up is hardware shipments while cloud revenue stalls, the first OpenAI tranches are late for lack of finished buildings, and one quarter of free cash burn consumed a tenth of liquidity. Our base case (2027 core revenue ~2.6x 2026 at 10x EV/Sales) is worth somewhat more than the stock pays, the bear case far less and the bull case far more; that positive skew is thinner than it looks because the model credits today's net cash in full while the build will spend much of it. We turn Positive if the Q4 report shows cloud revenue growing again, a FY2027 framework of at least $2.7B and no terminated OpenAI capacity; Cautious if any OpenAI block is cancelled or liquidity falls faster than $1B a quarter.",
+    "stance": "Neutral - delivery risk, and now counterparty risk",
+    "summary": "The view does not move, but the odds do: we shift five points of probability from the bull case to the bear case. No contract term changed in the two weeks since our last note, yet a Dec 4 Wall Street Journal report that OpenAI's annualized revenue stalled about 20% below its internal target makes the anchor customer's ability to absorb 750MW a live question, on top of Cerebras's own late buildings. Against that, a Dec 1 multiyear collaboration with Nvidia removes part of the competitive bear case but carries no disclosed revenue. Our base case (2027 core revenue ~2.6x 2026 at 10x EV/Sales) is still worth somewhat more than the stock pays, and the skew is thinner than it looks because the model credits today's net cash in full while the build will spend much of it. We turn Positive if the Q4 report shows cloud revenue growing again, a FY2027 framework of at least $2.7B and no terminated or deferred OpenAI capacity; Cautious if OpenAI cancels, defers or renegotiates any block, or liquidity falls faster than $1B a quarter.",
     "wtb": [
       "FY2027 core revenue reaches at least ~$2.5B (about 2.6x the $950M FY2026 guide midpoint); the first FY2027 framework is due with the Q4 report (~Feb/Mar 2027).",
-      "OpenAI delivery is back on schedule by 2H 2027 with no capacity block terminated, and RPO stays at or above $26B at the Q4 report.",
+      "OpenAI takes its capacity as contracted despite its own revenue shortfall: no block terminated, deferred or repriced, delivery back on schedule by 2H 2027, and RPO at or above $26B at the Q4 report.",
       "Core gross margin lands in the 47-49% Q4 guide and holds above 45% through 1H 2027 while leased capacity is still in the mix.",
       "The 2027 build is funded from the $7.8B of liquidity plus debt, without a discounted equity raise before end-2027, and the market pays ~10x EV/Sales for a business still growing 50%+ into 2028."
     ]
@@ -16,10 +16,10 @@
     "valueDate": "2027-12-31",
     "metric": "sales",
     "bear": {
-      "p": 0.3,
+      "p": 0.35,
       "rev": 1.6,
       "multiple": 6,
-      "why": "Data center delays run through 2027: OpenAI tranches stay late, service credits and a few terminated blocks trim the backlog, and the hyperscaler wins remain small. Core revenue grows ~70% to ~$1.6B, burn forces an equity raise, and the market values a concentrated, capital-hungry hosting-and-hardware vendor."
+      "why": "Data center delays run through 2027 and a revenue-constrained OpenAI uses them: tranches stay late, service credits and a few terminated or deferred blocks trim the backlog, and the hyperscaler wins remain small. Core revenue grows ~70% to ~$1.6B, burn forces an equity raise, and the market values a concentrated, capital-hungry hosting-and-hardware vendor."
     },
     "base": {
       "p": 0.45,
@@ -28,28 +28,28 @@
       "why": "Hardware carries 1H 2027 and cloud re-accelerates as owned capacity arrives in 2H; OpenAI is back on schedule late in the year and core revenue reaches ~$2.5B (~2.6x), short of the triple. Core gross margin holds in the mid-to-high 40s and core operating profit turns positive, but GAAP losses and capex persist, holding the multiple near 10x."
     },
     "bull": {
-      "p": 0.25,
+      "p": 0.2,
       "rev": 3.0,
       "multiple": 13,
-      "why": "The triple lands (~$3.0B): buildings arrive on the revised schedule, CS-5 ships from mid-2027, and Microsoft, Oracle and AWS add revenue outside the backlog. Core operating margin reaches the high single digits and fast inference is priced as a category with Cerebras as the non-Nvidia standard."
+      "why": "The triple lands (~$3.0B): buildings arrive on the revised schedule, CS-5 ships from mid-2027, and Microsoft, Oracle, AWS and Nvidia-paired deployments add revenue outside the backlog. Core operating margin reaches the high single digits and fast inference is priced as a category with Cerebras as the non-Nvidia standard."
     },
-    "note": "Revenue is core revenue (GAAP plus customer-warrant amortization, less pass-through data center costs), the basis of company guidance. Value per share = (rev x EV/Sales + current net cash) / current shares, applied to FY2027 core revenue at end-2027. Neither dilution nor capex funding is reflected: the page uses today's share count and today's net cash, while 2027 capex, lease commitments, stock comp and customer warrants will reduce cash and add shares, so every case is overstated, the bear case most. Scenario inputs are Siberforge estimates, not consensus."
+    "note": "Revenue is core revenue (GAAP plus customer-warrant amortization, less pass-through data center costs), the basis of company guidance. Value per share = (rev x EV/Sales + current net cash) / current shares, applied to FY2027 core revenue at end-2027. Neither dilution nor capex funding is reflected: the page uses today's share count and today's net cash, while 2027 capex, lease commitments, stock comp and customer warrants will reduce cash and add shares, so every case is overstated, the bear case most. Revenue and multiples are unchanged from Nov 21; on Dec 5 bear probability rose to 0.35 from 0.30 and bull fell to 0.20 from 0.25. Scenario inputs are Siberforge estimates, not consensus."
   },
   "debates": [
     {
-      "q": "Does the OpenAI contract convert on time, or leak credits and cancellations?",
-      "bull": "It is take-or-pay for 750MW with an option on a further 1.25GW; management blames land, power and building shells rather than chips, calls the delay credits already deducted from backlog a worst case, and says OpenAI's own sites are late too.",
-      "bear": "Initial tranches were behind schedule at Sep 30 and credits began accruing Oct 1; a block 90 days late can be terminated, catch-up is not expected until 2H 2027, and OpenAI has already shown it will run its newest fast mode on Nvidia.",
-      "view": "The old signpost split: RPO passed (above our $25B bar) but 'capacity on schedule' failed. That moves the debate from whether OpenAI stays to whether Cerebras can deliver, which is a better problem but not a solved one. With under 5% of committed MW terminable in 2026 the floor holds; we treat slippage as a 2027 revenue-timing risk and move to the bear case only on an actual termination.",
+      "q": "Does the OpenAI contract convert on time and in full, or leak credits, deferrals and cancellations?",
+      "bull": "It is take-or-pay for 750MW with an option on a further 1.25GW; management blames land, power and building shells rather than chips, calls the delay credits already deducted from backlog a worst case, and says OpenAI's own sites are late too. OpenAI told CNBC its enterprise run rate doubled in Q3, and nothing reported says it has cut any compute order.",
+      "bear": "Initial tranches were behind schedule at Sep 30 and credits began accruing Oct 1; a block 90 days late can be terminated, catch-up is not expected until 2H 2027, and OpenAI has already shown it will run its newest fast mode on Nvidia. Per the WSJ (Dec 4), OpenAI's annualized revenue was flat at about $50B from end-September to end-November, and per the FT it cut its funding round to up to $20B from $30B; a buyer short of revenue has a reason to use every late tranche.",
+      "view": "The first test since Q3 came from OpenAI's side, not Cerebras's. Late buildings were a timing problem while the buyer wanted every megawatt; with the buyer's revenue flat for two months they become an exit it might use, and the termination right is the mechanism. We found no cancellation, amendment or 8-K through Dec 5, and under 5% of committed MW is terminable in 2026, so base holds, but we raise the bear probability by five points and now treat a deferral or repricing, not just a termination, as the trigger.",
       "signpost": {
-        "metric": "RPO, delay credits and any terminated OpenAI capacity block",
-        "threshold": "RPO at or above $26B with no block terminated = base holds; a termination or RPO below $25B = bear",
+        "metric": "RPO, delay credits and any terminated, deferred or repriced OpenAI capacity block",
+        "threshold": "RPO at or above $26B with no block terminated or deferred = base holds; a termination, an amended schedule or RPO below $25B = bear",
         "when": "Q4 2026 report, ~Feb/Mar 2027"
       }
     },
     {
       "q": "Is the Q4 step-up the start of the triple, or a hardware pull-forward?",
-      "bull": "About a third of RPO is scheduled to be recognised in the 24 months to Sep 2028, which by itself roughly supports a triple; hardware now ships at much higher prices and CS-5 production was pulled forward to early summer 2027.",
+      "bull": "About a third of RPO is scheduled to be recognised in the 24 months to Sep 2028, which by itself roughly supports a triple; hardware now ships at much higher prices, CS-5 production was pulled forward to early summer 2027, and Nvidia now pairs its GB300 racks with CS-3 as a reference design.",
       "bear": "GAAP revenue growth has slowed for three quarters (+94%, +74%, +55% YoY), cloud is guided flat in Q4 because capacity arrives too late, and hardware is the lumpy, lower-margin line that depends on customers' own sites being ready.",
       "view": "The old signpost resolved bullish: the Q4 guide beat our $265M bar by ~20%, so the deceleration is supply-gated, not demand-gated. But hardware-led growth earns a lower multiple than cloud, which is why base stays at 10x. The reverse DCF on this page asks for less than the trailing growth rate, yet for seven years, and the trailing rate is flattered by a tiny base that is already slowing.",
       "signpost": {
@@ -61,7 +61,7 @@
     {
       "q": "Can the balance sheet fund the build without new equity?",
       "bull": "Liquidity is $7.8B with $850M of undrawn debt capacity, core operating margin is guided to breakeven in Q4, and owned capacity is already lifting cloud margins.",
-      "bear": "Q3 free cash flow was -$839M (operating cash flow -$341M, capex $497M); TTM operating cash flow is -$399M, TTM capex is 161% of revenue, and ~$8.5B of leases have not yet commenced. Cash alone ($3.1B, excluding investments) covers two years of TTM burn.",
+      "bear": "Q3 free cash flow was -$839M (operating cash flow -$341M, capex $497M); TTM operating cash flow is -$265M, TTM capex is 149% of GAAP revenue, and ~$8.5B of leases have not yet commenced. Cash alone ($3.1B, excluding investments) covers about two years of TTM free cash burn ($1.39B).",
       "view": "We previously called this a valuation issue, not a solvency one; that is now too relaxed. The old margin signpost is on track (core gross margin 41.0%, Q4 guide above our 43% bar), but at the Q3 burn rate total liquidity lasts a little over two years, not five. We assume an equity or convertible raise by 2028 in the bear case and treat a burn above $1B a quarter as the trigger to cut.",
       "signpost": {
         "metric": "Core gross margin and quarter-end cash, restricted cash and investments",
@@ -74,7 +74,7 @@
     "Architecturally different, not a GPU clone. Wafer-scale SRAM keeps model weights on-die, which wins on tokens per second for agentic and reasoning workloads, and needs no HBM or CoWoS - the two chokepoints every GPU vendor queues for.",
     "Cloud is the engine and the better business. Core cloud gross margin of 46.9% compares with 31.0% for core hardware, so every owned megawatt that comes online lifts both growth and margin.",
     "Contracted visibility few companies this size have. RPO is about 27x FY2026 guided core revenue, and 700MW of data center capacity is under contract for delivery by end-2027.",
-    "Demand is broadening beyond two customers. Microsoft, Oracle (OCI availability in 2027) and AWS have all signed in six months, and none of the three is in the backlog or in revenue yet.",
+    "Demand is broadening beyond two customers. Microsoft, Oracle (OCI availability in 2027) and AWS have all signed in six months, and none of the three is in the backlog or in revenue yet; the Dec 1 Nvidia collaboration adds a sales route through the incumbent rather than against it.",
     "Core economics are turning. The Q4 guide takes core operating margin from -14% to breakeven in one quarter, which is the first evidence the model has operating leverage once capacity is owned rather than leased."
   ],
   "latestQuarter": {
@@ -102,7 +102,7 @@
     "Customers: OpenAI and the UAE group (MBZUAI, G42) dominate revenue and OpenAI most of the backlog; AWS, Oracle and Microsoft are signed but pre-revenue. FY2025 revenue was 86% UAE entities."
   ],
   "competitive": [
-    "Nvidia is the default and bought Groq for $20B in Dec 2025 - a direct fast-inference response, and per SemiAnalysis (Sep 30, 2026) the hardware behind OpenAI's newest Ultrafast mode.",
+    "Nvidia is the default and bought Groq for $20B in Dec 2025 - a direct fast-inference response, and per SemiAnalysis (Sep 30, 2026) the hardware behind OpenAI's newest Ultrafast mode. It is now also a partner: a multiyear collaboration announced Dec 1, 2026 puts prompt processing on Nvidia GB300 NVL72 racks and token generation on CS-3 under Nvidia Dynamo, due in Cerebras Cloud by end-2026 and extending to Vera Rubin, CS-4 and CS-5 in 2027; no financial terms were disclosed.",
     "AMD is a partner rather than a rival here: wafer-scale integrated with Helios for disaggregated inference (vendor-claimed up to 5x throughput); Cerebras uses AMD GPUs for prefill in its own cloud.",
     "Hyperscaler ASICs (TPU, Trainium, Maia) and Broadcom/Marvell custom silicon compete for the same inference budgets, even as three hyperscalers sign up to resell Cerebras.",
     "Risk to the speed premium: commodity GPU token prices falling faster than customers will pay for latency."
@@ -110,15 +110,16 @@
   "moat": "Wafer-scale SRAM is hard to replicate and demonstrably fast at inference, but the moat is narrow: one TSMC process with no second source, and Nvidia can buy or build fast inference while bundling an unmatched software ecosystem. The backlog is the strongest moat evidence, and Q3 showed its weak point is physical: the chips exist, the buildings to put them in do not yet.",
   "risks": [
     "Delivery is now the binding constraint. Land, power and building shells, not chips, set 2027 revenue; more than 75% of 2027 capacity sits outside the US, and every late tranche under the OpenAI agreement costs credits and opens a termination right.",
-    "Two customers are most of the business. The top two were 72% of Q3 GAAP revenue and OpenAI is the majority of RPO, so a routing or scheduling decision at one counterparty reprices the stock, as the September SemiAnalysis report showed.",
+    "Two customers are most of the business. The top two were 72% of Q3 GAAP revenue and OpenAI is the majority of RPO, so a routing, scheduling or budget decision at one counterparty reprices the stock: the shares fell about 16% on Dec 4, 2026 on a report about OpenAI's revenue, not about Cerebras, after rising nearly 36% in the prior five sessions.",
     "The build may outrun the balance sheet. Free cash burn is accelerating faster than revenue (debate 3), and uncommenced lease commitments exceed total liquidity; a slower ramp means a raise on worse terms.",
-    "GAAP losses and dilution are structural. GAAP operating margin has run -20%, -8%, -265% and -106% over the last four reported quarters; ~$1.09B of customer-warrant assets will keep depressing GAAP revenue, and stock comp is annualising above $600M at the Q3 rate.",
+    "GAAP losses, dilution and accounting scrutiny are structural. GAAP operating margin has run -20%, -8%, -265% and -106% over the last four reported quarters; ~$1.09B of customer-warrant assets will keep depressing GAAP revenue, stock comp is annualising above $600M at the Q3 rate, and the Q3 diluted share count was 4.4x the year-ago quarter after the IPO conversion. Two insiders sold about $22M of stock on Dec 1, 2026, and a short seller (Culper, Oct 28, 2026) alleges wafers last 1.5-2.5 years against the 3-5 year depreciation lives; the claim is unverified and disputed by management, but it now backs law-firm investigations.",
     "Reported growth is slowing and getting lumpier. The Q4 step-up rests on hardware shipments that depend on customers' sites being ready; a slip there turns the 2027 triple into a target rather than a plan, and Nvidia-Groq competes for the same budgets in the meantime."
   ],
   "catalysts": [
-    "Dec 31, 2026: end of the window in which under 5% of OpenAI's committed MW becomes terminable - any cancellation notice is a bear trigger (debate 1).",
+    "Dec 31, 2026: end of the window in which under 5% of OpenAI's committed MW becomes terminable - any cancellation, deferral or amendment notice is a bear trigger (debate 1). Same date: the Nvidia GB300 plus CS-3 configuration is due in Cerebras Cloud (debate 2).",
+    "Dec 2026-Jan 2027 (date unverified): OpenAI funding round closes or slips after the target was cut to up to $20B - the read on its capacity to pay for compute (debate 1).",
     "Late Jan-early Feb 2027: MSFT, AMZN, GOOGL, META Q4 calls - inference capex and any detail on the Microsoft and AWS deployments (debate 2).",
-    "~Feb/Mar 2027 (date unverified): Q4 2026 results - Q4 core revenue vs $310-330M, cloud vs hardware mix, FY2027 framework, RPO net of credits, liquidity (debates 1, 2, 3).",
+    "~Feb 25, 2027 (third-party estimate, unverified): Q4 2026 results - Q4 core revenue vs $310-330M, cloud vs hardware mix, FY2027 framework, RPO net of credits, liquidity (debates 1, 2, 3).",
     "~May 2027: Q1 2027 results - first read on 2027 burn and whether cloud revenue is growing again (debates 2, 3).",
     "Early summer 2027: CS-5 enters production; Oracle Cloud Infrastructure availability during 2027 (debate 2).",
     "2H 2027: OpenAI delivery schedule due to be recovered; 700MW of contracted capacity due by end-2027 (debate 1)."
@@ -188,6 +189,26 @@
       "url": "https://www.cnbc.com/2026/10/02/cerebras-stock-hits-post-ipo-low-on-nvidia-pressure-lockup-expiration.html"
     },
     {
+      "label": "CNBC: WSJ report that OpenAI annualized revenue stalled at ~$50B, ~20% below target; FT on the cut funding round; OpenAI response (Dec 4, 2026)",
+      "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+    },
+    {
+      "label": "Cerebras press release: multiyear collaboration with Nvidia on disaggregated inference (Dec 1, 2026)",
+      "url": "https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference"
+    },
+    {
+      "label": "GuruFocus: CBRS falls ~16% on Dec 4 after a ~36% five-day rally; next earnings estimate (Dec 4, 2026)",
+      "url": "https://www.gurufocus.com/news/9240470/cerebras-cbrs-stock-falls-16-in-tech-selloff-after-steep-rally"
+    },
+    {
+      "label": "Parameter: Dec 1 insider sales (~$22M), law-firm investigation citing Culper (Dec 4, 2026)",
+      "url": "https://parameter.io/cerebras-cbrs-stock-falls-16-after-insiders-sell-22-million-post-nvidia-deal/"
+    },
+    {
+      "label": "DCD: Culper Research short report on wafer lifespans and depreciation lives (Oct 2026)",
+      "url": "https://www.datacenterdynamics.com/en/news/cerebras-chips-have-shorter-lifespans-than-statements-suggest-short-seller-report-claims/"
+    },
+    {
       "label": "OpenAI 750MW compute deal (Jan 2026)",
       "url": "https://finance.yahoo.com/news/openai-buy-compute-capacity-startup-200619645.html"
     },
@@ -197,6 +218,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-05",
+      "change": "No new financials. A Dec 4 WSJ report that OpenAI's annualized revenue stalled near $50B, about 20% below its internal target, hit AI infrastructure stocks and took CBRS down about 16% on the day; no cancellation, deferral or amendment of the OpenAI agreement was found. On Dec 1 Cerebras and Nvidia announced a multiyear collaboration (no financial terms). The view did not move: stance stays Neutral, relabelled for counterparty risk. Scenario values are unchanged (bear $1.6B x 6, about $64 a share; base $2.5B x 10, about $127; bull $3.0B x 13, about $185) but probabilities moved to 35/45/20 from 30/45/25, which lowers the probability-weighted value to about $116 from about $123. Debate 1 now treats a deferral or repricing as a bear trigger; added the Culper allegation, Dec 1 insider sales and the Q3 share-count jump to risks, and corrected TTM operating cash flow (-$265M) and capex intensity (149%) in debate 3."
+    },
     {
       "date": "2026-11-21",
       "change": "Q3 2026 (reported Nov 12): core revenue $230.9M beat the guide, Q4 guided to $310-330M and FY2026 raised to $940-960M, RPO $26.1B. Both numeric conditions we set for an upgrade were met, but the view did not move: stance stays Neutral because the first OpenAI tranches are late on data center construction, the Q4 step-up is hardware while cloud is flat, and Q3 free cash flow was -$839M. Scenarios nudged up on the higher base (bear $1.6B x 6 / base $2.5B x 10 / bull $3.0B x 13); debate 1 reframed from OpenAI loyalty to delivery, debate 3 from capex returns to funding."

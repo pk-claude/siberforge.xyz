@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-11-14",
+  "asOf": "2026-12-05",
   "oneLiner": "AI-native neocloud building GPU capacity for Microsoft, Meta and a growing enterprise list, spending several times its revenue to do it. The market is betting that a contracted backlog and customer prepayments can fund a 2027 build bigger than the company's own equity value, and that capacity now arrives on the dates promised.",
   "verdict": {
     "stance": "Neutral - demand intact, delivery and funding unproven",
-    "summary": "Q3 was the first quarter where the dates slipped: the year-end run-rate target moved two months, the 2026 revenue guide went to the low end, and a third of reported revenue was non-recurring. Demand is not the problem - new deals price higher and customers now prepay more than the capex behind them - but the equity is a levered residual: we estimate net debt rises from about $7B to roughly $32B by end-2027, so each turn of EV/Sales moves the share value by about $40. Our probability-weighted value sits close to where the stock trades, with a bear case that loses most of the value and a bull case that gains about as much in dollars, which is not enough skew to pay for execution and dilution risk. We would turn positive if Q4 revenue clears about $1.04B on recurring revenue (not partner fees) and February run-rate exceeds $7B; we would turn cautious on a second slip in the Microsoft schedule or an equity raise well beyond the at-the-market program.",
+    "summary": "No new company numbers since Q3 (reported Nov 12); what changed is the backdrop for funding. Between Nov 17 and Dec 4 Nvidia said it will be selective in backing neoclouds, OpenAI was reported to be running nearly 20% below its internal Q4 revenue target, and the shares moved 10% or more on three separate days without a single Nebius filing. Nebius names no OpenAI contract, so the exposure is indirect (Microsoft's appetite and lender sentiment), but the equity is a levered residual: we estimate net debt rises from about $7B to roughly $32B by end-2027, so each turn of EV/Sales moves the share value by about $40. We keep Neutral and the per-share cases but move five points of probability from bull to bear, which takes the probability-weighted value to about $113 from about $123 - still not enough skew to pay for execution and dilution risk. We would turn positive if Q4 revenue clears about $1.04B on recurring revenue (not partner fees) and February run-rate exceeds $7B; we would turn cautious on a second slip in the Microsoft schedule or an equity raise well beyond the at-the-market program.",
     "wtb": [
       "Q4 2026 revenue reaches at least ~$1.04B (what the $3.0B low end requires), with recurring revenue well above Q3's ~$656M.",
       "Annualized run-rate revenue exceeds $7B for the month of February 2027 and the remaining Microsoft tranches in New Jersey are delivered in 2Q27.",
@@ -16,24 +16,24 @@
     "valueDate": "2027-12-31",
     "metric": "sales",
     "bear": {
-      "p": 0.3,
+      "p": 0.35,
       "rev": 10.5,
-      "multiple": 0.65,
-      "why": "Third-party sites and power slip again, so FY2027 revenue misses the outlook at ~$10.5B and pre-tax breakeven moves into 2028. Prepayment coverage falls back, the gap is filled with equity at low prices and secured debt, and the market pays ~3.8x FY2027 sales on end-2027 net debt of ~$31B - a capital-intensive rental multiple that leaves little for the equity."
+      "multiple": 1.6,
+      "why": "Third-party sites and power slip again, so FY2027 revenue misses the outlook at ~$10.5B and pre-tax breakeven moves into 2028. Prepayment coverage falls back and contract-backed debt prices wider as Nvidia stays selective and AI demand looks less certain after the OpenAI stall; the gap is filled with equity at low prices and secured debt. The market pays ~3.8x FY2027 sales on end-2027 net debt of ~$31B - a capital-intensive rental multiple that leaves little for the equity."
     },
     "base": {
       "p": 0.45,
       "rev": 12.5,
-      "multiple": 2.5,
-      "why": "The outlook is met: FY2027 revenue ~$12.5B, adjusted EBITDA margin near 50% and pre-tax breakeven in Q4 2027. Prepayments and contract-backed debt cover about 80% of capex. The market pays ~5.5x FY2027 sales on end-2027 net debt of ~$32B, roughly today's multiple on the same basis, because 2028 growth is still high but leverage is several times larger."
+      "multiple": 3.48,
+      "why": "The outlook is met: FY2027 revenue ~$12.5B, adjusted EBITDA margin near 50% and pre-tax breakeven in Q4 2027. Prepayments and contract-backed debt cover about 80% of capex. The market pays ~5.5x FY2027 sales on end-2027 net debt of ~$32B: 2028 growth is still high, but leverage is several times larger than today and lenders, not Nvidia, carry the build."
     },
     "bull": {
-      "p": 0.25,
+      "p": 0.2,
       "rev": 13.5,
-      "multiple": 4.9,
+      "multiple": 5.98,
       "why": "Capacity arrives early, asset-light partner revenue becomes regular and FY2027 revenue beats at ~$13.5B with the >$25M per MW pricing holding. Prepayments run above the $17-20B range, little equity is issued and the market pays ~8x FY2027 sales on ~$33B of net debt as 2028 revenue visibility from 5 GW of contracted power firms up."
     },
-    "note": "Value per share = (FY2027 revenue x EV/Sales - net debt) / shares. The page nets its latest snapshot net position (about $0.8B net cash, which predates the Q3 balance sheet) on ~272M shares. We instead use Siberforge estimates (unverified): end-2027 net debt of ~$31-33B (from $6.8B at Sep 30, 2026: $14.2B debt less $7.4B cash, plus ~$12B of Q4 2026 capex and $40-45B in 2027, less $17-20B of prepayments and operating cash flow) and ~305-320M shares (292.9M at Sep 30). The multiples shown are therefore the true EV/Sales (3.8x / 5.5x / 8.0x) reduced for that extra debt and dilution. Bear: (10.5 x 3.8 - 31) / 0.320 = ~$28. Base: (12.5 x 5.5 - 32) / 0.310 = ~$119. Bull: (13.5 x 8.0 - 33) / 0.305 = ~$246. Stakes (ClickHouse, Avride) are excluded; convert conversion in the bull case would swap debt for shares. Inputs are Siberforge estimates, not consensus."
+    "note": "Value per share = (FY2027 revenue x EV/Sales - net debt) / shares. The page nets its latest snapshot net position (about $8.6B of net debt, market cap less enterprise value) on ~293M shares. We instead use Siberforge estimates (unverified): end-2027 net debt of ~$31-33B (from $6.8B at Sep 30, 2026: $14.2B debt less $7.4B cash, plus ~$12B of Q4 2026 capex and $40-45B in 2027, less $17-20B of prepayments and operating cash flow) and ~305-320M shares (292.9M at Sep 30). The multiples shown (1.60x / 3.48x / 5.98x) are therefore the true EV/Sales (3.8x / 5.5x / 8.0x) reduced for that extra debt and dilution. Bear: (10.5 x 3.8 - 31) / 0.320 = ~$28. Base: (12.5 x 5.5 - 32) / 0.310 = ~$119. Bull: (13.5 x 8.0 - 33) / 0.305 = ~$246. Probability-weighted: 0.35 x 28 + 0.45 x 119 + 0.20 x 246 = ~$113 (was ~$123 at 0.30 / 0.45 / 0.25). Stakes (ClickHouse, Avride) are excluded; convert conversion in the bull case would swap debt for shares. Inputs are Siberforge estimates, not consensus."
   },
   "debates": [
     {
@@ -49,9 +49,9 @@
     },
     {
       "q": "Who pays for $40-45B of 2027 capex - customers and lenders, or shareholders?",
-      "bull": "Q3 deals carried prepayments above 100% of the related capex (50-60% in Q2) with payback down to 1 year 7 months; management expects $10B of committed prepayments in 2026 and $17-20B in 2027, and says prepayments plus financing against investment-grade contracts cover 75-85% of 2027 capex. A $3.5B Citi senior secured facility was added in October.",
-      "bear": "The quality check flags +13.4% diluted shares YoY and capex at 822% of TTM revenue, both before Q3: capex was $7.3B in the quarter, debt reached $14.2B, ~$1.0B of stock was sold at the market, and the uncovered 15-25% of 2027 capex is $6-11B against $7.4B of cash. The same dollars now buy far fewer shares' worth of funding than in Q3.",
-      "view": "Prepayments are the best evidence in the note that customers want the capacity, but they are deferred revenue, not profit, and the residual still lands on shareholders. We assume mid-single-digit annual dilution in the base case; a discounted equity deal would be a thesis change, not noise.",
+      "bull": "Q3 deals carried prepayments above 100% of the related capex (50-60% in Q2) with payback down to 1 year 7 months; management expects $10B of committed prepayments in 2026 and $17-20B in 2027, and says prepayments plus financing against investment-grade contracts cover 75-85% of 2027 capex. A $3.5B Citi senior secured facility was added in October, and the market for contract-backed debt is open: CoreWeave priced a roughly $4.3B investment-grade loan against a Meta contract in early December with bids reported up to $10B (per Stocktwits).",
+      "bear": "The quality check flags diluted shares up 23.6% YoY in Q3 (298.0M vs 241.1M) and capex at 799% of TTM revenue; debt reached $14.2B, and the uncovered 15-25% of 2027 capex is $6-11B against $7.4B of cash. The backstop is thinner too: on Nov 17 Nvidia said its $32B of neocloud commitments take effect only if the neocloud secures its own financing, and CFO Colette Kress later told a UBS conference 'we have to be selective' as capital costs rise. Short-seller J Capital (early December) puts 2027 interest above $900M a year (unverified).",
+      "view": "Prepayments are the best evidence in the note that customers want the capacity, but they are deferred revenue, not profit, and the residual still lands on shareholders. Nothing was raised between Nov 12 and Dec 5 (no 6-K on EDGAR), so the test is still ahead, at a share price that makes equity costlier than in Q3. We assume mid-single-digit annual dilution in the base case; a discounted equity deal would be a thesis change, not noise.",
       "signpost": {
         "metric": "Prepayments received (deferred revenue growth), new contract-backed facilities, shares outstanding",
         "threshold": "deferred revenue up > $3B in Q4 and share count below ~300M at Dec 31 = funding plan working; a marketed equity offering or share count above ~310M = cautious",
@@ -61,12 +61,23 @@
     {
       "q": "Does the business earn a profit after depreciation and interest, or only before them?",
       "bull": "Q3 income from operations was positive at $50.4M (a loss of $130.2M a year earlier), group adjusted EBITDA margin reached 47% and the AI cloud segment 53%; management guides pre-tax breakeven in Q4 2027 after financing costs, and new deals price above $25M of annual contract value per MW.",
-      "bear": "Without the non-recurring revenue the quarter was an operating loss, nine-month operating income is -$253.5M, and nine-month net income of $393.3M exists only because of a $780.6M ClickHouse revaluation gain (the red NI-vs-operating-income row). Useful lives were extended from four to five years in 2026, and $91.9M of Q3 interest was capitalized rather than expensed.",
+      "bear": "Without the non-recurring revenue the quarter was an operating loss, nine-month operating income is -$253.5M, and nine-month net income of $393.3M exists only because of a $780.6M ClickHouse revaluation gain (the red NI-vs-operating-income row: TTM net income +$0.1B against operating income of -$0.5B). Useful lives were extended from four to five years in 2026, and $91.9M of Q3 interest was capitalized rather than expensed.",
       "view": "Unit economics look real at the EBITDA line, but reported profit is flattered by a longer depreciation life, capitalized interest and one-off partner revenue. We do not pay for earnings yet; the scenarios value sales, and the breakeven date is the test.",
       "signpost": {
         "metric": "Income from operations excluding non-recurring partner revenue; FY2027 pre-tax guide",
         "threshold": "positive recurring operating income by Q2 2027 and Q4 2027 breakeven reaffirmed = constructive; breakeven pushed into 2028 = bear",
         "when": "FY2027 guide with the Q4 2026 report (expected Feb 2027); Q2 2027 report (~Aug 2027)"
+      }
+    },
+    {
+      "q": "Does a stall at OpenAI reach Nebius's contracts, or only its share price?",
+      "bull": "Nebius discloses no OpenAI contract: the commitments it finances against are Microsoft and Meta take-or-pay agreements. Chip demand was still accelerating in mid-November (Nvidia guided its January quarter to about $130B of revenue after $115.8B), and on Dec 1 Nebius added resellers (CDW, World Wide Technology, TD SYNNEX) with a first multiyear capacity deal through them (value undisclosed).",
+      "bear": "The WSJ reported on Dec 3 that OpenAI's annualized revenue was flat at about $50B for two months, nearly 20% below its internal Q4 target, after a weak GPT-6.2 launch. OpenAI is the largest single source of AI compute demand, much of it routed through Microsoft; if it trims, hyperscalers have less reason to rent third-party capacity for 2028, and the 2027 outlook still needs new contracts at the >$25M per MW price.",
+      "view": "Sentiment and financing first, contracts second. An internal target missed at a private company is not a capex cut, and signed 2027 take-or-pay revenue does not depend on it; the stock rose 10% on Dec 3 on a podcast remark by SemiAnalysis's Dylan Patel that neoclouds had 'struck gold' and fell 11.5% on Dec 4, which is positioning, not information. It does matter for renewals, pricing and the cost of debt, so we moved probability to the bear case rather than cut revenue.",
+      "signpost": {
+        "metric": "RPO and contract value signed in Q4; pricing per MW; Microsoft and Meta 2027 capex guides",
+        "threshold": "RPO above ~$42B at Dec 31 with pricing at or above $25M per MW = no spillover; flat RPO, a customer deferral or a hyperscaler capex cut = bear",
+        "when": "Microsoft and Meta December-quarter reports (late Jan 2027); Nebius Q4 2026 report (expected Feb 2027)"
       }
     }
   ],
@@ -101,7 +112,7 @@
     "Stakes and other: a significant minority stake in ClickHouse (~28% per earlier disclosures; ~$15B round reported Jan 2026), Avride (autonomous vehicles, 250-vehicle fleet), Toloka and TripleTen (Q3 revenue $9.0M, -44%)."
   ],
   "competitive": [
-    "CoreWeave (CRWV): the larger, more levered peer - Q2 2026 revenue of ~$2.58B and a ~$104B backlog funded mostly with debt; Nebius runs the same land-grab with more customer prepayment and less borrowing so far.",
+    "CoreWeave (CRWV): the larger, more levered peer - Q3 2026 revenue of $3.66B and a $132.5B backlog (per 24/7 Wall St.), funded mostly with contract-backed debt; Nebius runs the same land-grab with more customer prepayment and less borrowing so far.",
     "Microsoft (MSFT): largest customer and a hyperscaler that can in-source capacity once its own buildout catches up.",
     "Oracle (ORCL): OCI bids for the same multi-GW AI deals with a much larger balance sheet.",
     "IREN and other power-first hosts compete on cheap energy for the next wave of GPU capacity; Nscale (Nvidia-backed) was reported in Aug 2026 to be planning a US IPO (status unverified).",
@@ -110,14 +121,16 @@
   "moat": "Thin and time-based rather than structural: contracted power, energized sites and delivery speed in a supply-constrained window, plus a Yandex-heritage engineering team running full-stack software on its own hardware. Five-year take-or-pay contracts lock in revenue, but GPUs depreciate fast and the biggest customers are also competitors. If AI compute stays scarce through 2028 the head start compounds; if supply normalises this is a capital-intensive rental business - and Q3 showed the delivery edge depends on third parties.",
   "risks": [
     "Delivery now depends on third parties. Colocation and power partners caused the Q3 slip, the remaining Microsoft tranches moved to 2Q27, and the 2027 outlook of about 4x revenue assumes more than 1 GW of new capacity arrives on schedule (debate 1).",
-    "Dilution is already running. Diluted shares rose 13.4% YoY before Q3; since then came an $800M convert-for-share exchange, ~$1.0B of at-the-market sales and $5.75B of new convertibles, with about $17B of scheduled convertible payments beyond 12 months that either refinance or convert (debate 2).",
-    "Capex dwarfs revenue. Capex was 822% of TTM revenue on the quality check and is guided to about $27B in 2026 and $40-45B in 2027 against $12-13B of 2027 revenue; net debt was $6.8B at Sep 30 and heads much higher, with $13.2B of data-center lease commitments on top (debate 2).",
-    "Reported profit is not operating profit. Operating margin ran -30% to -110% over the four quarters to Q2 and nine-month net income rests on a $780.6M ClickHouse revaluation; Q3's positive operating line needed non-recurring revenue, a five-year depreciation life and capitalized interest (debate 3).",
-    "Concentration and frenemies. Microsoft and Meta still back most of the contracted revenue the company finances against (it cites more than $40B of such commitments); a pause, renegotiation or in-sourcing by either would hit both revenue and the funding model."
+    "Dilution is already running. Diluted shares were up 23.6% YoY in Q3 after an $800M convert-for-share exchange and ~$1.0B of at-the-market sales; $5.75B of new convertibles were added in August, and about $17B of scheduled convertible payments beyond 12 months either refinance or convert (debate 2).",
+    "Capex dwarfs revenue. Capex was 799% of TTM revenue on the quality check and is guided to about $27B in 2026 and $40-45B in 2027 against $12-13B of 2027 revenue; net debt was $6.8B at Sep 30 and heads much higher, with $13.2B of data-center lease commitments on top (debate 2).",
+    "Reported profit is not operating profit. Operating margin ran -110%, -32%, -30% and +5% over the four quarters to Q3, and Q3's positive operating line needed non-recurring revenue, a five-year depreciation life and capitalized interest; trailing net income is positive only because of the ClickHouse revaluation (debate 3).",
+    "Concentration and frenemies. Microsoft and Meta still back most of the contracted revenue the company finances against (it cites more than $40B of such commitments); a pause, renegotiation or in-sourcing by either would hit both revenue and the funding model. The sole chip supplier is also a shareholder ($2B invested in March 2026) and spent three weeks in turmoil: its CEO resigned on Nov 12 and was reinstated on Nov 23, and on Dec 4 Semafor reported its 10-Q would be late (debates 2, 4)."
   ],
   "catalysts": [
-    "Feb 2027 (date unconfirmed): Q4 2026 report - revenue vs the ~$1.04B needed, non-recurring share, 5 GW contracted power, formal FY2027 guide (debates 1, 2, 3).",
-    "Feb-Mar 2027: annualized run-rate above $7B for the month of February - the reset version of the old December target (debate 1).",
+    "Dec 8-9, 2026: Fed meeting - prediction markets favoured a quarter-point hike as of Dec 3 (per 24/7 Wall St.), less clearly after a weak November jobs report; it sets the price of 2027 contract-backed debt (debate 2).",
+    "Dec 11, 2026: Nasdaq-100 annual reconstitution announced (effective Dec 21) - Nebius was reported to have kept its place at the Nov 30 cut-off by a narrow margin (unconfirmed until announced); removal would force index selling.",
+    "Late Jan 2027: Microsoft and Meta December-quarter reports and 2027 capex guides - the first read on whether the OpenAI stall changes hyperscaler demand for rented capacity (debate 4).",
+    "Feb 2027 (date unconfirmed): Q4 2026 report - revenue vs the ~$1.04B needed, non-recurring share, RPO, 5 GW contracted power, formal FY2027 guide, then February run-rate above $7B (debates 1-4).",
     "2Q27: delivery of the remaining Microsoft tranches in New Jersey and third-party capacity deferred from 2026 (debate 1).",
     "Through 1H 2027: contract-backed financings against the Microsoft and Meta agreements, use of the Citi facility and any equity issuance (debate 2).",
     "Q4 2027: guided pre-tax breakeven (debate 3); possible ClickHouse listing or stake sale (timing unverified)."
@@ -130,7 +143,7 @@
     "bear": {
       "revCagr": 0.25,
       "fcfMargin": 0.05,
-      "exit": 3.0
+      "exit": 3
     },
     "base": {
       "revCagr": 0.4,
@@ -140,7 +153,7 @@
     "bull": {
       "revCagr": 0.55,
       "fcfMargin": 0.22,
-      "exit": 6.0
+      "exit": 6
     },
     "note": "Revenue mode: a capex program of about $27B in 2026 and $40-45B in 2027 keeps free cash flow deeply negative despite a 40%+ adjusted EBITDA margin, so revenue trajectory and exit multiple carry the valuation. Margins reflect steady-state FCF after the buildout crests, not current burn; interim funding and dilution are ignored, which flatters every case."
   },
@@ -163,6 +176,10 @@
     ]
   },
   "changelog": [
+    {
+      "date": "2026-12-05",
+      "change": "News refresh, no new financials. Verified: Nvidia's Q3 FY2027 report (Nov 17) with neocloud commitments made conditional on the neocloud's own financing and a 'selective' stance; Nvidia's CEO resignation and reinstatement (Nov 12-23) and reported 10-Q delay (Dec 4); the WSJ report that OpenAI is nearly 20% below its internal Q4 revenue target (Dec 3), after which Nebius fell 11.5% on Dec 4; new reseller channel (Dec 1); no Nebius financing filed since Nov 12. No signpost date has passed. Per-share cases unchanged (bear ~$28 / base ~$119 / bull ~$246); probabilities moved to 0.35 / 0.45 / 0.20 from 0.30 / 0.45 / 0.25, so the probability-weighted value falls to ~$113 from ~$123. Page multiples recalibrated because the data snapshot now carries ~$8.6B of net debt. Added a fourth debate on OpenAI spillover and refreshed quality-check figures to Q3 (dilution +23.6%, capex 799% of TTM revenue). Stance stays Neutral; the view moved slightly down on funding risk, not on demand."
+    },
     {
       "date": "2026-11-14",
       "change": "Rebuilt as a v3 decision note for Q3 2026 (reported Nov 12): revenue $980.8M but ~$325M non-recurring, 2026 revenue cut to the low end, run-rate target slipped to February, capex raised to ~$27B, first 2027 outlook ($12-13B revenue, $40-45B capex, pre-tax breakeven Q4 2027). Stance set at Neutral with FY2027 EV/Sales scenarios (bear ~$28 / base ~$118 / bull ~$246). The view moved down a notch: the old note leaned constructive on execution; the first missed timetable and a 2027 build larger than the equity make delivery and funding the debate."
@@ -218,8 +235,68 @@
       "url": "https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta"
     },
     {
-      "label": "CoreWeave Q2 2026 results release (Aug 11, 2026): peer revenue and backlog",
-      "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Second-Quarter-2026-Results/default.aspx"
+      "label": "Investing.com: Why is Nebius stock sliding today - WSJ report on OpenAI ($50B annualized revenue, nearly 20% below internal Q4 target), J Capital report, Kress caution (Dec 4, 2026)",
+      "url": "https://uk.investing.com/news/stock-market-news/why-is-nebius-stock-sliding-today-93CH-5018886"
+    },
+    {
+      "label": "Yahoo Finance / WSJ: OpenAI falls short of fourth-quarter revenue targets amid GPT-6.2 slowdown (Dec 2026)",
+      "url": "https://finance.yahoo.com/technology/ai/articles/openai-falls-short-q4-revenue-030917433.html"
+    },
+    {
+      "label": "Reuters via Investing.com: Wall Street records sharp drop as Nvidia sparks fresh AI worries (Dec 4, 2026)",
+      "url": "https://www.investing.com/news/economy-news/wall-st-futures-retreat-as-openai-report-rekindles-ai-concerns-5066825"
+    },
+    {
+      "label": "MarketBeat: Nebius down 11.5% on Dec 4, 2026; insider Form 4 sales of Dec 1; analyst target cuts of Nov 13-16",
+      "url": "https://www.marketbeat.com/instant-alerts/price-nebius-group-nasdaq-nbis-stock-price-down-115-on-insider-selling-2026-12-04/"
+    },
+    {
+      "label": "24/7 Wall St.: Nebius surges 10% after Dylan Patel says neoclouds 'struck gold'; CoreWeave Q3 revenue and backlog; Fed hike odds (Dec 3, 2026)",
+      "url": "https://247wallst.com/investing/2026/12/03/nebius-surges-10-coreweave-gains-6-after-dylan-patel-says-theyve-struck-gold-iren-rises-3/"
+    },
+    {
+      "label": "NVIDIA Q3 FY2027 results press release, Form 8-K (Nov 17, 2026): revenue $115.8B, Q4 outlook ~$130B",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"
+    },
+    {
+      "label": "NVIDIA Q3 FY2027 CFO commentary (via 6ix): $32B maximum neocloud commitments, conditional on neocloud financing",
+      "url": "https://6ix.com/news/nvidia-third-quarter-2027-cfo-commentary"
+    },
+    {
+      "label": "TIKR: Nvidia's CFO says it has to 'be selective' with neoclouds (UBS conference, Dec 2026)",
+      "url": "https://www.tikr.com/blog/nvidias-cfo-says-it-has-to-be-selective-with-neoclouds-thats-bad-news-for-coreweave"
+    },
+    {
+      "label": "NVIDIA Form 8-K: CEO transition (Nov 12, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+    },
+    {
+      "label": "NVIDIA Form 8-K: CEO reinstated (Nov 23, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+    },
+    {
+      "label": "Yahoo Finance: Nvidia shares slide as Semafor reports company expected to delay 10-Q filing (Dec 4, 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-slide-semafor-reports-143734087.html"
+    },
+    {
+      "label": "Nebius newsroom: enterprise access through global partner ecosystem - CDW, World Wide Technology, TD SYNNEX (Dec 1, 2026)",
+      "url": "https://nebius.com/newsroom/nebius-expands-enterprise-access-to-its-ai-cloud-through-global-partner-ecosystem"
+    },
+    {
+      "label": "TIKR: Nebius keeps Nasdaq-100 place at Nov 30 cut-off; Nvidia $2B stake (Dec 1, 2026)",
+      "url": "https://www.tikr.com/blog/nebius-soars-12-after-making-nasdaq-100-cut-expanding-enterprise-reach-nvidia-hails-a-strong-model"
+    },
+    {
+      "label": "Stocktwits via TradingView: neocloud stocks in December; CoreWeave ~$4.3B investment-grade loan against Meta contract (Dec 2026)",
+      "url": "https://www.tradingview.com/news/stocktwits:d6c383bed094b:0-neocloud-stocks-emerge-from-bloodbath-in-december-have-ai-cloud-fears-eased/"
+    },
+    {
+      "label": "J Capital Research (short seller): Nebius Group report - debt, interest and GPU depreciation claims (Dec 2026; unverified)",
+      "url": "https://jcapitalresearch.substack.com/p/nebius-group-nbis"
+    },
+    {
+      "label": "SEC EDGAR: Nebius Group 6-K filing list (no filing after Nov 12, 2026 as of Dec 5)",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001513845&type=6-K&dateb=&owner=include&count=20"
     }
   ]
 }
