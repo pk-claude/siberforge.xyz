@@ -213,11 +213,18 @@ async function main() {
     // Never overwrite good data with a broken run. December 2026: Yahoo emptied
     // its revenue field and three refreshes silently blanked the shipped files.
     const prev = await fs.readFile(path.join(OUT, `${T}.json`), 'utf8').then(JSON.parse).catch(() => null);
-    const newestRevenue = (rows) => (rows || []).findLast(r => r.revenue != null)?.end || '';
+    const newestRevenue = (rows) => (rows || []).findLast(r => r.revenue > 0)?.end || '';
     if (newestRevenue(annual) < newestRevenue(prev?.annual)) {
       console.error(`  [${T}] annual revenue now ends at '${newestRevenue(annual)}', had ${newestRevenue(prev.annual)}; keeping the existing file`);
       lost.push(T);
       continue;
+    }
+    // Yahoo's new revenue id returns nothing for companies with no sales (QS,
+    // HOVR), where the old one returned 0. Keep the zeros already on file.
+    for (const [rows, old] of [[annual, prev?.annual], [quarterly, prev?.quarterly]]) {
+      for (const r of rows) {
+        if (r.revenue == null && old?.find(o => o.end === r.end)?.revenue === 0) r.revenue = 0;
+      }
     }
 
     // Yahoo occasionally returns a null market cap (seen on MU):
