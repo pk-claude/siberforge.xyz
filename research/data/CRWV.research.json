@@ -1,14 +1,14 @@
 {
-  "asOf": "2026-11-14",
+  "asOf": "2026-12-05",
   "oneLiner": "The largest independent GPU cloud, renting NVIDIA capacity under multi-year take-or-pay contracts and funding the build almost entirely with debt. The market is betting on whether contract-backed loans and customer prepayments can carry the build while the unsecured bond market stays shut - the equity is a thin slice on top of the lenders.",
   "verdict": {
-    "stance": "Neutral - still a call on credit, odds improved",
-    "summary": "Q3 answered the operating questions and left the credit one open. Margin turned a quarter ahead of plan, customer concentration fell and management laid out a 2027 funding plan that avoids the unsecured market, yet unsecured bonds still yield about 15% and interest stays above adjusted operating income through at least Q4. Net debt already exceeds the equity value and rises through 2027, so the equity swings several-fold on the EV/Sales the market pays: the bear case leaves it in the low teens, the bull case is more than ten times that. We moved up one notch from Cautious because two of three signposts were met and less of the funding now depends on reopening bond markets. We would turn Positive if the next secured loan prices at or below 7.5%, the $9B of prepayments arrives and unsecured yields fall below ~12%; we would go back to Cautious on a contract breach, a cash-trap trigger, or a parent-level raise above the $5B management capped through 2027.",
+    "stance": "Neutral - funding test passed, counterparty test opened",
+    "summary": "Three weeks of news pulled in opposite directions and the view did not move. The first leg of the 2027 funding plan worked: a $4.3B Meta-backed secured loan priced inside the 7-7.5% coupon guide with more than twice the demand. But unsecured bonds fell to record lows on Nov 24 and still yield 15-17%, and on Dec 3 the Wall Street Journal reported that OpenAI - a named major customer with up to $22.4B of announced contracts - is running about 20% below its own Q4 revenue plan. No contract has changed, yet the cleanest path to our bear case is a counterparty event, so we shift three points of probability to it and keep the per-share values. We would turn Positive if the $9B of prepayments arrives and unsecured yields fall below ~12%; we would go back to Cautious on an OpenAI contract amendment or payment delay, a cash-trap trigger, or a parent-level raise above the $5B management capped through 2027.",
     "wtb": [
       "Q4 2026 revenue lands at $4.7-5.0B and adjusted operating income at $750-850M (~16-17% margin), as the raised FY2026 guide implies.",
       "FY2027 revenue reaches ~$25B (+~90%) from a $20-21B exit run-rate with capex held near the 2026 level of $37-39B.",
       "About $9B of customer prepayments and deposits is collected by the Q4 report and parent-level capital raised through 2027 stays below $5B, with no unsecured issuance.",
-      "No customer among the top two (54% of Q3 revenue) breaches or renegotiates a contract that backs project debt through 2027."
+      "OpenAI keeps paying and taking delivery on its contracts despite the reported revenue shortfall, and no top-two customer (54% of Q3 revenue) renegotiates a contract that backs project debt through 2027."
     ]
   },
   "scenarioModel": {
@@ -16,40 +16,40 @@
     "valueDate": "2027-12-31",
     "metric": "sales",
     "bear": {
-      "p": 0.3,
+      "p": 0.33,
       "rev": 21,
-      "multiple": 2.5,
-      "why": "Prepayments fall short and secured lenders tighten, so CoreWeave slows the 2027 build to protect liquidity; revenue only holds the top of the exit-2026 run-rate (~$21B, +~60%) and a customer renegotiation or power delay hits backlog conversion. Interest stays above operating income (analysts already see ~$5.3B of 2027 interest vs ~$4.1B EBIT, per TIKR). The market values the business at ~3.5x sales on end-2027 net debt, which leaves the equity in the low teens per share."
+      "multiple": 3.33,
+      "why": "Prepayments fall short and secured lenders tighten, so CoreWeave slows the 2027 build to protect liquidity; revenue only holds the top of the exit-2026 run-rate (~$21B, +~60%) and a customer renegotiation - OpenAI stretching deliveries after its reported revenue shortfall is the obvious candidate - or a power delay hits backlog conversion. Interest stays above operating income (analysts already see ~$5.3B of 2027 interest vs ~$4.1B EBIT, per TIKR). The market values the business at ~3.5x sales on end-2027 net debt, which leaves the equity in the low teens per share."
     },
     "base": {
-      "p": 0.48,
+      "p": 0.47,
       "rev": 25,
-      "multiple": 3.5,
-      "why": "Backlog converts on schedule: FY2027 revenue ~$25B (+~90%) from contracted deliveries plus renewals at higher prices, adjusted operating margin in the high teens and adjusted EBITDA margin above 60%. The build is funded by prepayments and secured loans at 7-7.5%, with under $5B of parent-level capital. The market pays ~4.7x FY2027 sales on end-2027 net debt - no re-rating, because growth halves and leverage is higher."
+      "multiple": 4.2,
+      "why": "Backlog converts on schedule: FY2027 revenue ~$25B (+~90%) from contracted deliveries plus renewals at higher prices, adjusted operating margin in the high teens and adjusted EBITDA margin above 60%. The build is funded by prepayments and secured loans at about 7% (as the December loan priced), with under $5B of parent-level capital. The market pays ~4.7x FY2027 sales on end-2027 net debt - no re-rating, because growth halves and leverage is higher."
     },
     "bull": {
-      "p": 0.22,
+      "p": 0.2,
       "rev": 29,
-      "multiple": 4.8,
+      "multiple": 5.4,
       "why": "Pricing keeps rising (+~25% in July, +~10% more late in Q3), 2027 renewals add close to $4B of annualized revenue with no capex and new short-term deals fill every megawatt, pushing FY2027 revenue to ~$29B. Margins pass 20%, unsecured bonds rally back toward their ~9.6% coupons and the market pays ~6x sales as visibility to 2028 consensus (~$44B) firms up."
     },
-    "note": "Value per share = (FY2027 revenue x EV/Sales - net debt) / shares. The page nets its data-feed net debt of ~$45B and ~551M shares; reported figures at Sep 30, 2026 were $47.5B of debt and finance leases less $4.1B of cash (~$43B net; $2.3B of restricted cash not netted). We expect more net debt by end-2027 (Siberforge estimate, unverified: ~+$20B bear, ~+$29B base, ~+$34B bull vs the page figure, from ~$9-10B of Q4 2026 capex and a 2027 build of ~$28B / ~$38B / ~$45B against ~$11B / ~$16B / ~$20B of operating cash flow including prepayments). The multiples shown are therefore the true end-2027 EV/Sales (~3.5x / ~4.7x / ~6.0x) minus that extra debt per dollar of revenue. Roughly: bear ~$14, base ~$78, bull ~$171 per share. The base estimate of extra debt is ~$5B lower than in October because management guided 2027 capex in line with 2026 on committed backlog. Dilution beyond today's count is not modelled (556M shares were outstanding at Oct 30 and the ATM allows 35M more; using ~590M would cut the base value to ~$72). Inputs are Siberforge estimates, not consensus."
+    "note": "Value per share = (FY2027 revenue x EV/Sales - net debt) / shares. Since its Dec 1 refresh the page nets data-feed net debt of ~$62B over ~556M shares; that feed counts $66.2B of debt at Sep 30, 2026, about $19B more than the reported $47.5B of debt and finance leases (we take the gap to be operating lease liabilities, unverified), less $4.2B of cash. We value the equity on reported debt and expect it to rise by end-2027 (Siberforge estimate, unverified: to ~$65B bear / ~$74B base / ~$79B bull net, from ~$9-10B of Q4 2026 capex and a 2027 build of ~$28B / ~$38B / ~$45B against ~$11B / ~$16B / ~$20B of operating cash flow including prepayments). The true end-2027 EV/Sales multiples, excluding operating leases, are ~3.5x / ~4.7x / ~6.0x; the multiples shown (3.33x / 4.2x / 5.4x) are those figures restated so that the page's net debt gives the same equity value. Bear: 21 x 3.33 = $69.9B less $62.0B = $7.9B, ~$14 a share. Base: 25 x 4.2 = $105B less $62.0B = $43B, ~$77. Bull: 29 x 5.4 = $156.6B less $62.0B = $94.6B, ~$170. Values are unchanged from November apart from rounding; only the probabilities moved (bear 30% to 33%, base 48% to 47%, bull 22% to 20%). Dilution beyond today's count is not modelled (the ATM allows 35M more shares; using ~590M would cut the base value to ~$73). Inputs are Siberforge estimates, not consensus."
   },
   "debates": [
     {
       "q": "Can CoreWeave fund the 2027 build without the unsecured bond market?",
-      "bull": "Management says it can: about $9B of customer prepayments and deposits is expected within three months (prepayments were collected on 70% of 2026 deals), the next delayed-draw loan should price at 7-7.5% and finance more than 90% of the related capex, secured loans trade around par, and the CFO expects less than $5B of parent-level capital through 2027. Liquidity at Sep 30 was $6.5B plus nearly $5B undrawn.",
-      "bear": "Unsecured lenders disagree: the 9.625% 2032 notes yielded above 16% on Nov 6 and a 2030 note about 15.2% with five-year CDS near 1,135bp after the print (Reuters, via secondary coverage). Debt rose to $46.9B at Sep 30, of which $10.6B is current, Q4 interest is guided at $1.05-1.15B, and net debt is well above the equity value on the quality check.",
-      "view": "The plan is credible on paper because the money comes from customers and asset-level lenders who see the contracts, not from bond buyers. But it is a plan: prepayments are a forecast and the parent-level cap has not been tested. We give it better-than-even odds and want the cash to arrive before paying for more than the base case.",
+      "bull": "The first test was passed. A $4.3B six-year delayed-draw loan backed by GPUs serving a Meta contract drew more than $10B of orders, closed its books early and priced on Dec 3 at SOFR + 3.00% (cut from 3.25%) and 98.75 cents - a coupon near 7.0% at 3.98% SOFR (Siberforge arithmetic) and a yield of about 7.6%, with investment-grade ratings expected. Management still expects about $9B of prepayments and deposits by February and less than $5B of parent-level capital through 2027; liquidity at Sep 30 was $6.5B plus nearly $5B undrawn.",
+      "bear": "Unsecured lenders still disagree: the 9.625% 2032 notes fell to a record 74.9 cents on Nov 24, the 9.75% 2031 notes yielded 16.57% on Dec 1 and five-year CDS set a record in the last week of November (level not found, unverified). Debt was $46.9B at Sep 30, of which $10.6B is current, Q4 interest is guided at $1.05-1.15B, the new loans float over SOFR, and net debt is more than twice the equity value on the quality check.",
+      "view": "Signpost result: the loan leg was met (coupon ~7.0% against our 7.5% bar), the unsecured leg was not (15-17% against 12%, short of the 18% bearish line) and prepayments are still pending. Asset-level lenders who see the contracts will fund at investment-grade rates, so the build no longer needs bond buyers; what remains untested is the customer cash and the parent-level cap. Odds of the plan holding rise to roughly two in three.",
       "signpost": {
-        "metric": "Coupon on the next DDTL; prepayments and deposits collected; yield on unsecured 2031/2032 notes",
-        "threshold": "constructive: loan at or below 7.5%, ~$9B collected, yields below ~12%; bearish: loan above ~8.5%, under $6B collected, yields above ~18% or any equity raise outside the ATM",
-        "when": "Loan launch in the coming weeks; Q4 2026 report, late Feb 2027"
+        "metric": "Prepayments and deposits collected; yield on unsecured 2031/2032 notes; terms of any further secured loan",
+        "threshold": "constructive: ~$9B collected, yields below ~12%, further loans at or inside SOFR + 3.25%; bearish: under $6B collected, yields above ~18%, a loan that needs more than SOFR + 4% or any equity raise outside the ATM",
+        "when": "Bond yields weekly; Q4 2026 report, late Feb 2027"
       }
     },
     {
       "q": "Does operating income outgrow the interest bill in 2027?",
-      "bull": "The amber margin row on the quality check is turning: adjusted operating margin doubled to 10% in Q3 from 5% in Q2 and the raised FY2026 guide implies ~16-17% in Q4. Short-term deals sell above $40M per MW a year, new 4-5 year contracts at $20-25M per MW, and management expects the adjusted net loss to narrow in 2027 and turn positive in 1H 2028.",
+      "bull": "The margin row on the quality check now reads expanding (GAAP operating margin -6% to +6% over four quarters): adjusted operating margin doubled to 10% in Q3 from 5% in Q2 and the raised FY2026 guide implies ~16-17% in Q4. Short-term deals sell above $40M per MW a year, new 4-5 year contracts at $20-25M per MW, and management expects the adjusted net loss to narrow in 2027 and turn positive in 1H 2028.",
       "bear": "Interest of $846M was still 2.2x adjusted operating income in Q3 and the Q4 guide keeps it above the implied $750-850M. The GAAP net loss widened to $709M, and analysts model 2027 interest above 2027 EBIT (TIKR). Adjusted figures exclude stock compensation that shows up as dilution.",
       "view": "The margin thesis is intact and ahead of schedule; the open question moved from whether margin turns to whether it outruns debt service. We expect adjusted operating income to pass interest in 2H 2027 in the base case. A Q4 miss on the implied range would reopen the bear case.",
       "signpost": {
@@ -60,13 +60,13 @@
     },
     {
       "q": "Is the backlog as good as cash?",
-      "bull": "Backlog rose by ~$28B in a quarter and more than half is tied to contracts with delivery starting by end-2026; the two largest customers fell to 30% and 24% of Q3 revenue (54%, from 36% and 26% in Q2) and ~90% of growth came from existing customers. NVIDIA must buy unsold capacity through Apr 2032 and management puts qualified demand through 2027 at 10x available capacity.",
-      "bear": "Only 36% of the $132.3B of remaining performance obligations falls due by Sep 2028; the rest runs out to 2033, long after today's GPUs are a generation or two old. Two buyers are still more than half of revenue, OpenAI's funding is not CoreWeave's to control, and a loan clause can trap cash if a customer backing a $2.6B facility breaches.",
-      "view": "Diversification is working but only just through our 55% threshold. The backlog is the reason the equity has value; its near-term slice (~$48B over 24 months) supports the base case, while the long tail deserves a discount. A single counterparty event remains the main path to the bear case.",
+      "bull": "Backlog rose by ~$28B in a quarter and more than half is tied to contracts with delivery starting by end-2026; the two largest customers fell to 30% and 24% of Q3 revenue (54%, from 36% and 26% in Q2) and ~90% of growth came from existing customers. NVIDIA must buy unsold capacity through Apr 2032, management puts qualified demand through 2027 at 10x available capacity, and lenders have just underwritten the Meta contract at investment grade.",
+      "bear": "Only 36% of the $132.3B of remaining performance obligations falls due by Sep 2028; the rest runs out to 2033, long after today's GPUs are a generation or two old. Two buyers are still more than half of revenue and a loan clause can trap cash if a customer backing a $2.6B facility breaches. OpenAI is the live case: the Wall Street Journal reported on Dec 3 that its annualized revenue was about $50B at end-November, flat since September and nearly 20% below its internal Q4 target, against roughly $750B of compute commitments through the decade (Reuters could not verify the report); CoreWeave fell 12% on Dec 4. NVIDIA, the backstop, delayed its own 10-Q on Dec 4 during a board investigation.",
+      "view": "This is the debate the December news tests. Nothing contractual changed - OpenAI reported more than $130B on its balance sheet at Q3 and its announced contracts (up to $22.4B) are about one-sixth of backlog - but a customer missing its own plan by a fifth is more likely to stretch deliveries or reprice, and CoreWeave has not said how much of the backlog or revenue is OpenAI. The near-term slice (~$48B over 24 months) still supports the base case; we raise the bear probability by three points because a counterparty event, unlike a funding gap, cannot be financed around.",
       "signpost": {
-        "metric": "FY2027 revenue guide; top-two customer share; any cash-trap or contract-amendment 8-K",
-        "threshold": "FY2027 guide at or above ~$24B and top-two share below 50% = base case or better; guide below ~$22B or any cash-trap event = bear case",
-        "when": "Q4 2026 report and 10-K, late Feb 2027"
+        "metric": "OpenAI contract status and funding; FY2027 revenue guide; top-two customer share; any cash-trap or contract-amendment 8-K",
+        "threshold": "FY2027 guide at or above ~$24B, top-two share below 50% and OpenAI deliveries on schedule = base case or better; guide below ~$22B, an OpenAI amendment or payment delay, or any cash-trap event = bear case",
+        "when": "Any 8-K before then; Q4 2026 report and 10-K, late Feb 2027"
       }
     }
   ],
@@ -74,7 +74,7 @@
     "Demand is contracted, not hoped for. Backlog is up 138% YoY, capacity is largely sold out through 2027 and NVIDIA's purchase obligation on unsold capacity through Apr 2032 puts a floor under utilisation (debate 3).",
     "Pricing is rising, not falling. Two list-price increases in Q3 and short-term deals above $40M per MW are what turned the margin curve a quarter early; ~130,000 GPUs come off contract in 2027 and could reprice into close to $4B of annualized revenue with no new capex (debate 2).",
     "Scale compounds. Q3 growth accelerated to +168% after four quarters near +110%, the exit-2026 run-rate guide rose to $20-21B and contracted power reached 4.6GW - first allocation of each NVIDIA generation is the moat.",
-    "Funding is shifting to customers and secured lenders. Prepayments, contract-backed delayed-draw loans at 7-7.5% and a parent-level raise capped below $5B through 2027 mean the distressed unsecured bonds are a price signal more than a funding source (debate 1)."
+    "Funding is shifting to customers and secured lenders. The December Meta-backed loan showed contract-backed debt clears at less than half the unsecured yield; with prepayments and a parent-level raise capped below $5B through 2027, the distressed bonds are a price signal more than a funding source (debate 1)."
   ],
   "latestQuarter": {
     "label": "Q3 2026 (ended Sep 30, 2026; reported Nov 10, 2026)",
@@ -106,15 +106,16 @@
   ],
   "moat": "Scale, NVIDIA allocation priority and $130B+ of contracted revenue - not technology. GPUs are a commodity any rival can buy; the edge is deployment speed, access to contract-backed financing and switching friction inside multi-year commitments. The moat is only as durable as the capital markets that fund it.",
   "risks": [
-    "Credit is the binding constraint. Q3 debt proceeds were $10.3B against $2.3B of repayments and borrowing keeps rising with the 2027 build, the leverage row on the quality check is flagged, and the unsecured market is priced for distress - the funding plan works only if prepayments and secured loans arrive as described (debate 1).",
-    "Dilution is the release valve. Diluted shares rose 13.1% YoY on the quality check (stock comp, private placements of ~$3.0B in the first nine months of 2026); the ATM allows ~35M more (~6%) and the ~$4.2B of convertibles issued in Q3 add potential shares - each share owns less of a growing but leveraged business.",
+    "Credit is the binding constraint. Q3 debt proceeds were $10.3B against $2.3B of repayments and borrowing keeps rising with the 2027 build, the leverage row on the quality check is flagged, and the unsecured market is priced for distress even after a successful secured loan - the funding plan still needs the prepayments, and floating-rate loans reprice if the Fed hikes (debate 1).",
+    "Dilution is the release valve. Diluted shares rose 12.2% YoY on the quality check (stock comp, private placements of ~$3.0B in the first nine months of 2026); the ATM allows ~35M more (~6%) and the ~$4.2B of convertibles issued in Q3 add potential shares - each share owns less of a growing but leveraged business.",
     "Interest outruns operating income. GAAP operating margin spent three quarters below zero before Q3 and debt service still exceeds adjusted operating income; a slip in the implied Q4 margin leaves no earnings cushion under the debt (debate 2).",
-    "Counterparty concentration. Two customers are more than half of revenue; OpenAI's funding capacity and a cash-trap clause on contract-backed debt link one customer's problems directly to CoreWeave's liquidity (debate 3).",
-    "Depreciation and repricing. GPUs depreciate over six years against roughly annual product cycles, capex ran at 271% of TTM revenue on the quality check, and most of the backlog falls due after Sep 2028 - renewal pricing that helps today can reverse when supply catches up."
+    "Counterparty concentration. Two customers are more than half of revenue and the largest named one, OpenAI, is reported to be behind its own revenue plan; a cash-trap clause on contract-backed debt links one customer's problems directly to CoreWeave's liquidity, and the NVIDIA purchase backstop sits with a company whose filings and CEO are under board review (debate 3).",
+    "Depreciation and repricing. GPUs depreciate over six years against roughly annual product cycles, capex ran at 279% of TTM revenue on the quality check, and most of the backlog falls due after Sep 2028 - renewal pricing that helps today can reverse when supply catches up."
   ],
   "catalysts": [
-    "Nov 18, 2026 (approx.): NVIDIA Q3 FY2027 report - Vera Rubin ramp and any comment on neocloud financing (debate 1).",
-    "Nov-Dec 2026: launch and pricing of the next delayed-draw term loan, guided at 7-7.5% (debate 1).",
+    "Dec 8-9, 2026: Fed meeting - prediction markets favoured a quarter-point hike as of Dec 3 (24/7 Wall St); the secured loans float over SOFR (debates 1, 2).",
+    "Dec 2026 (date not set): NVIDIA's delayed Form 10-Q and the outcome of its board investigation - NVIDIA is shareholder, supplier and capacity backstop (debate 3).",
+    "Any day: OpenAI's response to the reported Q4 shortfall - a funding round, revised compute plans or a contract amendment (debate 3).",
     "Through Feb 2027: receipt of ~$9B of customer prepayments and deposits; unsecured bond yields and CDS as the daily read (debate 1).",
     "Late Feb 2027: Q4 2026 report and first FY2027 guide - revenue, capex, interest and the funding plan (debates 1, 2, 3)."
   ],
@@ -144,6 +145,10 @@
   "bearCharts": {"0": ["fcfQ"], "2": ["omA"], "4": ["capexPctA"]},
   "changelog": [
     {
+      "date": "2026-12-05",
+      "change": "News refresh, no new print. Funding signpost: loan leg MET ($4.3B Meta-backed DDTL priced Dec 3 at SOFR + 3.00%, ~7.0% coupon vs our 7.5% bar, >$10B of orders); unsecured leg NOT MET (2032 notes at a record 74.9 cents on Nov 24, 2031 notes 16.57% on Dec 1); prepayments pending. NVIDIA's Nov 17 report (revenue $115.8B, Q4 guide $130B, Vera Rubin shipping) passed without a comment on neocloud financing that we could find. New risk: WSJ (Dec 3) says OpenAI is ~20% below its Q4 revenue plan; shares -12% on Dec 4. Per-share values unchanged at bear ~$14 / base ~$77 / bull ~$170 (shown multiples restated because the page's net debt now includes ~$19B of leases); probabilities 33/47/20 from 30/48/22. The view did not move: Neutral."
+    },
+    {
       "date": "2026-11-14",
       "change": "Q3 2026 print (Nov 10). Signposts: margin MET (adjusted operating income $379M vs our $230M bar; Q4 implied ~16-17% vs low-teens); backlog MET narrowly (top-two share 54% vs our 55% bar, no cash-trap event found); funding NOT MET (interest $846M came in under guide, but unsecured yields stayed ~15-16% vs our 12% bar, short of the 18% bearish line). New: backlog $132.5B, FY2026 guide raised, 2027 funding plan without unsecured debt. The view moved up one notch, Cautious to Neutral; scenarios now bear ~$14 / base ~$78 / bull ~$171 with bear probability cut from 35% to 30%."
     },
@@ -163,7 +168,16 @@
     {"label": "SiliconANGLE: Q3 2026 results, prior guide ranges, no parent-level unsecured debt through 2027 at current yields, secured loans around par, shares +~25% (Nov 2026)", "url": "https://siliconangle.com/?p=853772"},
     {"label": "24/7 Wall St: Q3 2026 summary - consensus, backlog, run-rate target, $9B prepayments, Nov 11 share move", "url": "https://247wallst.com/cards/coreweave-q3-2026-earnings-crwv-01m73msrkgrgan75a5t7tb9fmz"},
     {"label": "investingLive: Q3 2026 vs consensus on seven metrics (Nov 10, 2026)", "url": "https://investinglive.com/stocks/coreweave-q3-beats-on-seven-key-metrics-lifts-full-year-revenue-and-run-rate-guidance/"},
-    {"label": "Finimize (citing Reuters): after the print a 2030 bond yields ~15.2%, five-year CDS ~1,135 (Nov 2026)", "url": "https://finimize.com/content/coreweaves-revenue-beat-didnt-quiet-its-debt-fears"},
+    {"label": "Stocktwits (citing Bloomberg): $4.3B six-year Meta-backed loan priced at SOFR + 3.00%, 98.75 cents, >$10B of demand, junk corporate ratings (Dec 3, 2026)", "url": "https://stocktwits.com/news-articles/markets/equity/core-weave-s-4-3-b-loan-offering-is-getting-enough-takers-helping-reduce-its-financing-cost/cN5dcVGR9A8"},
+    {"label": "Investing.com: loan yield ~7.6%, books closed early, investment-grade rating expected (Dec 3, 2026)", "url": "https://ca.investing.com/news/stock-market-news/why-is-coreweave-stock-rallying-today-93CH-4994077"},
+    {"label": "CNBC: initial loan talk SOFR + 3.25%, SOFR 3.98%, 9.75% 2031 notes at 16.57% (Dec 1, 2026)", "url": "https://www.cnbc.com/2026/12/01/spacex-coreweave-ai-financing.html"},
+    {"label": "Yahoo Finance (citing Bloomberg): loan tied to Meta contract, arrangers, five-year CDS record the prior week (Nov 30, 2026)", "url": "https://finance.yahoo.com/markets/article/coreweave-seeks-43-billion-loan-tied-to-meta-contract-133814476.html"},
+    {"label": "Startup Fortune (citing Bloomberg): unsecured notes at record lows on Nov 24, 2026 (2032 notes 74.9 cents)", "url": "https://startupfortune.com/coreweave-bonds-hit-record-lows-wiping-out-the-nvidia-driven-rally/"},
+    {"label": "FinanceFeeds: WSJ report on OpenAI (~$50B annualized revenue, ~20% below Q4 target, ~$750B compute commitments, >$130B balance sheet), $22.4B of announced CoreWeave contracts, Dec 4 share move", "url": "https://financefeeds.com/coreweave-stock-drops-12-as-22-4-billion-openai-exposure-comes-into-focus/"},
+    {"label": "TipRanks: CoreWeave, Nebius and IREN falls on Dec 4, 2026; OpenAI contracts ~one-sixth of backlog", "url": "https://www.tipranks.com/news/why-coreweave-nebius-and-iren-stocks-are-falling-today-dec-4"},
+    {"label": "24/7 Wall St: Dec 3, 2026 neocloud rally, Fed hike odds for Dec 8-9", "url": "https://247wallst.com/investing/2026/12/03/nebius-surges-10-coreweave-gains-6-after-dylan-patel-says-theyve-struck-gold-iren-rises-3/"},
+    {"label": "24/7 Wall St: NVIDIA Q3 FY2027 results (Nov 17, 2026) - revenue, Q4 guide, Vera Rubin shipping", "url": "https://247wallst.com/cards/nvidia-q3-2027-earnings-nvda-01m7nph36m2fmpwcfatxg16f2z"},
+    {"label": "NBC News: NVIDIA delays Form 10-Q on Dec 4, 2026; board investigation ongoing", "url": "https://www.nbcnews.com/business/corporations/nvidia-10q-jensen-huang-ajay-puri-rcna612878"},
     {"label": "TIKR: 9.625% 2032 notes above 16% on Nov 6, $8.5B investment-grade loan at ~5.9%, 2027 interest $5.3B vs EBIT $4.1B (analysts), 2028 consensus $43.7B, Q2 top customer 36% (Nov 9, 2026)", "url": "https://www.tikr.com/blog/coreweave-borrowed-at-9-earlier-this-year-its-debt-now-yields-15-going-into-tuesdays-report"},
     {"label": "Business News Today: interest $310M to $846M, Q4 interest guide, share prices before the print (Nov 2026)", "url": "https://business-news-today.com/coreweave-revenue-surges-168-but-846m-interest-bill-threatens-ai-cloud-returns/"},
     {"label": "sec-api.io: customer concentration history - Q2 2026 36% / 26% / 10%, Q1 2026 45% (Sep 8, 2026)", "url": "https://sec-api.io/insights/coreweave-crwv-2026-revenue-analysis-top-customer-concentration-exposure"},

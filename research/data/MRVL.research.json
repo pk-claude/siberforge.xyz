@@ -1,14 +1,14 @@
 {
-  "asOf": "2026-11-21",
+  "asOf": "2026-12-05",
   "oneLiner": "The No. 2 custom AI chip designer and the leading supplier of optical DSPs that link AI clusters, now trying to buy the laser maker Lumentum with stock. The market is betting that the deal dilutes holders and that AI capex peaks before the custom ramp management has promised for FY2028-FY2029 shows up.",
   "verdict": {
     "stance": "Positive - deal overhang, size for volatility",
-    "summary": "Since October the operating story got better and the equity story got worse: management raised FY2028 revenue to ~$20B, then agreed to issue roughly half its share count again for Lumentum, and the AI complex derated around it. On standalone FY2028 non-GAAP EPS the scenarios skew up: the base case needs a little less than the company's own framework at a mid-20s multiple, while the bear case needs both a missed ramp and a peak-cycle multiple. We stay positive but small, because the deal parks the stock until it closes in 2028 and GAAP earnings are about a third of the non-GAAP figure we value. The view changes if the Dec 1 guide implies FY2028 below ~$18B, or if deal disclosures show EPS dilution with no synergy bridge.",
+    "summary": "The Dec 1 print settled the delivery question for now: the Q4 guide of $3.9B cleared our $3.6B test and FY2028 revenue was raised again, to more than $22B. Three days later the demand question reopened when OpenAI was reported to be ~20% short of its internal Q4 revenue target. We raise the earnings in every scenario and cut the multiples by about two turns; the probability-weighted value rises about 11% and the stance does not move. Stay positive but small: the Lumentum close has been pulled forward to end-2027 with no year-by-year accretion bridge, and the result still depends on a capex cycle Marvell does not control. The view changes if the Q1 FY2028 guide in March is below ~$4.3B, or if hyperscaler 2027 capex guides come in flat.",
     "wtb": [
-      "FY2028 (year ending Jan 2028) revenue reaches at least ~$19B against management's ~$20B; the first test is a Q4 FY2027 guide near $3.7B on Dec 1, 2026.",
-      "Non-GAAP gross margin holds at 57.5% or better and non-GAAP operating margin reaches ~40% in FY2028, giving a ~34-35% non-GAAP net margin.",
-      "The market still pays ~24x standalone FY2028 non-GAAP EPS in January 2028, which requires the more-than-$12B FY2029 custom target to remain credible and 2027 hyperscaler capex guides to rise.",
-      "Diluted shares stay below ~940M before the Lumentum close, and the deal's pro forma EPS dilution is no worse than ~5% before synergies."
+      "FY2028 (year ending Jan 2028) revenue reaches at least ~$21.5B against management's more than $22B; the first tests are Q4 FY2027 revenue at or above $3.9B and a Q1 FY2028 guide of ~$4.5B or more in early March 2027.",
+      "Non-GAAP gross margin holds at 59% or better and non-GAAP operating margin averages ~42-43% in FY2028, giving a ~36% net margin and EPS of ~$8.3 against management's 'approach $9'.",
+      "The market still pays ~22x standalone FY2028 non-GAAP EPS in January 2028, which requires the more-than-$12B FY2029 custom target to stay credible and 2027 hyperscaler capex guides to rise despite the OpenAI shortfall.",
+      "Diluted shares stay below ~930M before the Lumentum close, and the deal is not dilutive to non-GAAP EPS in its first full year without the ~$11B of revenue synergies in the FY2031 plan."
     ]
   },
   "scenarioModel": {
@@ -17,139 +17,173 @@
     "metric": "eps",
     "bear": {
       "p": 0.3,
-      "rev": 16,
-      "eps": 5.1,
+      "rev": 18,
+      "eps": 6.2,
       "multiple": 15,
-      "why": "2027 hyperscaler capex flattens (state-level data center pauses, digestion), the custom ramp slips a generation and a contested socket is lost; revenue grows ~33% instead of ~67% and non-GAAP net margin stalls near 30% as opex was built for $20B. The market treats FY2028 as a peak, doubts the FY2029 custom target and prices in Lumentum dilution, paying a peak-cycle 15x."
+      "why": "AI lab revenue keeps missing plan, 2027 hyperscaler capex guides flatten and the new tier-one XPU program slips out of the year; revenue grows ~47% instead of 80%+, barely above the Q4 FY2027 run-rate of $15.6B, and non-GAAP net margin stalls near 32% as opex and inventory were built for $22B. The market treats FY2028 as the peak, doubts the FY2029 custom target and prices in Lumentum dilution, paying a peak-cycle 15x."
     },
     "base": {
       "p": 0.45,
-      "rev": 19,
-      "eps": 7.0,
-      "multiple": 24,
-      "why": "Custom and 1.6T optics ramp roughly on schedule but supply and one program slip keep the year ~5% under the ~$20B framework; gross margin ~58%, operating margin ~40%, net margin ~34.5%. FY2029 growth of 35-40% is visible, which would justify ~30x, but the pending all-stock deal and a derated sector hold the multiple at 24x (about 17x FY2029 earnings)."
+      "rev": 21.5,
+      "eps": 8.3,
+      "multiple": 22,
+      "why": "Custom and 1.6T optics ramp on schedule but tight supply keeps the year 2-3% under the outlook; gross margin ~59%, operating margin ~42.5%, net margin ~36%. FY2029 growth of 35-40% would justify ~30x, but the all-stock deal is closing around the value date and lab-revenue misses keep the sector derated, so the multiple is 22x (about 16x FY2029 earnings), two turns below our November assumption."
     },
     "bull": {
       "p": 0.25,
-      "rev": 21,
-      "eps": 8.1,
-      "multiple": 30,
-      "why": "The framework is beaten: scale-up optics and the key-hyperscaler programs pull forward, operating margin reaches ~41% and net margin ~36%. 2027 capex guides rise again, regulators clear Lumentum with a credible accretion bridge, and FY2029 custom above $12B looks underwritten, so the market pays a growth multiple of 30x."
+      "rev": 23.5,
+      "eps": 9.5,
+      "multiple": 28,
+      "why": "The outlook is beaten again, as it has been at every update in 2026: scale-up optics and switching pull forward, operating margin averages ~44% and net margin ~37.5%. 2027 capex guides rise, Lumentum clears regulators on the end-2027 timetable with accretion shown before revenue synergies, and FY2029 custom above $12B looks underwritten, so the market pays 28x."
     },
-    "note": "EPS is NON-GAAP diluted (excludes stock comp, amortization and deal costs; Q2 FY27 GAAP EPS was $0.33 vs non-GAAP $0.94), standalone, before any Lumentum shares. EPS = revenue x non-GAAP net margin / ~935M diluted shares (Q3 FY27 guide ~921M plus warrant vesting and stock comp net of buybacks): bear $16B x 30% = $4.8B; base $19B x 34.5% = $6.56B; bull $21B x 36% = $7.56B. Net margin = operating margin less ~$145M other expense and a ~13% tax rate. Multiples apply to FY2028 EPS at end-January 2028. Inputs are Siberforge estimates, not consensus; no FY2028 EPS consensus could be verified (vendor forward EPS ~$7.4, period unverified)."
+    "note": "EPS is NON-GAAP diluted (excludes stock comp, amortization and deal costs; Q3 FY27 GAAP EPS was $0.75 vs non-GAAP $1.11), standalone, before any Lumentum shares even though the close is now targeted before the value date. EPS = revenue x non-GAAP net margin / ~930M diluted shares (Q4 FY27 guide 922M plus warrant vesting and stock comp net of buybacks): bear $18B x 32% = $5.76B; base $21.5B x 36% = $7.74B; bull $23.5B x 37.5% = $8.81B. Net margin = operating margin (38% / 42.5% / 44%) less ~$150M other expense and a ~13% tax rate. Multiples apply to FY2028 EPS at end-January 2028. Inputs are Siberforge estimates, not consensus; no FY2028 EPS consensus could be verified."
   },
   "debates": [
     {
       "q": "Does the Lumentum deal add or subtract value per share?",
-      "bull": "Lasers are the scarcest part of the optical link; owning them plus DSPs, drivers and Celestial's photonics gives Marvell the full stack as scale-up moves from copper to optics. Management claims more than $1B of run-rate cost synergies and non-GAAP EPS accretion in year one.",
-      "bear": "Lumentum holders get ~33% of the company. Press reports of Bank of America's model (unverified) show EPS 4.9% lower in calendar 2028 and 14.7% lower in 2030 without revenue synergies; the fixed ratio was struck near the highs; and optical module makers that buy Marvell DSPs become competitors.",
-      "view": "Do not pay for synergies. We value the standalone business and take roughly two multiple turns off the base case for the overhang; the deal is neither a reason to buy nor, at a fixed ratio with both stocks down, a reason to sell.",
+      "bull": "Lasers are the scarcest part of the optical link, and owning them with DSPs, drivers and Celestial's photonics gives Marvell the full stack. On Dec 1 management put combined FY2031 non-GAAP EPS above $35 against more than $30 alone, on ~$115B of revenue, with more than $1B of run-rate cost synergies a year after close, and reported positive feedback from hyperscalers and Chinese module customers.",
+      "bear": "Lumentum holders get ~33% of the company, and the $35 leans on ~$11B of revenue synergies plus a Lumentum plan of more than $10.5B for calendar 2027, about 30% above the $8.2B pre-deal consensus. The call gave no year-by-year bridge or pro forma share count (S-4 not reviewed here), press reports of Bank of America's model show EPS lower through 2030 without revenue synergies (unverified), and the shares fell 5-6% after hours on Dec 1 despite the raise.",
+      "view": "Signpost result: half met. A target and a faster timetable arrived; accretion before revenue synergies was not shown. Still do not pay for synergies: we value the standalone business and take the overhang out of the multiple. The deal is neither a reason to buy nor a reason to sell.",
       "signpost": {
-        "metric": "Pro forma EPS bridge and synergy phasing on the Q3 call and in the S-4; regulatory filings",
-        "threshold": "bullish if accretion is shown before revenue synergies; bearish if no bridge is given or a China review pushes the timetable past the Nov 1, 2027 outside date",
-        "when": "Dec 1, 2026 call; S-4 expected early 2027 (timing unverified)"
+        "metric": "US antitrust review (HSR filed Nov 19, 2026), China and other approvals, shareholder votes",
+        "threshold": "bullish if the HSR waiting period expires without a second request and votes are set for the first half of 2027; bearish on a second request or a China review that pushes past the Nov 1, 2027 outside date",
+        "when": "Dec 21, 2026 (HSR initial waiting period); proxy mailing once the S-4 is effective (timing unverified)"
       }
     },
     {
-      "q": "Is ~$20B of FY2028 revenue deliverable?",
-      "bull": "The framework has been raised at every update in 2026 and FY2027's ~$12B implies a Q4 near $3.7B, already a ~$15B run-rate. 18 custom sockets are won (5 XPU, 13 XPU-attach) and the key-hyperscaler agreement carries ~$120B of cumulative revenue potential over about six years.",
-      "bear": "Custom is still under $4B in FY2028 by management's own arithmetic, so the year leans on optics supply that needed $1B of prepayments. Benchmark's Dec 2025 claim that Trainium 3 and 4 went to Alchip was never confirmed or denied (unverified).",
-      "view": "Believe ~$19B, not $20B: the base case carries a 5% haircut for supply and one program slip. A guide that keeps FY2027 at ~$12B confirms it; anything softer moves weight to the bear case.",
+      "q": "Is more than $22B of FY2028 revenue deliverable?",
+      "bull": "The Dec 1 signpost was met with room: Q4 was guided to $3.9B against our $3.6B bar and a ~$3.75B consensus, data center grew 75%, and the FY2028 outlook went up for the third time since August. Custom is expected to more than double with a new tier-one XPU program ramping in the second half, and the CFO says customers are asking for higher volumes next year.",
+      "bear": "From a $3.9B exit, $22B needs every quarter of FY2028 to grow ~11% sequentially (roughly $4.6B, $5.2B, $5.8B, $6.4B). Supply is 'still very tight', inventory rose 21% in a quarter, a second-half XPU ramp is what usually slips, and all the growth is one segment: communications and other fell 9% YoY. Benchmark's Dec 2025 claim that Trainium 3 and 4 went to Alchip was never confirmed or denied (unverified).",
+      "view": "Believe ~$21.5B: the haircut to the outlook shrinks from 5% to 2-3% because two more quarters are now visible and management has under-called every update this year. The risk has moved from whether orders exist to whether supply and one new program land inside the fiscal year.",
       "signpost": {
-        "metric": "Q4 FY2027 revenue guide and Q3 data center growth",
-        "threshold": "on track if the guide is $3.6B or more and data center grew ~75% YoY; bearish below $3.4B or if the ~$20B framework is not repeated",
-        "when": "Q3 FY2027 report, Dec 1, 2026"
+        "metric": "Q4 FY2027 revenue and the Q1 FY2028 revenue guide",
+        "threshold": "on track if Q4 is $3.9B or more and Q1 is guided to ~$4.5B or more; bearish below $4.3B or if 'more than $22B' is not repeated",
+        "when": "Q4 FY2027 report, early Mar 2027"
       }
     },
     {
       "q": "Does AI capex keep rising in 2027, or was October the peak multiple?",
-      "bull": "Nvidia raised its FY2028 growth outlook to ~75% on Nov 17 with supply as the limit, and custom chips plus optics are the fastest-growing lines inside that spend.",
-      "bear": "The sector derated on politics and governance, not numbers: new governors in Texas, Ohio and Georgia campaigned on pausing data center construction (per Motley Fool), and Nvidia's CEO resigned on Nov 12. Marvell's FY2031 target of $70-90B needs five more boom years that nobody has contracted.",
-      "view": "Capex decides the multiple (15x vs 30x), not FY2028 revenue, which is largely booked. The scenarios give the peak case a 30% weight; hyperscaler guides in early 2027 are the test.",
+      "bull": "Nvidia raised its FY2028 growth outlook to ~75% on Nov 17 with supply as the limit, Marvell calls AI bookings 'exceptionally strong', and its long-range plan already assumes hyperscaler capex growth slows to 15-20% a year from calendar 2028.",
+      "bear": "The money behind the orders is wobbling. The Wall Street Journal reported on Dec 4 that OpenAI ended November near $50B of annualized revenue, ~20% under its internal Q4 target and flat since September; Broadcom fell 7.8% and AMD 8.0% that day (Marvell's own move unverified). It follows November's derating on state-level data center politics and Nvidia's CEO resignation.",
+      "view": "Capex decides the multiple (15x vs 28x), not FY2028 revenue, which is largely booked. One lab's miss does not cut a hyperscaler budget, but it is the first hard number on the bear side, so we trimmed base and bull multiples by two turns and left the peak case at 30%. Hyperscaler guides in early 2027 are the test.",
       "signpost": {
         "metric": "Combined 2027 capex guidance from MSFT, GOOGL, AMZN, META",
-        "threshold": "bullish if guided up 25%+ YoY; bearish if flat or if a large state enacts a data center moratorium",
+        "threshold": "bullish if guided up 25%+ YoY; bearish if flat, or if a hyperscaler cites slower AI lab demand as a reason to phase spending",
         "when": "Q4 calls, late Jan to early Feb 2027"
       }
     },
     {
       "q": "How much of the non-GAAP profit belongs to shareholders?",
-      "bull": "Cash backs the non-GAAP view: trailing free cash flow was $1.9B on $10.3B of revenue (12 months to Aug 1, 2026), and the excluded amortization is a non-cash relic of past deals.",
-      "bear": "Stock comp is a real cost: Q2 FY27 GAAP operating expenses were $385M above non-GAAP, against $200M of buybacks. Diluted shares rose 5.8% YoY (Celestial added ~27M), trailing GAAP net income was only 43% of operating income, and the hyperscaler warrant can add up to ~59M shares.",
-      "view": "Accept non-GAAP EPS for valuation but charge for it: the scenarios assume the share count keeps creeping up to ~935M and use multiples below what the growth alone would earn. A buyback pause during the merger would make this worse.",
+      "bull": "The Dec 1 signpost passed: diluted shares were 922.3M (under the 925M flag), GAAP EPS was 68% of non-GAAP against a 45% floor, and Q4 is guided at ~61%. Cash supports it: Q3 operating cash flow was about three-quarters of non-GAAP net income even after supplier prepayments, and management said it will keep buying back stock to offset dilution while the deal is pending.",
+      "bear": "Stock comp is a real cost: Q3 non-GAAP operating income was $539M above GAAP, against $200M of buybacks. Diluted shares are up 6.8% YoY, the hyperscaler warrant can add up to ~59M more, and Q3 GAAP net income exceeded GAAP operating income, so part of the GAAP catch-up came from below the operating line (cause not verified).",
+      "view": "Accept non-GAAP EPS for valuation but charge for it: the scenarios let the count drift to ~930M and use multiples below what the growth alone would earn. The filings-based check on this page still shows trailing net income at 43% of operating income through Q2; that should move toward normal once Q3 is loaded, while the dilution flag stays red.",
       "signpost": {
         "metric": "Diluted share count and GAAP EPS as a share of non-GAAP EPS",
-        "threshold": "red flag if diluted shares exceed ~925M or GAAP EPS falls below 45% of non-GAAP (the Q3 guide implies ~48%)",
-        "when": "Q3 FY2027 report, Dec 1, 2026"
+        "threshold": "red flag if diluted shares exceed ~930M or GAAP EPS falls below 55% of non-GAAP (the Q4 guide implies ~61% on 922M shares)",
+        "when": "Q4 FY2027 report, early Mar 2027"
       }
     }
   ],
   "thesis": [
-    "Guidance has only gone up. At the Oct 6 Investor Day FY2028 revenue was lifted from ~$18B to ~$20B (+67%), with data center at ~$18B (+80%), and the Nov 2 pre-announcement kept the Q3 midpoint.",
-    "Custom silicon has a multi-year backlog. Custom revenue was ~$1.5B in FY2026 and is targeted above $12B in FY2029 (more than triple FY2028) and ~$30B in FY2031, about 13% of a $235B calendar-2030 market by Marvell's sizing.",
-    "Interconnect is the scarce layer. Data center interconnect is expected to pass $1B in FY2028 from ~$500M in FY2026, scale-out switching also passes $1B, and scale-up optics (Celestial's Photonic Fabric) starts at a few hundred million dollars next year.",
-    "Operating leverage is arriving. Non-GAAP operating margin was 36.6% in Q2 FY27 (+180bp YoY) and is guided into the 38-40% target range in Q4 FY27, with FY2028 operating expenses growing at about half the rate of revenue.",
-    "The price fell while the numbers rose. The shares lost more than half their value between Oct 7 and Nov 5 on the deal and a sector selloff, with no cut to any revenue framework."
+    "Guidance has only gone up. The FY2028 revenue outlook went from ~$18B in August to ~$20B at the Oct 6 Investor Day and to more than $22B on Dec 1, with data center now expected to roughly double.",
+    "Custom silicon has a multi-year backlog. Custom revenue was ~$1.5B in FY2026, grows more than 20% in FY2027, and is targeted above $12B in FY2029 (more than triple FY2028) and ~$30B in FY2031, about 13% of a $235B calendar-2030 market by Marvell's sizing.",
+    "Interconnect is the scarce layer. Scale-out interconnect is expected to roughly double in FY2027 and again in FY2028 as 1.6T ships in volume, scale-out switching more than doubles in both years, and scale-up optics goes from zero to a run-rate above $1B by the end of FY2028.",
+    "Operating leverage is arriving. Non-GAAP operating margin rose from 36.6% in Q2 to 37.5% in Q3, is guided to ~40% in Q4, and is expected to approach the 44-46% long-term range by the end of FY2028, with operating expenses growing at about half the rate of revenue.",
+    "The price fell while the numbers rose. The shares lost more than half their value between Oct 7 and Nov 5 on the deal and a sector selloff; since then the FY2028 outlook has been raised by more than $2B and the gross margin guide by over a point."
   ],
   "risks": [
-    "The Lumentum deal is a very large dilution. Each Lumentum share converts into 4.5 Marvell shares (roughly 450M new shares by our arithmetic on a ~921M base), closing is not expected until the first half of calendar 2028, and Marvell owes a $3.2B fee if regulators block it.",
-    "Reported profit is a fraction of adjusted profit. The scenarios use non-GAAP EPS; GAAP operating margin was 16.8% in Q2 FY27 against 36.6% non-GAAP, and the difference (stock comp, amortization, deal costs) is why cash flow runs at 3-4x GAAP net income.",
-    "A handful of customers decide the outcome. Data center was 79% of Q2 FY27 revenue and custom programs are re-bid each generation; management says more than 35 sockets at the top four US hyperscalers deliver the vast majority of its long-term target.",
-    "Growth arrives at lower margins. Non-GAAP gross margin is guided to 57.5-58.5% through FY2028, below Q2's 58.9%, as custom scales; the FY2031 model allows 56-59%.",
+    "The Lumentum deal is a very large dilution, and it now arrives sooner. Each Lumentum share converts into 4.5 Marvell shares (roughly 450M new shares by our arithmetic on a ~922M base), the close target moved from the first half of 2028 to the end of calendar 2027, and Marvell owes a $3.2B fee if regulators block it.",
+    "Reported profit is a fraction of adjusted profit. The scenarios use non-GAAP EPS; GAAP operating margin was 20.4% in Q3 FY27 against 37.5% non-GAAP, and the difference (stock comp, amortization, deal costs) is why cash flow has run at several times GAAP net income.",
+    "A handful of customers decide the outcome. Data center was 84% of Q3 revenue, management estimates 85-90% of transceivers end up at the big US hyperscalers, and custom programs are re-bid each generation; more than 35 sockets at the top four deliver the vast majority of the long-term target.",
+    "The company is building ahead of demand it does not control. Inventory reached $1.64B in Q3 and ~$1B of supplier prepayments are going out in FY2027 for a ramp that depends on AI labs and hyperscalers continuing to spend; if a program slips, the working capital and the opex base stay.",
     "The valuation needs a long boom. The page's reverse DCF asks for mid-20s percent annual free cash flow growth for a decade, against ~14% a year revenue growth over the last three fiscal years, which included an inventory downturn."
   ],
   "latestQuarter": {
-    "label": "Q2 FY2027 (ended Aug 1, 2026; reported Aug 27, 2026). Q3 FY2027 is due Dec 1, 2026",
+    "label": "Q3 FY2027 (ended Oct 31, 2026; reported Dec 1, 2026)",
     "points": [
-      "Revenue $2.739B, +37% YoY, +13% QoQ, $39M above the guide midpoint.",
-      "Data center $2.172B, +46% YoY; communications and other $568M, +10% YoY.",
-      "Gross margin 53.1% GAAP, 58.9% non-GAAP; GAAP diluted EPS $0.33, non-GAAP $0.94 (+40% YoY).",
-      "Operating cash flow $606M; $200M of buybacks and $54M of dividends.",
-      "Cash $3.9B against total debt of ~$5.0B (call; filings tag $5.3B).",
-      "Nov 2, 2026 pre-announcement: Q3 revenue consistent with guidance, range narrowed to +/-2%."
+      "Revenue $3.155B, +52% YoY, +15% QoQ, $5M above the guide midpoint (consensus ~$3.15B).",
+      "Data center $2.650B, +75% YoY, +22% QoQ; communications and other $505M, -9% YoY, -11% QoQ.",
+      "Gross margin 52.8% GAAP, 58.4% non-GAAP; GAAP diluted EPS $0.75, non-GAAP $1.11 (consensus $1.10).",
+      "Operating cash flow a record $775.5M; $200M of buybacks and $54M of dividends.",
+      "Cash $3.92B against long-term debt of $4.96B; no short-term debt.",
+      "S-4 for the Lumentum merger filed Dec 1; close now targeted by the end of calendar 2027."
     ]
   },
-  "latestProse": "No new quarter since the last revision: Q3 FY2027 is scheduled for Dec 1, 2026 after the close (call 1:30pm PT). The last full print, Q2 FY2027, was a small beat on revenue with data center at 79% of sales, and operating cash flow dipped q/q because Marvell is prepaying suppliers (~$1B planned in FY2027) for 1.6T optical DSP and 51.2T switch capacity. What changed since is strategic. On Oct 6 the Investor Day raised FY2028 and introduced a FY2031 range of $70-90B with non-GAAP EPS above $30. On Nov 2 Marvell agreed to acquire Lumentum in an all-stock deal with an implied enterprise value of $115B, a 23.9% premium to the Oct 28 unaffected prices, leaving Marvell holders with ~67% of the combined company; the companies cite a $550B combined addressable market.",
-  "guidanceProse": "Q3 FY2027 guide (Aug 27, narrowed Nov 2): revenue $3.15B plus or minus 2% (+15% QoQ, ~+52% YoY), non-GAAP EPS $1.10 plus or minus $0.05, GAAP EPS $0.48-$0.58, ~921M diluted shares, data center up more than 20% QoQ. FY2027 revenue ~$12B (+~45%), which with $8.31B in the first three quarters at guide leaves ~$3.7B for Q4. FY2028: ~$20B, non-GAAP tax rate ~13%. Deal terms that matter for guidance: the merger agreement's outside date is Nov 1, 2027, extendable in steps to Aug 1, 2028 for regulatory approvals; both shareholder bases must vote; termination fees are $5.8B (Marvell) and $2.9B (Lumentum) for a change of recommendation or superior proposal. Marvell has not said whether buybacks continue while the deal is pending (unverified).",
+  "latestProse": "An in-line quarter with a large guide. Q3 landed on the pre-announced midpoint, so the news was forward: the Q4 guide is about 4% above consensus (~$3.75B) and FY2028 revenue was lifted to more than $22B, growth of over 80%, with non-GAAP EPS expected to 'approach $9'. The mix narrowed further, with data center at 84% of sales and expected to more than double YoY in Q4. Management also said leading customers have moved to Ethernet for scale-up networking and that it has redeployed its UALink switch team accordingly. On Lumentum (all-stock, agreed Nov 1, implied enterprise value $115B, Marvell holders keeping ~67%), the update was a combined FY2031 target and an earlier close, not a detailed bridge. The stock rose 6.0% in the regular session before the release and gave back 5-6% after hours, with reports citing deal dilution.",
+  "guidanceProse": "Q4 FY2027 guide (Dec 1): revenue $3.900B plus or minus 5% (+24% QoQ, more than +75% YoY), data center up nearly 30% QoQ, communications flat; non-GAAP gross margin 59-60%, non-GAAP opex ~$760M, operating margin ~40% at the midpoint, tax rate 11%, non-GAAP EPS $1.47 plus or minus $0.09, GAAP EPS $0.89 plus or minus $0.09, 922M diluted shares. That makes FY2027 revenue ~$12.2B. FY2028: revenue more than $22B, non-GAAP gross margin 59-60% (was ~58%), tax rate ~13%. Long-range targets unchanged: $70-90B of revenue and non-GAAP EPS above $30 in FY2031 standalone. Deal terms: outside date Nov 1, 2027, extendable in steps to Aug 1, 2028; both shareholder bases must vote; termination fees of $5.8B (Marvell) and $2.9B (Lumentum) for a change of recommendation or superior proposal.",
   "guide": {
-    "label": "Q3 FY27 revenue (narrowed Nov 2)",
-    "val": "$3.15B +/-2%",
-    "sub": "Non-GAAP EPS $1.10 +/-$0.05 | GM 57.5-58.5% | reports Dec 1",
+    "label": "Q4 FY27 revenue (guided Dec 1)",
+    "val": "$3.90B +/-5%",
+    "sub": "Non-GAAP EPS $1.47 +/-$0.09 | GM 59-60% | FY28 revenue >$22B",
     "tone": "accent"
   },
   "segments": [
-    "Data center (~79% of revenue): custom XPU and XPU-attach chips, optical DSPs and drivers, scale-out Ethernet switching (Teralynx), storage. Guided to grow ~60% in FY2027 and ~80% in FY2028.",
-    "Communications and other (~21%): carrier, enterprise networking, automotive and industrial; modelled by management at only ~$2.5B in FY2031.",
+    "Data center (~84% of revenue): custom XPU and XPU-attach chips, optical DSPs and drivers, scale-out and scale-up Ethernet switching (Teralynx), storage. Expected to roughly double in FY2028.",
+    "Communications and other (~16%): carrier, enterprise networking, automotive and industrial; shrinking YoY and modelled by management at only ~$2.5B in FY2031.",
     "Lumentum (pending, not in any number here): lasers and optical components; its Dec-quarter revenue guide is $1.575-1.625B."
   ],
   "competitive": [
     "Broadcom: the dominant custom-ASIC and switching rival and the incumbent at Google's TPU; Marvell's FY2031 custom target implies only ~13% share.",
     "Alchip, MediaTek, GUC: lower-cost design-service challengers that contest each new hyperscaler generation.",
-    "Nvidia: merchant GPUs still take most cluster spend and its co-packaged optics push sets the pace for scale-up links.",
+    "Nvidia: merchant GPUs still take most cluster spend and its co-packaged optics push sets the pace for scale-up links; the shift of scale-up to Ethernet puts Marvell against Broadcom there too.",
     "Credo, Astera Labs, Broadcom, MaxLinear: connectivity and DSP rivals; Marvell leads in PAM4 optical DSPs.",
     "Optical module makers (customers for DSPs today) would compete with a combined Marvell-Lumentum, as would Coherent in lasers."
   ],
   "moat": "Multi-generation co-design relationships with hyperscalers, leading PAM4 DSP and SerDes IP, and a portfolio that spans electrical and optical links. Switching costs are high inside a program but low between generations, so the moat is per socket and has to be re-won; prepaid supply and, if it closes, in-house lasers add a capacity edge.",
   "catalysts": [
-    "Dec 1, 2026: Q3 FY2027 results and Q4 guide; first Q&A on the Lumentum accretion bridge (debates 1, 2, 4).",
     "Mid-Dec 2026: Broadcom Q4 FY2026 report - AI semiconductor guide as the custom-ASIC read (debate 2).",
-    "Late Jan to early Feb 2027: hyperscaler Q4 calls with 2027 capex guidance (debate 3).",
-    "Early Mar 2027: Q4 FY2027 results and the first formal FY2028 quarterly guide (debate 2).",
-    "During 2027: S-4, shareholder votes and antitrust reviews; outside date Nov 1, 2027, close expected first half of 2028 (debate 1)."
+    "Dec 21, 2026: HSR initial waiting period for the Lumentum deal expires; a second request would lengthen the timetable (debate 1).",
+    "Late Jan to early Feb 2027: hyperscaler Q4 calls with 2027 capex guidance, the first read on whether the OpenAI shortfall changes budgets (debate 3).",
+    "Early Mar 2027: Q4 FY2027 results and the first quarterly guide for FY2028 (debates 2, 4).",
+    "During 2027: S-4 effectiveness, shareholder votes and non-US antitrust reviews; outside date Nov 1, 2027, close targeted by end of calendar 2027 (debate 1)."
   ],
   "valPresets": {
     "mode": "fcf",
     "r": 0.105,
     "gT": 0.03,
     "years": 10,
-    "bear": {"g": 0.10},
-    "base": {"g": 0.30},
-    "bull": {"g": 0.50},
+    "bear": {
+      "g": 0.1
+    },
+    "base": {
+      "g": 0.3
+    },
+    "bull": {
+      "g": 0.5
+    },
     "note": "FCF basis works because operating cash flow is strong, but supply prepayments and Celestial earnouts are real cash claims, stock comp is a cost the DCF ignores, and the pending Lumentum share issuance is not in the share count."
   },
-  "bullCharts": {"0": ["revQ"], "1": ["revA"], "2": ["revYoyA"], "3": ["omA"], "4": ["priceH"]},
-  "bearCharts": {"1": ["niQ", "fcfQ"], "3": ["gmA"], "4": ["fcfA"]},
+  "bullCharts": {
+    "0": [
+      "revQ"
+    ],
+    "1": [
+      "revA"
+    ],
+    "2": [
+      "revYoyA"
+    ],
+    "3": [
+      "omA"
+    ],
+    "4": [
+      "priceH"
+    ]
+  },
+  "bearCharts": {
+    "1": [
+      "niQ",
+      "fcfQ"
+    ],
+    "4": [
+      "fcfA"
+    ]
+  },
   "changelog": [
+    {
+      "date": "2026-12-05",
+      "change": "Q3 FY2027 print (Dec 1): in line; Q4 guide $3.9B vs our $3.6B test; FY2028 revenue raised to more than $22B with gross margin 59-60%; Lumentum close pulled forward to end-2027 with a combined FY2031 EPS target above $35 but no year-by-year bridge. Dec 4: OpenAI reported ~20% under its internal Q4 revenue target, chip stocks fell. Scenarios: earnings up, multiples down two turns - bear $93 (was $77), base $183 (was $168), bull $266 (was $243), probabilities unchanged at 30/45/25. Signposts on the guide and on share count / GAAP ratio passed; the deal-bridge signpost was half met. View unchanged: Positive with a deal overhang."
+    },
     {
       "date": "2026-11-21",
       "change": "Rebuilt as a decision note (verdict, FY2028 non-GAAP EPS scenarios: bear $77 / base $168 / bull $243, four debates). New since August: FY2028 raised to ~$20B at the Oct 6 Investor Day; $115B all-stock Lumentum deal on Nov 2; Q3 pre-announced in line; shares more than halved from the October high on the deal and an AI-sector selloff. View moved from an expectations problem to Positive with a deal overhang. Q3 FY2027 not yet reported (Dec 1)."
@@ -160,19 +194,73 @@
     }
   ],
   "sources": [
-    {"label": "Marvell Q2 FY2027 press release (Aug 27, 2026)", "url": "https://investor.marvell.com/news-events/press-releases/detail/1031/marvell-technology-inc-reports-second-quarter-of-fiscal-year-2027-financial-results"},
-    {"label": "Q2 FY2027 earnings call transcript (Motley Fool): margins, guide, buybacks, debt", "url": "https://www.fool.com/earnings/call-transcripts/2026/08/31/marvell-mrvl-q2-2027-earnings-call-transcript/"},
-    {"label": "Marvell press release: Marvell and Lumentum to combine; preliminary Q3 revenue (Nov 2, 2026)", "url": "https://investor.marvell.com/news-events/press-releases/detail/1040/marvell-and-lumentum-to-combine-creating-a-category-leader-i"},
-    {"label": "Lumentum 8-K: merger agreement terms, outside date, termination fees", "url": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm"},
-    {"label": "Marvell: Q3 FY2027 conference call set for Dec 1, 2026", "url": "https://investor.marvell.com/news-events/press-releases/detail/1041/marvell-technology-inc-announces-conference-call-to-review-third-quarter-of-fiscal-year-2027-financial-results"},
-    {"label": "Quartr: Marvell Investor Day 2026 summary (FY2028 ~$20B, FY2031 targets, TAM)", "url": "https://quartr.com/events/marvell-technology-inc-mrvl-investor-day-2026_3Yyakqd6"},
-    {"label": "Futurum: Investor Day analysis (FY2031 EPS, margins, sockets)", "url": "https://futurumgroup.com/insights/marvell-investor-day-2026-targets-80b-fy-2031-revenue-with-custom-silicon-and-optics/"},
-    {"label": "Stocktwits: Investor Day coverage, hyperscaler warrant", "url": "https://stocktwits.com/news-articles/markets/equity/marvell-investor-day-mrvl-stock-rockets-as-firm-lays-out-path-to-up-to-90-b-in-annual-revenue-by-fiscal-2031/cZDtJMyRBlE"},
-    {"label": "Webull/Benzinga: Lumentum deal, Lumentum guide, analyst targets", "url": "https://www.webull.com/news/15854719540421632"},
-    {"label": "Fierce Network: deal rationale and channel conflict", "url": "https://www.fierce-network.com/broadband/marvell-buys-lumentum-115b-ai-networking-power-play"},
-    {"label": "Trefis: MRVL share moves Oct 7 to Nov 5, 2026", "url": "https://www.trefis.com/stock/mrvl/articles/623351/what-is-behind-the-move-in-marvell-stock/2026-11-06"},
-    {"label": "Motley Fool: chip selloff after Nvidia CEO resignation (Nov 16, 2026)", "url": "https://fool.com/investing/2026/11/16/why-marvell-stock-is-down-today"},
-    {"label": "NVIDIA Q3 FY2027 results: FY2028 growth outlook ~75% (Nov 17, 2026)", "url": "https://www.streetinsider.com/dr/news.php?gfv=1&id=27363954"},
-    {"label": "24/7 Wall St via AOL: Benchmark on Trainium 3/4 (Dec 2025, unconfirmed)", "url": "https://www.aol.com/articles/customer-defections-crumble-marvell-technology-165123515.html"}
+    {
+      "label": "Marvell Q3 FY2027 press release and Lumentum update (Dec 1, 2026)",
+      "url": "https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction"
+    },
+    {
+      "label": "SEC Form 425: Q3 FY2027 earnings call transcript (FY2028 outlook, margins, custom, optics, Lumentum targets, buybacks, inventory)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001835632/000110465926133817/tm2630233d7_425.htm"
+    },
+    {
+      "label": "MarketBeat via Yahoo Finance: what Marvell said on its Q3 call (Dec 1, 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/marvell-technology-mrvl-said-q3-001405842.html"
+    },
+    {
+      "label": "24/7 Wall St via Webull: share reaction on Dec 1, Q4 consensus, HSR filing, deal fees",
+      "url": "https://www.webull.com/news/16023943980606464"
+    },
+    {
+      "label": "Newsquawk: Q3 FY2027 consensus (EPS $1.10, revenue $3.15B)",
+      "url": "https://www.newsquawk.com/headlines/marvell-technology-inc-mrvl-q3-fy27-usd-adj-eps-111-exp-110-revenue-316bln-exp-315bln"
+    },
+    {
+      "label": "CNBC: chip stocks fall as WSJ reports OpenAI Q4 revenue shortfall (Dec 4, 2026)",
+      "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+    },
+    {
+      "label": "Marvell press release: Marvell and Lumentum to combine; preliminary Q3 revenue (Nov 2, 2026)",
+      "url": "https://investor.marvell.com/news-events/press-releases/detail/1040/marvell-and-lumentum-to-combine-creating-a-category-leader-i"
+    },
+    {
+      "label": "Lumentum 8-K: merger agreement terms, outside date, termination fees",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001633978/000119312526442758/d163169d8k.htm"
+    },
+    {
+      "label": "Quartr: Marvell Investor Day 2026 summary (FY2028 ~$20B, FY2031 targets, TAM)",
+      "url": "https://quartr.com/events/marvell-technology-inc-mrvl-investor-day-2026_3Yyakqd6"
+    },
+    {
+      "label": "Futurum: Investor Day analysis (FY2031 EPS, margins, sockets)",
+      "url": "https://futurumgroup.com/insights/marvell-investor-day-2026-targets-80b-fy-2031-revenue-with-custom-silicon-and-optics/"
+    },
+    {
+      "label": "Stocktwits: Investor Day coverage, hyperscaler warrant",
+      "url": "https://stocktwits.com/news-articles/markets/equity/marvell-investor-day-mrvl-stock-rockets-as-firm-lays-out-path-to-up-to-90-b-in-annual-revenue-by-fiscal-2031/cZDtJMyRBlE"
+    },
+    {
+      "label": "Webull/Benzinga: Lumentum deal, Lumentum guide, analyst targets",
+      "url": "https://www.webull.com/news/15854719540421632"
+    },
+    {
+      "label": "Fierce Network: deal rationale and channel conflict",
+      "url": "https://www.fierce-network.com/broadband/marvell-buys-lumentum-115b-ai-networking-power-play"
+    },
+    {
+      "label": "Trefis: MRVL share moves Oct 7 to Nov 5, 2026",
+      "url": "https://www.trefis.com/stock/mrvl/articles/623351/what-is-behind-the-move-in-marvell-stock/2026-11-06"
+    },
+    {
+      "label": "Motley Fool: chip selloff after Nvidia CEO resignation (Nov 16, 2026)",
+      "url": "https://fool.com/investing/2026/11/16/why-marvell-stock-is-down-today"
+    },
+    {
+      "label": "NVIDIA Q3 FY2027 results: FY2028 growth outlook ~75% (Nov 17, 2026)",
+      "url": "https://www.streetinsider.com/dr/news.php?gfv=1&id=27363954"
+    },
+    {
+      "label": "24/7 Wall St via AOL: Benchmark on Trainium 3/4 (Dec 2025, unconfirmed)",
+      "url": "https://www.aol.com/articles/customer-defections-crumble-marvell-technology-165123515.html"
+    }
   ]
 }

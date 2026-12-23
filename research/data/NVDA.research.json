@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-11-28",
-  "oneLiner": "The dominant AI accelerator franchise, priced like a cyclical at its peak, with the founder back after an eleven-day exit and an investigation still open. The market is betting that FY2028 is the high-water mark and that Washington, not demand, sets the ceiling; the stock works if earnings merely plateau and the governance overhang clears.",
+  "asOf": "2026-12-05",
+  "oneLiner": "The dominant AI accelerator franchise, priced like a cyclical at its peak, with the founder back but a late 10-Q, admitted control weaknesses and open investigations around him. The market is betting that FY2028 is the high-water mark and that Washington and the board's findings, not demand, set the ceiling; the stock works if earnings merely plateau and the filings come through clean.",
   "thesis": [
     "Full-stack lock-in. CUDA plus full-system integration (GPU + Vera CPU + NVLink + racks) and an annual Hopper-Blackwell-Rubin cadence keep rivals aiming at a moving target; the roadmap through Rubin is set and was reaffirmed as on plan on Nov 17, and the architect of that cadence is back in the chair.",
     "Supply-limited growth, raised again. The FY2028 framework moved from ~70% to ~75% growth (about $740B) on demand plus additional secured supply - management keeps buying capacity ahead of orders it believes it has.",
@@ -32,18 +32,18 @@
   ],
   "moat": "CUDA and the surrounding software stack, compounded by full-system integration competitors must replicate across six-plus co-designed chips, an annual platform cadence, and a supply chain locked up years ahead through purchase commitments. Reinforced by capital: equity stakes and financing guarantees that make NVDA the anchor allocator of the AI buildout. The eleven days without Jensen Huang showed how much of that value the market assigns to one person.",
   "risks": [
-    "Governance and Washington. Jensen Huang resigned on Nov 12, 2026 after press reports of affairs, one with a former executive of Megaspeed, a Singapore cloud customer under US export-control investigation since 2024, and was reinstated by a unanimous board on Nov 23 after it said senior US government officials saw no national-security risk. The independent directors' investigation continues, Congress is questioning him, and reports that S&P may cut the AA rating over board governance and that Megaspeed was added to the Entity List are unverified here.",
+    "Controls, governance and Washington. On Dec 4, 2026 NVIDIA filed a late-filing notice for its Q3 10-Q, the first since 2006: it disclosed material weaknesses in internal control (it 'failed to set an appropriate tone at the top'), withdrew reliance on its FY2026 internal-control conclusions, and said the board investigation begun on Nov 8 now covers Huang, former sales chief Ajay Puri's relationship with a Super Micro sales leader, possible export-control violations and certain shipments in Taiwan. An SEC inquiry into its accounting and disclosures was reported on Nov 17-21, S&P put the AA rating on CreditWatch negative on Nov 25 and Megaspeed went on the Entity List on Nov 23; no restatement has been announced, but until the 10-Q is filed none is ruled out.",
     "Cyclical peak. The Q4 guide has 14 weeks, so per week it is only ~4% above Q3; if FY2029 looks down, the market will value FY2028 EPS at a peak-cycle multiple whatever FY2028 itself delivers.",
     "Supply bought ahead of orders. Commitments of $390B (more than half reportedly due in FY2028, unverified) plus $102B of cloud-service and lease commitments exceed a full year of cost of revenue, and inventory rose to $39.7B from $21.4B in January - a demand pause would turn into write-downs, and trailing cash conversion is still only ~70%.",
     "Margin step-down. Gross margin is guided to 71-72% for Q4 from 74.8%, and 72-73% for FY2028, as memory costs and the Rubin ramp bite; each point is roughly $7B of FY2028 operating profit.",
     "Concentration and custom silicon. Hyperscalers are still 56% of Data Center revenue and are the same customers funding Broadcom and Marvell ASIC programmes."
   ],
   "catalysts": [
-    "Dec 1-3, 2026: Huang's closed-door interview with three House committees (Dec 1), general counsel Tim Teter (Dec 2), public Senate Banking hearing (Dec 3, reported) (debate 4).",
-    "Mid-Dec 2026: Broadcom Q4 FY26 - AI semiconductor guide as the custom-ASIC read (debate 3).",
+    "Dec 9, 2026: end of the five-day extension for the Q3 FY27 10-Q - filed or not, restated or not (debate 4); same day, Broadcom Q4 FY26 results - AI semiconductor guide as the custom-ASIC read (debate 3).",
+    "Dec 10, 2026: Huang's classified briefing to the House Intelligence Committee; Dec 17: Commerce Secretary Lutnick at Senate Banking, subpoena authorized if he does not appear (debate 4).",
     "Late Jan to early Feb 2027: MSFT, GOOGL, META, AMZN Q4 calls - first dollar 2027 capex guides (debate 1).",
-    "Late Feb 2027 (date unconfirmed): Q4 FY2027 report - $130B guide, 71-72% gross margin, cash conversion, supply commitments and the first FY2028 quarterly guide (debates 1 and 2).",
-    "Undated: conclusion of the independent directors' investigation; any export-control legislation that follows the hearings (debate 4)."
+    "Late Feb 2027 (date unconfirmed): Q4 FY2027 report - $130B guide, 71-72% gross margin, cash conversion, supply commitments and the first FY2028 quarterly guide (debates 1 and 2); S&P's ~90-day CreditWatch window also ends about then (debate 4).",
+    "Undated: conclusion of the independent directors' investigation; the SEC inquiry; any export-control legislation that follows the hearings (debate 4)."
   ],
   "valPresets": {
     "mode": "fcf",
@@ -63,6 +63,50 @@
   },
   "sources": [
     {
+      "label": "NVIDIA Form 12b-25 (NT 10-Q) for the quarter ended Oct 25, 2026 (filed Dec 4, 2026): material weaknesses, investigation scope, extension",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    },
+    {
+      "label": "CNBC: Nvidia says quarterly filing will be delayed; Puri and Super Micro; share reaction (Dec 4, 2026)",
+      "url": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html"
+    },
+    {
+      "label": "CNBC live updates: Huang's Senate Banking testimony - diversion, records-preservation letter, Warren referral, Lutnick Dec 17 (Dec 3, 2026)",
+      "url": "https://www.cnbc.com/2026/12/03/nvidia-ceo-jensen-huang-testimony-live-updates.html"
+    },
+    {
+      "label": "CNBC: House transcript - 'I do not recall' count, clearance, Trump comments, Kalshi odds, Dec 10 briefing (Dec 4, 2026)",
+      "url": "https://www.cnbc.com/2026/12/04/jensen-huang-testimony-transcript-live-updates.html"
+    },
+    {
+      "label": "CNBC: hours of testimony, chief compliance officer and Fleet Intelligence requirements (Dec 4, 2026)",
+      "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-national-security.html"
+    },
+    {
+      "label": "Investing.com: Dec 4, 2026 selloff - Nvidia -7.8%, WSJ report on OpenAI revenue ~$50B annualized, ~20% below targets",
+      "url": "https://investing.com/news/stock-market-news/us-stock-futures-flat-amid-cybersecurity-rate-hike-risks-payrolls-awaited-5065957"
+    },
+    {
+      "label": "CFO Dive: Kress at UBS on the 10-Q delay, end-user certifications, 75% reaffirmed; Reuters on the SEC inquiry (Dec 1, 2026)",
+      "url": "https://www.cfodive.com/news/nvidia-cfo-says-10q-delayed-diligence-sec-legal-regulation/876058/"
+    },
+    {
+      "label": "AFP via Khaleej Times: SEC investigating Nvidia accounting practices, per NYT and WSJ (Nov 22, 2026)",
+      "url": "https://www.khaleejtimes.com/tech/us-investigation-nvidia-accounting-practices"
+    },
+    {
+      "label": "The Next Web: S&P puts Nvidia's AA rating on CreditWatch negative over governance (Nov 25, 2026)",
+      "url": "https://thenextweb.com/news/nvidia-credit-rating-sp-creditwatch-governance"
+    },
+    {
+      "label": "Al Jazeera: US adds Megaspeed to the Entity List (Nov 24, 2026)",
+      "url": "https://aljazeera.com/economy/2026/11/24/us-adds-megaspeed-firm-at-centre-of-nvidia-scandal-to-export-control-list"
+    },
+    {
+      "label": "Broadcom IR: Q4 and fiscal 2026 results on Dec 9, 2026",
+      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
+    },
+    {
       "label": "NVIDIA newsroom: board reinstates Jensen Huang as President, CEO and director (Nov 23, 2026)",
       "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
     },
@@ -73,14 +117,6 @@
     {
       "label": "CBS News: the investigations involving Nvidia, Jensen Huang and Megaspeed (Nov 2026)",
       "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-megaspeed-investigations/"
-    },
-    {
-      "label": "CNBC: Huang's congressional schedule, Dec 1-3 (Nov 24, 2026)",
-      "url": "https://www.cnbc.com/2026/11/24/jensen-huang-nvidia-congress-gtc.html"
-    },
-    {
-      "label": "AIStockWire: week of Nov 23 recap - reported S&P governance warning and Megaspeed Entity List addition (unverified)",
-      "url": "https://aistockwire.com/blog/s-p-500-best-week-since-april-2025-nvidia-huang-marvell-week-ahead-november-2026"
     },
     {
       "label": "NVIDIA Q3 FY2027 press release (Nov 17, 2026): results, cash flow, buybacks, Q4 outlook",
@@ -145,8 +181,8 @@
     "sub": "GM 71-72% | 14 weeks | zero China assumed",
     "tone": "accent"
   },
-  "latestProse": "Q3 FY2027 (ended Oct 25, 2026; reported Nov 17), the first print with Colette Kress as interim CEO. Revenue $115.8B, +103% YoY and +20% QoQ, $7.8B above the guide midpoint; $2.4B of that was licensed Hopper product shipped to China that the guide had excluded, and those shipments have since stopped. Data Center $107.6B (+110%) is ~93% of the company. GAAP gross margin 74.8%, operating income $77.5B, GAAP diluted EPS $2.70 (non-GAAP $2.68) on 24.19B diluted shares. Unlike the first half, the EPS is almost all operating: net equity gains were $1.8B. Operating cash flow was $48.3B and free cash flow $43.8B; inventory reached $39.7B and supply commitments $390B, up from $279B, mostly multi-year memory.",
-  "guidanceProse": "Q4 FY2027 guide: revenue $130.0B plus or minus 3%, gross margin 71-72% (GAAP and non-GAAP), GAAP operating expenses ~$11.0B, no China Data Center compute revenue. The quarter has an extra week, so the +12% sequential step is closer to +4% per week - a softer guide than the headline, though NVDA has beaten its midpoint by $5-8B in each of the last two quarters. That puts FY2027 revenue near $424B. On the call the FY2028 framework was raised from ~70% to ~75% growth with gross margin of 72-73% (per call coverage; the press release itself is silent on FY2028). On that call the chair said the board had no plans to bring Huang back; six days later it reinstated him, and Kress returned to the CFO role alone. The vendor-finance overlay stands: a backstop of up to $105B for OpenAI's Ohio campus.",
+  "latestProse": "Q3 FY2027 (ended Oct 25, 2026; reported Nov 17), the first print with Colette Kress as interim CEO. Revenue $115.8B, +103% YoY and +20% QoQ, $7.8B above the guide midpoint; $2.4B of that was licensed Hopper product shipped to China that the guide had excluded, and those shipments have since stopped. Data Center $107.6B (+110%) is ~93% of the company. GAAP gross margin 74.8%, operating income $77.5B, GAAP diluted EPS $2.70 (non-GAAP $2.68) on 24.19B diluted shares. Unlike the first half, the EPS is almost all operating: net equity gains were $1.8B. Operating cash flow was $48.3B and free cash flow $43.8B; inventory reached $39.7B and supply commitments $390B, up from $279B, mostly multi-year memory. These figures come from the Nov 17 press release; the 10-Q that would confirm them had not been filed as of Dec 5 (see risks).",
+  "guidanceProse": "Q4 FY2027 guide: revenue $130.0B plus or minus 3%, gross margin 71-72% (GAAP and non-GAAP), GAAP operating expenses ~$11.0B, no China Data Center compute revenue. The quarter has an extra week, so the +12% sequential step is closer to +4% per week - a softer guide than the headline, though NVDA has beaten its midpoint by $5-8B in each of the last two quarters. That puts FY2027 revenue near $424B. On the call the FY2028 framework was raised from ~70% to ~75% growth with gross margin of 72-73% (per call coverage; the press release itself is silent on FY2028). On that call the chair said the board had no plans to bring Huang back; six days later it reinstated him, and Kress returned to the CFO role alone. The vendor-finance overlay stands: a backstop of up to $105B for OpenAI's Ohio campus. At a UBS conference on Dec 1 Kress reaffirmed ~75% and said customers must now certify who will use a data center before product ships, with certifications still awaited - a timing risk to the $130B.",
   "bullCharts": {
     "0": [
       "gmA"
@@ -176,12 +212,12 @@
     ]
   },
   "verdict": {
-    "stance": "Positive - sized for a cycle and a governance overhang",
-    "summary": "The board reversed itself: Jensen Huang is CEO again, and the shares had their best day since 2003 on the news. That removes the succession discount we took a week ago, so we restore one of the two turns of multiple we cut. The other stays off because the investigation is open, Congress is involved and the episode proved the key-man risk rather than retiring it. Fundamentals are unchanged since the Q3 print and the probability-weighted value is still well above the price after the rebound, so we stay positive, sized so that the bear case - a 2027 capex digestion landing on committed supply, with tighter export enforcement on top - is survivable. Two things would change the view: dollar 2027 capex guides in late January that come in flat, or findings or legislation that remove Huang again or restrict sales beyond China.",
+    "stance": "Positive - smaller size until the 10-Q is filed clean",
+    "summary": "The view moved down a notch but not across a line. The Dec 1-3 hearings produced no new restriction, yet on Dec 4 the company missed its 10-Q deadline, admitted material weaknesses in internal control and widened the board investigation to export compliance, on the day a report that OpenAI is ~20% behind its revenue targets helped take the shares down 7.8%. We take back the turn of multiple restored a week ago and move five points of probability from bull to bear. The probability-weighted value still sits well above the price because the scenarios rest on FY2028 earnings that nothing this week changed, so we stay positive at a smaller size. A 10-Q that slips past the Dec 9 extension or restates anything moves us to Neutral, as would flat 2027 capex guides in late January.",
     "wtb": [
       "FY2028 revenue lands within ~10% of the ~75% framework (about $670-740B), which needs combined 2027 capex at MSFT, GOOGL, AMZN and META to be guided up 25% or more.",
       "Gross margin holds at 72% or better in FY2028 after the guided Q4 FY2027 dip to 71-72%.",
-      "Huang is still CEO when the independent directors' investigation concludes, no export restrictions beyond China follow the Dec 1-3 hearings, and Rubin volume shipments stay on the schedule reaffirmed on Nov 17, 2026.",
+      "The Q3 FY27 10-Q is filed by Dec 9, 2026 with no restatement of Q3 or earlier periods, Huang is still CEO when the independent directors' investigation concludes, and no licence requirements beyond China follow the hearings.",
       "Operating cash flow reaches 80%+ of net income over the next two quarters as committed supply turns into shipped product rather than inventory."
     ]
   },
@@ -190,34 +226,34 @@
     "valueDate": "2027-12-31",
     "metric": "eps",
     "bear": {
-      "p": 0.3,
+      "p": 0.35,
       "rev": 500,
       "eps": 10,
       "multiple": 11,
-      "why": "2027 hyperscaler capex flattens; FY2028 revenue grows ~18% on FY2027's ~$424B, committed memory and capacity arrive anyway and gross margin falls to ~68% with write-downs (net margin ~48%). EPS is flat on FY2027, the market calls the peak and adds a governance and export-enforcement discount: a trough-style multiple."
+      "why": "2027 hyperscaler capex flattens; FY2028 revenue grows ~18% on FY2027's ~$424B, committed memory and capacity arrive anyway and gross margin falls to ~68% with write-downs (net margin ~48%). EPS is flat on FY2027, the market calls the peak and adds a governance and export-enforcement discount: a trough-style multiple. A restatement or a second Huang exit would also land here, which is why the weight rises to 35%."
     },
     "base": {
       "p": 0.5,
       "rev": 690,
       "eps": 15,
-      "multiple": 17,
-      "why": "Rubin ramps on schedule but supply and power cap the year below the 75% framework (~+63%); gross margin ~72%, net margin ~52%. The founder is back, but an open investigation and mixed FY2029 visibility keep the multiple one turn below our October base and far below the 2023-25 range."
+      "multiple": 16,
+      "why": "Rubin ramps on schedule but supply and power cap the year below the 75% framework (~+63%); gross margin ~72%, net margin ~52%. The founder is in place, but admitted control weaknesses, an SEC inquiry and an unfinished investigation cost a second turn: 16x, two below our October base and far below the 2023-25 range."
     },
     "bull": {
-      "p": 0.2,
+      "p": 0.15,
       "rev": 740,
       "eps": 16.7,
-      "multiple": 21,
-      "why": "The ~75% framework is met with gross margin ~73% (net margin ~54%); 2027 capex guides rise 30%+, non-hyperscale demand keeps compounding and the investigation closes with Huang in place and the roadmap intact. FY2029 growth looks positive, earning a 21x multiple."
+      "multiple": 20,
+      "why": "The ~75% framework is met with gross margin ~73% (net margin ~54%); 2027 capex guides rise 30%+, non-hyperscale demand keeps compounding, and the 10-Q and the investigation close clean with Huang in place and the roadmap intact. FY2029 growth looks positive, earning a 20x multiple."
     },
-    "note": "FY2027 revenue = Q1 $81.6B + Q2 $96.2B + Q3 $115.8B + Q4 guide $130B = ~$424B; FY2027 GAAP EPS ~ $10.4 ($2.39 + $2.46 + $2.70 + ~$2.85 est). FY2028 EPS = revenue x net margin / ~24.0B diluted shares: bear 500 x 48% / 24.0 = 10.0; base 690 x 52% / 24.0 = 15.0; bull 740 x 54% / 24.0 = 16.7. Multiples are applied to FY2028 EPS at end-2027. Base EPS sits slightly below the $15.64 calendar-2027 consensus. Scenario inputs are Siberforge estimates."
+    "note": "FY2027 revenue = Q1 $81.6B + Q2 $96.2B + Q3 $115.8B + Q4 guide $130B = ~$424B; FY2027 GAAP EPS ~ $10.4 ($2.39 + $2.46 + $2.70 + ~$2.85 est). FY2028 EPS = revenue x net margin / ~24.0B diluted shares: bear 500 x 48% / 24.0 = 10.0; base 690 x 52% / 24.0 = 15.0; bull 740 x 54% / 24.0 = 16.7. Multiples are applied to FY2028 EPS at end-2027: bear 10.0 x 11 = $110; base 15.0 x 16 = $240; bull 16.7 x 20 = $334; weighted 0.35/0.50/0.15 = ~$209. Base EPS sits slightly below the $15.64 calendar-2027 consensus. Scenario inputs are Siberforge estimates."
   },
   "debates": [
     {
       "q": "Is FY2028 the peak, or the middle of the cycle?",
       "bull": "Supply, not demand, sets the framework, and it was raised to ~75%. On their Q3 calls Microsoft expected capex to accelerate, Alphabet to 'increase significantly' in 2027 and Amazon to spend 'meaningfully more'; pre-Q3 consensus had the four at ~$935B in 2027 against ~$730B guided for 2026 (+28%).",
-      "bear": "Nobody gave a 2027 dollar figure and Meta declined to guide at all. Capex at this scale has always digested, and the Q4 guide is nearly flat per week once the 14th week is removed.",
-      "view": "The October signpost resolved in direction but not in size: all the language points up, none of it is a number. Leaning middle-of-cycle, but the multiple (11x vs 20x) does not move until the dollar guides arrive.",
+      "bear": "Nobody gave a 2027 dollar figure and Meta declined to guide at all. Capex at this scale has always digested, the Q4 guide is nearly flat per week once the 14th week is removed, and on Dec 4 the WSJ reported OpenAI's annualized revenue flat at about $50B, ~20% below its internal targets.",
+      "view": "The October signpost resolved in direction but not in size: all the language points up, none of it is a number, and the largest single buyer of committed capacity is now behind plan. Still leaning middle-of-cycle, with less conviction - the OpenAI report is one reason the bear case now carries 35%. The multiple (11x vs 20x) does not move until the dollar guides arrive.",
       "signpost": {
         "metric": "Combined 2027 capex guidance from MSFT, GOOGL, AMZN, META vs ~$730B for 2026",
         "threshold": "bullish at $900B+ (up 25%); bearish below $800B",
@@ -228,7 +264,7 @@
       "q": "Is the profit cash, or is it being recycled into supply and customers?",
       "bull": "Q3 answered the EPS-quality half: operating cash flow was 74% of net income, up from 40% in Q2, and equity gains fell to $1.8B. The rest of the gap is prepaid memory and Rubin capacity that buys share in a shortage.",
       "bear": "Trailing conversion is still ~70% ($158.9B of $226.3B), first-half net income carried $23.7B of investment gains (trailing net income is 95% of operating income), and the commitments are now the issue: $390B of supply, $102B of cloud and lease commitments and the $105B Ohio backstop are all fixed while demand is not.",
-      "view": "The red flag did not trip (threshold was below 65% for a second quarter) and the amber one is fading as gains roll out of the trailing year. We now watch the balance sheet rather than EPS: commitments growing faster than the revenue framework is the tell.",
+      "view": "The red flag did not trip (threshold was below 65% for a second quarter) and the amber one is fading as gains roll out of the trailing year. We now watch the balance sheet rather than EPS: commitments growing faster than the revenue framework is the tell. With control weaknesses admitted, the filed cash-flow statement is the number to trust, and it is late.",
       "signpost": {
         "metric": "Q4 FY27 operating cash flow / net income; supply commitments; inventory",
         "threshold": "red flag if conversion is below 65% or commitments pass $450B without a higher FY2028 framework",
@@ -243,22 +279,26 @@
       "signpost": {
         "metric": "Broadcom AI semiconductor revenue growth vs NVDA hyperscale Data Center growth (+71% in Q3 FY27)",
         "threshold": "AVGO AI growth above 2x NVDA's for two quarters",
-        "when": "AVGO Q4 FY26 report, mid-Dec 2026"
+        "when": "AVGO Q4 FY26 report, Dec 9, 2026"
       }
     },
     {
-      "q": "Is the founder's return durable, and what does Washington charge for it?",
-      "bull": "The reinstatement vote was unanimous and followed US government input that his return poses no national-security risk. The interim period produced a beat-and-raise, so nothing operational broke, and the roadmap keeps its architect.",
-      "bear": "The investigation was not closed, only outlasted: the independent committee and its counsel continue, the Megaspeed export-control probe is live, and lawmakers are using the episode to push tighter chip-export rules such as the AI Overwatch Act. A board that reversed itself in six days has less authority over the CEO than before, and a second exit would be worse than the first.",
-      "view": "We give back one turn of multiple, not two. The one-day move measured the key-man premium; it did not price the tail in which findings or legislation take him out again or put licence requirements on third-country cloud customers. That tail sits in the bear case until the investigation closes.",
+      "q": "Is the founder's return durable, and what do Washington and the control failures cost?",
+      "bull": "Huang got through about 15 hours of questioning on Dec 1 and 3 without an allegation that removes him, and the White House still wants him in the job (Trump on Dec 4: 'we want to get him back'). The company moved first: a chief compliance officer reporting to Huang and the board, and Fleet Intelligence location checks made mandatory for non-US neoclouds (announced Nov 30).",
+      "bear": "The sessions widened the problem. Huang conceded that some chips were diverted to China, answered 'I do not recall' 138 times in the House transcript and has lost his security clearance; Senator Warren is seeking a criminal referral, Chair Scott sent a records-preservation letter reaching back to January 2023 and the House China committee called for export-control legislation. A day later came the missed 10-Q. Kalshi prices roughly a one-in-three chance that he is gone by March.",
+      "view": "The Dec 1-3 signpost resolved negative: no restriction yet, but the hearings and the late filing moved the question from one man's conduct to the company's controls and export compliance. We take back the turn of multiple restored on Nov 28. The next read is near and binary: a 10-Q inside the extension with no restatement holds the line; a second miss or a restatement takes the stance to Neutral.",
       "signpost": {
-        "metric": "Congressional sessions; conclusion of the independent directors' investigation; new export-control rules or Entity List actions touching NVDA customers",
-        "threshold": "positive if the investigation closes with Huang in place and no restrictions beyond China; negative on a second departure or licence requirements for third-country cloud buyers",
-        "when": "Hearings Dec 1-3, 2026; investigation conclusion undated; Q4 FY27 report, late Feb 2027"
+        "metric": "Q3 FY27 10-Q (filed, restated or missed again); conclusion of the independent directors' investigation; licence rules for third-country cloud buyers",
+        "threshold": "positive if the 10-Q arrives by Dec 9 with no restatement and no restrictions beyond China follow; negative on a second missed date, a restatement, a second Huang departure or licence requirements for third-country cloud buyers",
+        "when": "10-Q extension ends Dec 9, 2026; Lutnick at Senate Banking Dec 17; S&P CreditWatch window to late Feb 2027; investigation conclusion undated"
       }
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-05",
+      "change": "Huang's House (Dec 1) and Senate Banking (Dec 3) sessions passed with no new restriction but a conceded diversion and a criminal-referral push; on Dec 4 NVIDIA filed an NT 10-Q for Q3 (material weaknesses in internal control, investigation widened to ex-sales chief Puri, export compliance and Taiwan shipments; 10-Q promised by Dec 9) and the shares fell 7.8% as the WSJ reported OpenAI ~20% behind its revenue targets. S&P CreditWatch negative (Nov 25), the Megaspeed Entity List addition (Nov 23) and a reported SEC inquiry are now sourced. Took back the turn of multiple restored on Nov 28 (base 16x, bull 20x; bear 11x) and moved probabilities to 35/50/15 from 30/50/20: bear $110 / base $240 / bull $334. No new financials. View moved down within Positive (smaller size); Neutral if the 10-Q misses Dec 9 or restates."
+    },
     {
       "date": "2026-11-28",
       "change": "Jensen Huang reinstated as President, CEO and director on Nov 23 (unanimous board vote, eleven days after resigning); Kress back to CFO only; the independent directors' investigation continues and Huang faces House and Senate sessions Dec 1-3. Restored one of the two turns of multiple cut on Nov 21 in the base and bull cases (17x and 21x; bear stays 11x): bear $110 / base $255 / bull $351. Succession debate replaced by a governance and export-enforcement debate. No new financials. View unchanged (Positive); the overhang moved from succession to Washington."
