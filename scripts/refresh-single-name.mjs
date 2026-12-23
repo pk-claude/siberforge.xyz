@@ -180,6 +180,7 @@ async function main() {
   await fs.mkdir(OUT, { recursive: true });
   const list = TIER1.filter(c => !ONLY || ONLY.includes(c.t));
   const peerCache = new Map();
+  const lost = [];
 
   for (const cfg of list) {
     const T = cfg.t;
@@ -203,6 +204,16 @@ async function main() {
 
     const annual = buildRows(edgar, stmts, 'annual', fxRate);
     const quarterly = buildRows(edgar, stmts, 'quarterly', fxRate).slice(-16);
+
+    // Never overwrite good data with a broken run. December 2026: Yahoo emptied
+    // its revenue field and three refreshes silently blanked the shipped files.
+    const prev = await fs.readFile(path.join(OUT, `${T}.json`), 'utf8').then(JSON.parse).catch(() => null);
+    const known = (prev?.annual || []).findLast(r => r.revenue != null);
+    if (known && annual.find(r => r.end === known.end)?.revenue == null) {
+      console.error(`  [${T}] revenue for FY ${known.end} is gone from the sources; keeping the existing file`);
+      lost.push(T);
+      continue;
+    }
 
     // Yahoo occasionally returns a null market cap (seen on MU):
     // fall back to price x latest diluted share count.
@@ -299,7 +310,11 @@ async function main() {
 
   if (!DRY) {
     await fs.writeFile(path.join(OUT, 'last-refresh.json'),
-      JSON.stringify({ at: new Date().toISOString(), tickers: list.map(c => c.t) }));
+      JSON.stringify({ at: new Date().toISOString(), tickers: list.map(c => c.t).filter(t => !lost.includes(t)) }));
+  }
+  if (lost.length) {
+    console.error(`[refresh-single-name] FAILED: revenue lost for ${lost.join(', ')}`);
+    process.exit(1);
   }
 }
 
