@@ -5,6 +5,7 @@
 // plus spot FX for non-USD filers.
 
 import { fetchWithRetry } from '../lib/http.mjs';
+import { V2_CODES, pointValue } from './yahoo-equity-pe.mjs';
 
 const TS = 'https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries';
 const CH = 'https://query1.finance.yahoo.com/v8/finance/chart';
@@ -29,8 +30,14 @@ export async function fetchStatements(ticker) {
   const p1 = p2 - 8 * 365 * 86400;
   const types = [];
   for (const it of ITEMS) { types.push('annual' + it, 'quarterly' + it); }
+  const v2 = {}; // coded id -> legacy name, used only where the legacy item is empty
+  for (const [it, code] of Object.entries(V2_CODES)) {
+    v2[code + '_12M'] = 'annual' + it;
+    v2[code + '_3M'] = 'quarterly' + it;
+  }
+  types.push(...Object.keys(v2));
 
-  const annual = {}, quarterly = {};
+  const found = {};
   let currency = null;
 
   for (const batch of chunk(types, 12)) {
@@ -42,15 +49,20 @@ export async function fetchStatements(ticker) {
     for (const block of json?.timeseries?.result || []) {
       const key = Object.keys(block).find(k => k !== 'meta' && k !== 'timestamp');
       if (!key) continue;
-      const isAnnual = key.startsWith('annual');
-      const item = key.replace(/^annual|^quarterly/, '');
       const rows = (block[key] || []).filter(Boolean).map(r => {
         if (!currency && r.currencyCode) currency = r.currencyCode;
-        return (r.reportedValue?.raw != null && r.asOfDate) ? [r.asOfDate, r.reportedValue.raw] : null;
+        const val = pointValue(r);
+        return (val != null && r.asOfDate) ? [r.asOfDate, val] : null;
       }).filter(Boolean).sort((a, b) => a[0].localeCompare(b[0]));
-      if (!rows.length) continue;
-      (isAnnual ? annual : quarterly)[item] = rows;
+      if (rows.length) found[key] = rows;
     }
+  }
+
+  const annual = {}, quarterly = {};
+  for (const [code, name] of Object.entries(v2)) found[name] ??= found[code];
+  for (const it of ITEMS) {
+    if (found['annual' + it]) annual[it] = found['annual' + it];
+    if (found['quarterly' + it]) quarterly[it] = found['quarterly' + it];
   }
   return { annual, quarterly, currency: currency || 'USD' };
 }

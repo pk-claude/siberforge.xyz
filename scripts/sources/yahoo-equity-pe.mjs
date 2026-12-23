@@ -46,6 +46,16 @@ function getSession(force = false) {
   return _sessionPromise;
 }
 
+// December 2026: Yahoo began returning these timeseries items empty for every
+// ticker. The numbers now live under coded ids (`<code>_12M` annual,
+// `<code>_3M` quarterly) whose points carry restatedValue, not reportedValue.
+// Mapping as shipped in yfinance 1.9.0. OperatingRevenue is NOT a substitute
+// for total revenue: it differs for banks and some non-US filers.
+export const V2_CODES = {
+  TotalRevenue: 'EQ2CG', DilutedEPS: 'EQ4P8', DilutedAverageShares: 'EQAFC',
+};
+export const pointValue = (p) => p?.reportedValue?.raw ?? p?.restatedValue?.raw ?? null;
+
 const FIELDS = [
   'trailingPE','forwardPE','marketCap','sector','industry','longName','shortName',
   'totalRevenue','netIncomeToCommon','trailingEps','forwardEps',
@@ -150,7 +160,7 @@ export async function fetchMonthlyHistory(ticker, years = 6) {
 export async function fetchEpsHistory(ticker) {
   const p2 = Math.floor(Date.now() / 1000);
   const p1 = p2 - 6 * 365 * 86400;
-  const url = `${TS}/${encodeURIComponent(ticker)}?type=quarterlyDilutedEPS,annualDilutedEPS&period1=${p1}&period2=${p2}`;
+  const url = `${TS}/${encodeURIComponent(ticker)}?type=quarterlyDilutedEPS,annualDilutedEPS,${V2_CODES.DilutedEPS}_3M,${V2_CODES.DilutedEPS}_12M&period1=${p1}&period2=${p2}`;
   let json;
   try {
     json = await fetchWithRetry(url, {
@@ -161,22 +171,18 @@ export async function fetchEpsHistory(ticker) {
   } catch { return { qe: [], ae: [] }; }
 
   const out = { qe: [], ae: [] };
-  for (const block of json?.timeseries?.result || []) {
-    const key = block.quarterlyDilutedEPS ? 'quarterlyDilutedEPS'
-              : block.annualDilutedEPS    ? 'annualDilutedEPS'
-              : null;
-    if (!key) continue;
-    const rows = (block[key] || [])
-      .filter(Boolean)
-      .map(r => {
-        const eps = r.reportedValue?.raw;
-        const date = r.asOfDate; // 'YYYY-MM-DD' period end
-        return (eps != null && date) ? [date, Math.round(eps * 10000) / 10000] : null;
-      })
-      .filter(Boolean)
-      .sort((a, b) => b[0].localeCompare(a[0])); // most recent first
-    if (key === 'quarterlyDilutedEPS') out.qe = rows;
-    else out.ae = rows;
+  const blocks = json?.timeseries?.result || [];
+  const read = (key) => (blocks.find(b => b[key]?.length)?.[key] || [])
+    .map(p => {
+      const eps = pointValue(p);
+      const date = p?.asOfDate; // 'YYYY-MM-DD' period end
+      return (eps != null && date) ? [date, Math.round(eps * 10000) / 10000] : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => b[0].localeCompare(a[0])); // most recent first
+  for (const [slot, legacy, period] of [['qe', 'quarterlyDilutedEPS', '3M'], ['ae', 'annualDilutedEPS', '12M']]) {
+    const rows = read(legacy);
+    out[slot] = rows.length ? rows : read(`${V2_CODES.DilutedEPS}_${period}`);
   }
   return out;
 }

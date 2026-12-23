@@ -248,7 +248,7 @@
   }
 
   function project(rows, VP, scen) {
-    if (!rows.length) return { labels: [], vals: {}, actualIdx: rows.length - 1 };
+    if (!rows.length) return [];
     const last = rows[rows.length - 1];
     const lastFyYear = last.ttm ? rows[rows.length - 2].year : last.year;
     const nProj = Math.max(0, PROJ_END - lastFyYear);

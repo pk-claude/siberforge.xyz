@@ -126,6 +126,11 @@ function buildRows(edgar, yahoo, freq, fxRate) {
     }
   }
   // Yahoo fills gaps (and is the only source for non-US filers). Convert FX.
+  // Yahoo stamps month-end (Jul 31) where a 52/53-week filer's quarter closes
+  // days later (Aug 1): file those under the EDGAR period, or the same quarter
+  // appears twice and trailing totals count it twice.
+  const edgarEnds = Object.values((freq === 'annual' ? edgar?.annual : edgar?.quarterly) || {}).flat().map(r => r.end);
+  const period = (end) => edgarEnds.find(e => Math.abs(new Date(e) - new Date(end)) <= 10 * 86400000) || end;
   const ysrc = yahoo ? (freq === 'annual' ? yahoo.annual : yahoo.quarterly) : {};
   for (const [key, yk] of Object.entries(Y_KEYS)) {
     for (const [end, val] of ysrc[yk] || []) {
@@ -133,7 +138,7 @@ function buildRows(edgar, yahoo, freq, fxRate) {
       const isCount = key === 'sharesD';
       const v = isCount ? val : val / fxRate;
       // Yahoo capex is negative (outflow); EDGAR payments are positive.
-      put(end, key, key === 'capex' ? Math.abs(v) : (isPerShare ? v : v));
+      put(period(end), key, key === 'capex' ? Math.abs(v) : (isPerShare ? v : v));
     }
   }
 
@@ -180,6 +185,7 @@ async function main() {
   await fs.mkdir(OUT, { recursive: true });
   const list = TIER1.filter(c => !ONLY || ONLY.includes(c.t));
   const peerCache = new Map();
+  const lost = [];
 
   for (const cfg of list) {
     const T = cfg.t;
@@ -203,6 +209,16 @@ async function main() {
 
     const annual = buildRows(edgar, stmts, 'annual', fxRate);
     const quarterly = buildRows(edgar, stmts, 'quarterly', fxRate).slice(-16);
+
+    // Never overwrite good data with a broken run. December 2026: Yahoo emptied
+    // its revenue field and three refreshes silently blanked the shipped files.
+    const prev = await fs.readFile(path.join(OUT, `${T}.json`), 'utf8').then(JSON.parse).catch(() => null);
+    const newestRevenue = (rows) => (rows || []).findLast(r => r.revenue != null)?.end || '';
+    if (newestRevenue(annual) < newestRevenue(prev?.annual)) {
+      console.error(`  [${T}] annual revenue now ends at '${newestRevenue(annual)}', had ${newestRevenue(prev.annual)}; keeping the existing file`);
+      lost.push(T);
+      continue;
+    }
 
     // Yahoo occasionally returns a null market cap (seen on MU):
     // fall back to price x latest diluted share count.
@@ -299,7 +315,11 @@ async function main() {
 
   if (!DRY) {
     await fs.writeFile(path.join(OUT, 'last-refresh.json'),
-      JSON.stringify({ at: new Date().toISOString(), tickers: list.map(c => c.t) }));
+      JSON.stringify({ at: new Date().toISOString(), tickers: list.map(c => c.t).filter(t => !lost.includes(t)) }));
+  }
+  if (lost.length) {
+    console.error(`[refresh-single-name] FAILED: revenue lost for ${lost.join(', ')}`);
+    process.exit(1);
   }
 }
 
