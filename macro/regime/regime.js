@@ -43,8 +43,8 @@ page(async () => {
   // ---- charts ----
   const refs = [{ v: NEUTRAL_Z, label: 'Above normal' }, { v: -NEUTRAL_Z, label: 'Below normal', below: true }];
   await charts('charts', [
-    { title: 'Growth against its ten-year norm', unit: 'Standard deviations, 3-month average, capped at 3', f: F.num(2), refs, series: [{ name: 'Growth', data: S('g') }], src: 'Siberforge, from payrolls, industrial production and real retail sales' },
-    { title: 'Core inflation against its ten-year norm', unit: 'Standard deviations, 3-month average, capped at 3', f: F.num(2), refs, series: [{ name: 'Core inflation', data: S('i'), c: 2 }], src: 'Siberforge, from core CPI' },
+    { title: 'Growth against its ten-year norm', unit: 'Standard deviations, 3-month average, capped at 3', f: F.num(2), refs, series: [{ name: 'Growth', data: S('g') }], src: 'Siberforge, from FRED data' },
+    { title: 'Core inflation against its ten-year norm', unit: 'Standard deviations, 3-month average, capped at 3', f: F.num(2), refs, series: [{ name: 'Core inflation', data: S('i'), c: 2 }], src: 'Siberforge, from FRED data' },
   ], { title: 'Where the economy is', range: '10Y' });
   el('charts').querySelector('.dk-grid').insertAdjacentHTML('afterbegin', quadrantPanel(map, call));
 

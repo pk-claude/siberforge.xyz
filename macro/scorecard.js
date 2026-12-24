@@ -28,10 +28,11 @@ export function scoreRows(S, data, hist) {
   return [rows[0], growth, ...rows.slice(1), cond, pol].filter(Boolean);
 }
 
-export function scorecard(host, rows) {
+// `short` leaves out the heading, the year-ago figure and the last column.
+export function scorecard(host, rows, { short = false } = {}) {
   const h = typeof host === 'string' ? el(host) : host;
-  h.innerHTML = `<div class="dk-bar"><h2>Scorecard</h2><span class="dk-bar-note">Scores rank each area against its own last 20 years; higher means more risk</span></div>
-    <div class="dk-panel dk-scroll"><table class="dk-table dk-table--wide dk-scorecard" style="margin-top:10px"><thead><tr><th scope="col"><span class="sr-only">Area</span></th><th scope="col">Today</th><th scope="col">Reading</th><th scope="col">3 months ago</th><th scope="col">Year ago</th><th scope="col">10 years</th><th scope="col"><span class="dk-ends"><span>less risk</span><span>more risk</span></span></th><th scope="col">Highest-ranked input</th></tr></thead><tbody>${rows.map(r => `<tr><th scope="row"><a href="${r.href}">${r.name}</a><span class="dk-sub">${r.sub}</span></th>
-      <td class="dk-now">${r.now}</td><td>${r.word}</td><td class="dk-old">${r.m3}</td><td class="dk-old">${r.m12}</td><td>${spark(r.series, 10)}</td>
-      <td title="${esc(`${ordinal(Math.round(r.pos))} percentile of its own history`)}"><span class="dk-gauge"><u style="left:50%"></u><i style="left:${r.pos.toFixed(0)}%"></i></span></td><td>${r.why}</td></tr>`).join('')}</tbody></table></div>`;
+  h.innerHTML = `${short ? '' : `<div class="dk-bar"><h2>Scorecard</h2><span class="dk-bar-note">Scores rank each area against its own last 20 years; higher means more risk</span></div>`}
+    <div class="dk-panel dk-scroll"><table class="dk-table dk-table--wide dk-scorecard" style="margin-top:10px"><thead><tr><th scope="col"><span class="sr-only">Area</span></th><th scope="col">Today</th><th scope="col">Reading</th><th scope="col">3 months ago</th>${short ? '' : '<th scope="col">Year ago</th>'}<th scope="col">10 years</th><th scope="col"><span class="dk-ends"><span>less</span><span>risk</span><span>more</span></span></th>${short ? '' : '<th scope="col">Highest-ranked input</th>'}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row"><a href="${r.href}">${r.name}</a><span class="dk-sub">${r.sub}</span></th>
+      <td class="dk-now">${r.now}</td><td>${r.word}</td><td class="dk-old">${r.m3}</td>${short ? '' : `<td class="dk-old">${r.m12}</td>`}<td>${spark(r.series, 10)}</td>
+      <td title="${esc(`${ordinal(Math.round(r.pos))} percentile of its own history`)}"><span class="dk-gauge"><u style="left:50%"></u><i style="left:${r.pos.toFixed(0)}%"></i></span></td>${short ? '' : `<td>${r.why}</td>`}</tr>`).join('')}</tbody></table></div>`;
 }
