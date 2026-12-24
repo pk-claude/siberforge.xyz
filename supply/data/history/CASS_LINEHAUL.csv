@@ -1,4 +1,4 @@
-# Cass Truckload Linehaul Index  source=scrape:cass  generated=2026-12-21T13:55:24.614Z
+# Cass truckload linehaul rates  source=scrape:cass  generated=2026-12-24T03:08:03.528Z
 date,value
 2005-01-01,100
 2005-02-01,100.52

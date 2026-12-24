@@ -1,4 +1,4 @@
-# Dallas Fed Mfg Delivery Time  source=fred  generated=2026-12-21T13:55:21.944Z
+# Delivery times, Texas factories  source=fred  generated=2026-12-24T03:08:05.482Z
 date,value
 2010-01-01,-2.4
 2010-02-01,3.9

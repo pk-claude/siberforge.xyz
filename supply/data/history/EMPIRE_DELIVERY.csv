@@ -1,4 +1,4 @@
-# Empire State Mfg Delivery Time  source=fred  generated=2026-12-21T13:55:21.944Z
+# Delivery times, New York factories  source=fred  generated=2026-12-24T03:08:05.481Z
 date,value
 2010-01-01,6.7
 2010-02-01,-6.9
