@@ -14,6 +14,7 @@ scheduled GitHub Actions that snapshot data into the repo.
 | Regional | `/regional/` | Geography, regional inflation, affordability, new vs existing homes, channel mix, climate, demographics, migration |
 | Supply Chain | `/supply/` | Overview, all indicators, trucking and rail, warehousing, last mile, trade and ports, industrial property, downloads |
 | Research | `/research/` | Dated notes: 37 single-name deep dives (`/research/<ticker>/`), Plug Power (`/research/plug/`), AI beneficiaries (`/research/ai/`) |
+| Newsletter | `/weekly/` | Siberforge Weekly: sign-up, archive, web edition of every issue. How it runs: `docs/weekly/` |
 | Briefings | `/briefings/` | Talk companions, slide by slide |
 | Tools & Data | `/tools/` | Pair explorer, compare, correlations, regime backtest, ticker lookup, data catalog, A-Z |
 
@@ -30,7 +31,7 @@ lib/                      shared: layout (chrome), nav-config, tokens, desk.js +
 docs/chart-style.md       page and chart rules
 macro/ markets/ regional/ supply/ research/ tools/    one folder per section
 data/fred/                FRED snapshot (generated; do not hand-edit)
-api/                      Vercel functions: fred, stocks, releases, bls, eia, edgar (+ _guard)
+api/                      Vercel functions: fred, stocks, releases, bls, eia, edgar, weekly (+ _guard)
 scripts/                  refresh/snapshot pipelines, audits, tests
 ```
 

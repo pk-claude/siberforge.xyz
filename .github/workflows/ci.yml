@@ -30,7 +30,7 @@ jobs:
         run: |
           set -e
           fail=0
-          files=$(find api lib macro markets regional research supply tools scripts \( -name '*.js' -o -name '*.mjs' \) | grep -v node_modules)
+          files=$(find api lib macro markets regional research supply tools weekly scripts \( -name '*.js' -o -name '*.mjs' \) | grep -v node_modules)
           for f in $files; do
             if ! node --check "$f" 2>/tmp/err; then
               echo "::error file=$f::$(head -3 /tmp/err | tr '\n' ' ')"

@@ -22,7 +22,9 @@ const sandbox = { window: {} };
 new Function('window', src)(sandbox.window);
 const NAV = sandbox.window.SIBERFORGE_NAV;
 
-const hrefs = ['/'].concat(NAV.index().map((v) => v.href));
+// Newsletter issues are not in the navigation: weekly/issues.json lists them.
+const issues = JSON.parse(readFileSync(join(ROOT, 'weekly/issues.json'), 'utf8')).map((i) => `/weekly/${i.date}/`);
+const hrefs = ['/'].concat(NAV.index().map((v) => v.href), issues);
 const unique = [...new Set(hrefs)].sort();
 
 const xml =

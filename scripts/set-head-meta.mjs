@@ -18,6 +18,7 @@ const ORIGIN = 'https://www.siberforge.xyz';
 const OG_IMAGE = ORIGIN + '/share/macro.png';
 
 export const PAGES = {
+  'weekly/index.html':           ['Newsletter', '/weekly/', 'The US economy in five minutes, every Monday: last week, eight numbers with small charts, housing and home improvement, one deeper look, and what is due.'],
   'macro/index.html':            ['Cycle summary', '/macro/', 'Where the US economy stands in the cycle: growth against inflation, six scores with their history, recession odds, and what would change the call.'],
   'macro/this-week/index.html':  ['This week', '/macro/this-week/', 'What was released, what moved most against its own history, the week in markets, and what is due next.'],
   'macro/indicators/index.html': ['All indicators', '/macro/indicators/', 'Every US indicator on the site in one table: latest, prior, year ago, place in its five-year range, and the next release date.'],
