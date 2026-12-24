@@ -70,7 +70,6 @@ picker), `research:plug`, `research:ai`.
 | `data-page-hub`         | no       | `"true"` appends an auto-generated list of every view in the section |
 | `data-page-status[-text]` | no     | Status dot and label |
 | `data-page-download`    | no       | `"true"` renders the Download data button |
-| `data-view`             | no       | Supply-chain render mode only (`overview`/`category`/…). **Not** a nav attribute |
 
 \* one of `data-page` or `data-page-parent`.
 

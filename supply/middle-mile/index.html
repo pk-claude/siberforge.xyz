@@ -1,35 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Siberforge &mdash; Middle Mile</title>
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/supply/styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Siberforge &mdash; Trucking and rail</title>
+<meta name="description" content="US freight: truckload rates, shipments, trucking prices, diesel, rail traffic, trucking jobs and truck sales." />
+<link rel="canonical" href="https://www.siberforge.xyz/supply/middle-mile/" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Siberforge" />
+<meta property="og:title" content="Siberforge — Trucking and rail" />
+<meta property="og:description" content="US freight: truckload rates, shipments, trucking prices, diesel, rail traffic, trucking jobs and truck sales." />
+<meta property="og:url" content="https://www.siberforge.xyz/supply/middle-mile/" />
+<meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/lib/page.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
-<script src="/lib/freshness.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-view="category" data-category="middle-mile" data-section="supply" data-page="supply-middle" data-page-sub="Middle Mile" data-page-status-text="Ready">
-<h1 class="sr-only">Middle Mile</h1>
-  <div id="calendar-strip-host"></div>
-  <div id="watch-band-host"></div>
-  <div class="section-head">
-    <h2>Middle Mile · Long-Haul Freight</h2>
-    <div class="sub">Diesel · Cass · ATA · DAT · rail · employment · PPI</div>
-  </div>
-  <div class="dense-grid" id="dense-grid"></div>
-  <details class="sf-method-block" id="method">
-  <summary>Methodology &amp; sources</summary>
-  <p>Each tile shows the latest print, its change versus a month and a year earlier, and where it sits against its own 10-year history (the percentile is derived from a z-score against the 10-year mean). The Supply Chain Pressure composite averages the standardized readings of its component series; above average means more pressure (higher costs, tighter capacity).</p>
-  <p>Sources: FRED (BLS, Census, Federal Reserve), EIA, NY Fed GSCPI, Drewry, Freightos, Baltic Exchange and other public feeds, refreshed weekly by a scheduled pipeline. Each series carries its own last-observation date; the header shows when the pipeline last ran, and a banner appears if any source failed. Full histories are on the <a href="/supply/data.html">downloads page</a>.</p>
+<body data-section="supply" data-page="supply-middle">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">Trucking and rail</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="kpis"></section>
+<section id="charts"></section>
+<section id="table"></section>
+<section id="stocks"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p><b>Cass.</b> Cass processes freight bills for large US shippers. Shipments counts the bills across all modes, freight bills adds up what they cost, and the truckload index tracks the price per mile before fuel and extra charges. None is adjusted for seasons, so they are read against a year earlier.</p>
+  <p><b>Prices.</b> Producer price indexes from the BLS measure what the sellers of a service or product are paid. Recent months are revised.</p>
+  <p><b>Diesel.</b> The Energy Information Administration surveys pump prices every Monday.</p>
+  <p><b>Tonnage and rail.</b> These come from the Bureau of Transportation Statistics about two months late.</p>
+  <p><b>Freshness.</b> Series on FRED are refreshed twice each weekday. The others (Cass, the New York Fed index, ports, canals, electricity, ship fuel and dividends) come from a separate refresh every Tuesday and Friday.</p>
+  <p><b>Limits.</b> History shows today&rsquo;s revised figures. Every series can be downloaded from <a href="/supply/data.html">downloads</a>. More on <a href="/about/">sources and method</a>.</p>
 </details>
+</main>
 <script type="module" src="/supply/dashboard.js"></script>
 </body>
 </html>

@@ -1,522 +1,195 @@
-// Supply Chain Dashboard — client controller (v2).
-// Reads snapshot.json, manifest.json, insights.json, calendar.json. Renders:
-//   - overview: composite, calendar strip, watch band, environment summary, 4 quadrants
-//   - category page: calendar strip, watch band, dense grid
-//   - industrial-re: calendar strip, watch band, dense grid (incl. ticker tiles)
-//   - data: download zone
-//   - metric: drill-down chart
-//   - insights: full insights page
+// The supply-chain pages. <body data-page> picks one: the overview, a topic
+// (trucking and rail, warehousing, last mile, trade and ports, industrial
+// property), or the table of all indicators. Every sentence is computed.
+import { page, lede, kpis, table, fullTable, releases, charts, quotes } from '/lib/desk.js';
+import { METRICS, F, reading, period, avg, lvl, yoyM, yoyQ } from '/lib/metrics.js';
+import { el, last, at, addDays, prices, combine } from '/lib/sf-kit.js';
+import { supply, TOPICS } from '/supply/metrics.js';
 
-import { INDICATORS, INDICATORS_BY_ID, INDICATORS_BY_CATEGORY, CATEGORIES } from '/supply/indicators.js';
-import { TICKER_INFO } from '/supply/ticker-info.js';
-import { loadV2, getInsights, getCalendar, renderCalendarStrip, renderWatchBand, renderEnvironmentSummary, renderInsightsPage } from '/supply/insights.js';
-
-const NS = 'http://www.w3.org/2000/svg';
-function svg(tag, attrs = {}) {
-  const el = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
-  return el;
+const pct = F.pct(1), usd = F.usd(2), k = F.k;
+// Thousands of people, in words: 1,474 is "1.47 million".
+const people = v => (v >= 1000 ? `${(v / 1000).toFixed(2)} million` : `${Math.round(v)},000`);
+const up = (v, f = pct) => `${v >= 0 ? 'up' : 'down'} ${f(Math.abs(v))}`;
+const more = (v, f = pct) => `${f(Math.abs(v))} ${v >= 0 ? 'more' : 'less'}`;
+// One of three phrases: above the band, inside it, below it.
+const say = (v, band, [hi, mid, lo]) => (v > band ? hi : v < -band ? lo : mid);
+const growth = r => (r.last.value / r.yearAgo.value - 1) * 100;
+const ago = (r, months) => at(r.series, addDays(r.last.date, -Math.round(months * 30.4))).value;
+// ", the lowest since May 2022", when that is more than a year back.
+function since(r, dir) {
+  const a = r.series, v = r.last.value; let i = a.length - 2;
+  while (i >= 0 && (dir < 0 ? a[i].value > v : a[i].value < v)) i--;
+  return i >= 0 && a.length - i > 13 ? `, the ${dir < 0 ? 'lowest' : 'highest'} since ${period(r.metric.freq, a[i].date)}` : '';
 }
+const yoyChart = (title, series, x = {}) => ({ title, unit: '% change from a year ago', f: pct, suf: '%', series, ...x });
+const mt = v => v.map(o => ({ date: o.date, value: o.value / 1e6 }));
 
-let SNAPSHOT = null;
-let MANIFEST = null;
+const PAGES = {
+  'supply-overview': {
+    ids: Object.values(TOPICS).flatMap(t => t[2]), more: ['CPIAUCSL'],
+    rel: ['GSCPI', 'Cass', 'Diesel', 'Trade', 'PPI', 'Inventories'],
+    kpi: ['gscpi', 'linehaul', 'cassShip', 'diesel', 'invSales', 'imports'],
+    text(d, R) {
+      const rate = R('linehaul'), vol = last(yoyM(avg(d.CASS_SHIPMENTS, 3))).value, bill = R('cassSpend').last.value, dz = R('diesel'), inv = R('invSales'), g = R('gscpi'), v = rate.last.value, peak = g.series.reduce((a, o) => (o.value > a.value ? o : a));
+      const cost = v > 5 ? 'costs much more than' : say(v, 1.5, ['costs more than', 'costs about the same as', 'costs less than']);
+      return {
+        lede: `Moving goods ${cost} a year ago, ${v > 1.5 && vol < -1.5 ? 'even though' : 'and'} freight volumes are ${say(vol, 1.5, ['growing', 'flat', 'shrinking'])}.`,
+        body: `Truckload rates are <b>${up(v)}</b> from a year ago before fuel. Shippers&rsquo; total freight bill, which also reflects fuel and volume, is <b>${up(bill)}</b>. Diesel costs <b>${usd(dz.last.value)}</b> a gallon, against ${usd(dz.yearAgo.value)} a year ago and ${usd(ago(dz, 1))} a month ago. Businesses hold <b>${F.num(2)(inv.last.value)} months</b> of sales in stock, against ${F.num(2)(inv.yearAgo.value)} a year ago. The New York Fed&rsquo;s supply pressure index is <b>${F.num(2)(g.last.value)}</b>, where 0 is average; the peak was ${F.num(2)(peak.value)} in ${period('M', peak.date)}.`,
+      };
+    },
+    charts: d => [
+      { title: 'Supply pressure index', unit: 'Standard deviations from the average since 1998', f: F.num(2), refs: [{ v: 0, label: 'Average' }], trim: false, series: [{ name: 'Pressure', data: d.GSCPI }], note: 'Combines shipping costs with factory delivery times, backlogs and stocks in seven economies.', src: 'New York Fed' },
+      yoyChart('Freight rates and volumes', [{ name: 'Truckload rates, before fuel', data: yoyM(d.CASS_LINEHAUL) }, { name: 'Shipments, all modes', data: yoyM(d.CASS_SHIPMENTS), c: 2 }], { trim: false, src: 'Cass Information Systems' }),
+      { title: 'Fuel at the pump', unit: 'Dollars a gallon, US average', f: usd, pre: '$', series: [{ name: 'Diesel', data: d.GASDESW }, { name: 'Gasoline', data: d.GASREGW, c: 2 }], src: 'EIA' },
+      { title: 'Inventories to sales', unit: 'Months of sales held in stock, all businesses', f: F.num(2), series: [{ name: 'Months', data: d.ISRATIO }], src: 'Census Bureau' },
+      { title: 'Container imports', unit: 'Million metric tons a month, 3-month average, estimated from ship tracking', f: F.num(1, 'M'), suf: 'M', trim: false, series: [{ name: 'Los Angeles and Long Beach', data: mt(avg(d.PORT_LA_TEU, 3)) }, { name: 'New York and New Jersey', data: mt(avg(d.PORT_NYNJ_TEU, 3)), c: 2 }], src: 'IMF PortWatch' },
+      yoyChart('Warehouse pay and inflation', [{ name: 'Hourly pay', data: yoyM(d.CES4300000008) }, { name: 'CPI inflation', data: yoyM(d.CPIAUCSL), c: 'ref' }], { note: 'Pay in transportation and warehousing, excluding managers.', src: 'BLS' }),
+    ],
+  },
 
-async function loadData() {
-  const base = pathPrefix();
-  const [s, m] = await Promise.all([
-    fetch(`${base}data/snapshot.json`).then(r => r.json()).catch(() => null),
-    fetch(`${base}data/manifest.json`).then(r => r.json()).catch(() => null),
-  ]);
-  SNAPSHOT = s; MANIFEST = m;
-}
+  'supply-middle': {
+    topic: 'truck', more: ['PCU484110484110'], rel: ['Cass', 'Diesel', 'PPI', 'Employment'], kpi: ['linehaul', 'truckPpi', 'cassShip', 'diesel', 'truckJobs', 'bigTrucks'],
+    text(d, R) {
+      const r = R('linehaul'), v = r.last.value, ship = R('cassShip').last.value, vol = last(yoyM(avg(d.CASS_SHIPMENTS, 3))).value, rail = R('railBox'), dz = R('diesel'), jobs = R('truckJobs'), big = R('bigTrucks');
+      return {
+        lede: `Truckload rates are ${v > 8 ? 'rising fast' : say(v, 1.5, ['rising', 'flat', 'falling'])}, and there is ${say(vol, 1.5, ['more', 'about as much', 'less'])} freight to move${Math.abs(vol) > 1.5 ? ' than a year ago' : ' as a year ago'}.`,
+        body: `Per mile and before fuel, rates are <b>${up(v)}</b> from a year ago${since(r, 1).replace('highest', 'fastest rise')}. Shipments are <b>${up(ship)}</b>, and rail containers and trailers were ${up(rail.last.value)} in the three months to ${period('M', rail.last.date)}. Diesel costs <b>${usd(dz.last.value)}</b> a gallon, ${more(growth(dz))} than a year ago. Trucking companies employ <b>${people(jobs.last.value)}</b> people, ${up(jobs.last.value - jobs.yearAgo.value, people)} in a year. Heavy trucks are selling at a yearly rate of ${people(big.last.value)}, against ${people(big.yearAgo.value)} a year ago.`,
+      };
+    },
+    charts: d => [
+      yoyChart('Freight rates and volumes', [{ name: 'Truckload rates, before fuel', data: yoyM(d.CASS_LINEHAUL) }, { name: 'Shipments, all modes', data: yoyM(d.CASS_SHIPMENTS), c: 2 }], { trim: false, src: 'Cass Information Systems' }),
+      yoyChart('Trucking prices', [{ name: 'Long haul', data: yoyM(d.PCU484121484121) }, { name: 'Local', data: yoyM(d.PCU484110484110), c: 2 }], { note: 'Producer price indexes: what trucking companies are paid.', src: 'BLS' }),
+      { title: 'Diesel', unit: 'Dollars a gallon at the pump, US average', f: usd, pre: '$', series: [{ name: 'Diesel', data: d.GASDESW }], src: 'EIA' },
+      yoyChart('Rail traffic', [{ name: 'Containers and trailers', data: yoyM(avg(d.RAILFRTINTERMODAL, 3)) }, { name: 'Carloads', data: yoyM(avg(d.RAILFRTCARLOADS, 3)), c: 2 }], { unit: '% change from a year ago, 3-month average', src: 'Bureau of Transportation Statistics' }),
+      { title: 'Trucking jobs', unit: 'Thousands', f: k, suf: 'K', series: [{ name: 'Jobs', data: d.CES4348400001 }], src: 'BLS' },
+      { title: 'Heavy truck sales', unit: 'Thousands, annual rate, 3-month average', f: k, suf: 'K', series: [{ name: 'Trucks', data: lvl(avg(d.HTRUCKSSAAR, 3), 1000) }], src: 'BEA' },
+    ],
+    stocks: ['Carriers', [['ODFL', 'Old Dominion'], ['XPO', 'XPO'], ['SAIA', 'Saia'], ['JBHT', 'J.B. Hunt'], ['KNX', 'Knight-Swift'], ['LSTR', 'Landstar'], ['UNP', 'Union Pacific'], ['CSX', 'CSX'], ['NSC', 'Norfolk Southern']]],
+  },
 
-function pathPrefix() {
-  const p = window.location.pathname;
-  if (p.includes('/supply/dc/'))            return '../';
-  if (p.includes('/supply/middle-mile/'))   return '../';
-  if (p.includes('/supply/last-mile/'))     return '../';
-  if (p.includes('/supply/international/')) return '../';
-  if (p.includes('/supply/insights/'))      return '../';
-  return './';
-}
+  'supply-dc': {
+    topic: 'wh', more: ['CPIAUCSL'], rel: ['Inventories', 'PPI', 'Employment', 'JOLTS'], kpi: ['invSales', 'whPrices', 'whPay', 'boxes', 'power', 'whJobs'],
+    text(d, R) {
+      const stock = last(yoyM(combine(combine(d.RETAILIMSA, d.WHLSLRIMSA, (a, b) => a + b), d.MNFCTRIMSA, (a, b) => a + b))).value, inv = R('invSales'), gap = inv.last.value - inv.yearAgo.value, wp = R('whPrices').last.value, wage = R('whWage'), pay = R('whPay').last.value, cpi = last(yoyM(d.CPIAUCSL)).value, box = R('boxes').last.value, pal = R('pallets').last.value, power = R('power'), jobs = R('whJobs'), dj = jobs.last.value - jobs.yearAgo.value;
+      return {
+        lede: `Businesses hold ${say(gap, 0.03, ['more stock', 'about as much stock', 'less stock'])} for each dollar of sales ${Math.abs(gap) > 0.03 ? 'than' : 'as'} a year ago, and warehousing costs ${Math.abs(wp) < 0.5 ? 'about the same' : more(wp)}.`,
+        body: `Stocks cover <b>${F.num(2)(inv.last.value)} months</b> of sales, against ${F.num(2)(inv.yearAgo.value)} a year ago. ${stock > 0 && gap < 0 ? `Inventories are up ${pct(stock)}, but sales have grown faster. ` : ''}Hourly pay in transportation and warehousing is <b>${usd(wage.last.value)}</b>, ${up(pay)}, ${say(pay - cpi, 0.3, ['faster than', 'in line with', 'slower than'])} inflation at ${pct(cpi)}. Paper boxes cost <b>${more(box)}</b> than a year ago and pallets ${more(pal)}. Industrial electricity is ${up(growth(power))}. Warehouses employ <b>${people(jobs.last.value)}</b> people, ${Math.abs(dj) < 10 ? 'about the same as a year ago' : `${up(dj, people)} in a year`}.`,
+      };
+    },
+    charts: d => [
+      { title: 'Inventories to sales', unit: 'Months of sales held in stock, all businesses', f: F.num(2), series: [{ name: 'Months', data: d.ISRATIO }], note: 'A rising line means goods are piling up faster than they sell.', src: 'Census Bureau' },
+      yoyChart('Inventories by type of business', [{ name: 'Retailers', data: yoyM(d.RETAILIMSA) }, { name: 'Wholesalers', data: yoyM(d.WHLSLRIMSA), c: 2 }, { name: 'Manufacturers', data: yoyM(d.MNFCTRIMSA), c: 3 }], { src: 'Census Bureau' }),
+      yoyChart('Warehousing prices', [{ name: 'Warehousing and storage', data: yoyM(d.PCU493493.filter(o => o.date >= '2006-12-01')) }], { note: 'Producer price index: what warehouse operators charge.', src: 'BLS' }),
+      yoyChart('Pay and inflation', [{ name: 'Hourly pay', data: yoyM(d.CES4300000008) }, { name: 'CPI inflation', data: yoyM(d.CPIAUCSL), c: 'ref' }], { note: 'Pay in transportation and warehousing, excluding managers.', src: 'BLS' }),
+      yoyChart('Boxes and pallets', [{ name: 'Paper boxes', data: yoyM(d.WPU091503) }, { name: 'Wood pallets', data: yoyM(d.WPU0841), c: 2 }], { src: 'BLS' }),
+      { title: 'Warehouse jobs', unit: 'Thousands', f: k, suf: 'K', series: [{ name: 'Jobs', data: d.CES4349300001 }], src: 'BLS' },
+    ],
+    stocks: ['Warehouse operators and equipment', [['GXO', 'GXO Logistics'], ['LINE', 'Lineage, cold storage'], ['COLD', 'Americold, cold storage'], ['SYM', 'Symbotic, automation'], ['HY', 'Hyster-Yale, lift trucks']]],
+  },
 
-// ============================ Formatters ============================
-function fmt(v, decimals = 1, unit = '') {
-  if (!Number.isFinite(v)) return '—';
-  const abs = Math.abs(v);
-  let s;
-  if (unit === 'k') {
-    s = v.toLocaleString(undefined, { maximumFractionDigits: 1 }) + 'k';
-  } else if (unit === '$M' || unit === 'mm_usd' || unit === '$M SAAR') {
-    s = '$' + (v / 1000).toLocaleString(undefined, { maximumFractionDigits: 1 }) + 'B';
-  } else if (unit === 'TEU') {
-    s = (v / 1000).toLocaleString(undefined, { maximumFractionDigits: 0 }) + 'k TEU';
-  } else if (unit === '$') {
-    s = '$' + v.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-  } else if (abs >= 1_000_000) {
-    s = (v / 1_000_000).toLocaleString(undefined, { maximumFractionDigits: 2 }) + 'M';
-  } else {
-    s = v.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  'supply-last': {
+    topic: 'last', more: ['CES4349300001', 'RRSFS', 'GASDESW'], rel: ['E-commerce', 'PPI', 'Employment', 'Gasoline'], kpi: ['ecomShare', 'ecomGrow', 'parcel', 'localPpi', 'courier', 'gasoline'],
+    text(d, R) {
+      const g = R('ecomGrow'), s = R('ecomShare'), p = R('parcel'), l = R('localPpi').last.value, c = R('courier'), dc = c.last.value - c.yearAgo.value, gas = R('gasoline');
+      return {
+        lede: `Online sales are ${up(g.last.value)} from a year ago, and parcel delivery prices are ${up(p.last.value)}.`,
+        body: `E-commerce took <b>${pct(s.last.value)}</b> of retail sales in ${period('Q', s.last.date)}, against ${pct(s.yearAgo.value)} a year earlier. Local trucking prices are <b>${up(l)}</b>. Courier companies employ <b>${people(c.last.value)}</b> people, ${up(dc, people)} in a year. Gasoline costs <b>${usd(gas.last.value)}</b> a gallon, ${more(growth(gas))} than a year ago.`,
+      };
+    },
+    charts: d => [
+      { title: 'E-commerce share', unit: '% of retail sales', f: pct, suf: '%', trim: false, series: [{ name: 'Online', data: d.ECOMPCTSA }], src: 'Census Bureau' },
+      yoyChart('E-commerce sales', [{ name: 'Online sales', data: yoyQ(d.ECOMSA) }], { note: 'Before inflation.', src: 'Census Bureau' }),
+      yoyChart('Delivery prices', [{ name: 'Parcel and courier', data: yoyM(d.PCU492492) }, { name: 'Local trucking', data: yoyM(d.PCU484110484110), c: 2 }], { note: 'Producer price indexes: what carriers are paid.', src: 'BLS' }),
+      { title: 'Courier and warehouse jobs', unit: 'Thousands', f: k, suf: 'K', trim: false, series: [{ name: 'Couriers', data: d.CES4349200001 }, { name: 'Warehouses', data: d.CES4349300001, c: 2 }], src: 'BLS' },
+      { title: 'Fuel at the pump', unit: 'Dollars a gallon, US average', f: usd, pre: '$', series: [{ name: 'Diesel', data: d.GASDESW }, { name: 'Gasoline', data: d.GASREGW, c: 2 }], src: 'EIA' },
+      yoyChart('Real retail sales', [{ name: 'Retail sales', data: yoyM(d.RRSFS) }], { unit: '% change from a year ago, after inflation', note: 'A guide to how many goods there are to deliver.', src: 'St. Louis Fed' }),
+    ],
+    stocks: ['Carriers and retailers', [['UPS', 'UPS'], ['FDX', 'FedEx'], ['AMZN', 'Amazon'], ['WMT', 'Walmart'], ['TGT', 'Target'], ['HD', 'Home Depot'], ['LOW', 'Lowe\u2019s']]],
+  },
+
+  'supply-international': {
+    topic: 'trade', rel: ['GSCPI', 'Trade', 'Ports'], kpi: ['gscpi', 'imports', 'portLA', 'suez', 'panama', 'mexTrucks'],
+    text(d, R) {
+      const g = R('gscpi'), v = g.last.value, m3 = v - ago(g, 3), im = R('imports'), ex = R('exports'), la = R('portLA'), sz = R('suez'), pa = R('panama'), s23 = sz.series.filter(o => o.date.startsWith('2023')), base = s23.reduce((a, o) => a + o.value, 0) / s23.length;
+      return {
+        lede: `Global supply chains are under ${v > 1.5 ? 'heavy strain' : say(v, 0.5, ['more strain than usual', 'about the usual strain', 'less strain than usual'])}, ${say(m3, 0.15, ['and the pressure is rising', 'little changed in three months', v > 0.5 ? 'though the pressure is easing' : 'and the pressure is easing'])}.`,
+        body: `The New York Fed&rsquo;s index is <b>${F.num(2)(v)}</b>, against ${F.num(2)(ago(g, 3))} three months earlier; 0 is average. The US imported <b>${F.bn(1)(im.last.value)}</b> of goods in ${period('M', im.last.date)}, ${more(growth(im))} than a year earlier, and exported ${F.bn(1)(ex.last.value)}, ${more(growth(ex))}. Container imports through Los Angeles and Long Beach, by weight, were <b>${up(growth(la))}</b> in the three months to ${period('M', la.last.date)}. The Suez Canal carried <b>${F.comma(0)(sz.last.value)}</b> ships in ${period('M', sz.last.date)}, ${more((sz.last.value / base - 1) * 100, F.pct(0))} than the 2023 average, before ships began avoiding the Red Sea. The Panama Canal carried ${F.comma(0)(pa.last.value)}, ${more(growth(pa), F.pct(0))} than a year earlier.`,
+      };
+    },
+    charts: d => [
+      { title: 'Supply pressure index', unit: 'Standard deviations from the average since 1998', f: F.num(2), refs: [{ v: 0, label: 'Average' }], trim: false, series: [{ name: 'Pressure', data: d.GSCPI }], note: 'Combines shipping costs with factory delivery times, backlogs and stocks in seven economies.', src: 'New York Fed' },
+      { title: 'Goods trade', unit: 'Billions of dollars a month', f: F.bn(0), pre: '$', suf: 'B', series: [{ name: 'Imports', data: lvl(d.BOPGIMP, 1e-3) }, { name: 'Exports', data: lvl(d.BOPGEXP, 1e-3), c: 2 }], src: 'BEA, Census Bureau' },
+      { title: 'Container imports', unit: 'Million metric tons a month, 3-month average, estimated from ship tracking', f: F.num(1, 'M'), suf: 'M', trim: false, series: [{ name: 'Los Angeles and Long Beach', data: mt(avg(d.PORT_LA_TEU, 3)) }, { name: 'New York and New Jersey', data: mt(avg(d.PORT_NYNJ_TEU, 3)), c: 2 }], src: 'IMF PortWatch' },
+      { title: 'Canal traffic', unit: 'Ships a month', f: F.comma(0), dec: 0, series: [{ name: 'Suez', data: d.SUEZ_TRANSITS }, { name: 'Panama', data: d.PANAMA_TRANSITS, c: 2 }], src: 'IMF PortWatch' },
+      { title: 'Trucks entering from Mexico', unit: 'Thousands a month, 3-month average', f: k, suf: 'K', series: [{ name: 'Trucks', data: avg(d.BORDER_MX_TRUCKS, 3) }], src: 'Bureau of Transportation Statistics' },
+      { title: 'Delivery delays', unit: '% of factories seeing slower deliveries minus % seeing faster, 3-month average', f: F.num(1), refs: [{ v: 0, label: 'No change' }], trim: false, series: [{ name: 'Delays', data: METRICS.delivery.build(d) }], note: 'Average of the New York, Philadelphia and Texas factory surveys.', src: 'New York, Philadelphia and Dallas Feds' },
+    ],
+    stocks: ['Shipping and forwarding', [['MATX', 'Matson, Pacific shipping'], ['ZIM', 'ZIM, container shipping'], ['DAC', 'Danaos, container ships'], ['EXPD', 'Expeditors, forwarding'], ['CHRW', 'C.H. Robinson, brokerage']]],
+  },
+
+  'supply-industrial': {
+    topic: 'prop', rel: ['Construction', 'Ind. Production', 'CC Delinquency'], kpi: ['crePrices', 'creLate', 'reitYield', 'y10', 'factories', 'capUse'],
+    text(d, R) {
+      const p = R('crePrices'), late = R('creLate'), f = R('factories'), peak = f.series.reduce((a, o) => (o.value > a.value ? o : a)), y = R('reitYield'), gap = R('reitGap'), cap = R('capUse'), fg = growth(f);
+      return {
+        lede: `Commercial property prices are ${say(p.last.value, 1.5, ['rising', 'flat', 'falling'])}, ${say(fg, 3, ['and factory building is growing', 'and factory building is flat', p.last.value > 1.5 ? 'but factory building keeps shrinking' : 'and factory building is shrinking'])}.`,
+        body: `Prices were <b>${up(p.last.value)}</b> from a year earlier in ${period('Q', p.last.date)}. Banks report <b>${F.pct(2)(late.last.value)}</b> of commercial property loans late, against ${F.pct(2)(late.yearAgo.value)} a year earlier. Factory construction runs at <b>${F.bn(0)(f.last.value)}</b> a year, ${up(fg)} from a year ago and ${F.pct(0)(Math.abs((f.last.value / peak.value - 1) * 100))} below its ${period('M', peak.date)} peak. The big warehouse owners pay an average dividend of <b>${F.pct(2)(y.last.value)}</b>, ${F.num(2)(Math.abs(gap.last.value))} points ${gap.last.value < 0 ? 'less' : 'more'} than the 10-year Treasury.`,
+      };
+    },
+    async charts(d) {
+      const px = await prices([...STOCKS.map(s => s[0]), 'SPY'], 5), own = OWNERS.map(s => px[s] || []);
+      const basket = own.every(a => a.length) ? own.reduce((acc, a) => { const b = a[0].value, s = a.map(o => ({ date: o.date, value: o.value / b / own.length })); return acc ? combine(acc, s, (x, y) => x + y) : s; }, null) : [];
+      this.px = px;
+      return [
+        { title: 'Warehouse owners and the stock market', unit: 'Share prices, start of the range = 100', f: F.num(0), dec: 0, rebase: true, series: [{ name: 'Six industrial REITs', data: basket }, { name: 'S&amp;P 500 (SPY)', data: px.SPY || [], c: 'ref' }], empty: 'Prices did not load. Try again in a few minutes.', note: 'Prologis, Rexford, First Industrial, STAG, EastGroup and Terreno, equal amounts in each at the start.', src: 'Yahoo Finance; Siberforge calculation' },
+        { title: 'REIT dividends and the 10-year Treasury', unit: '%', f: F.pct(2), suf: '%', series: [{ name: 'REIT dividend yield', data: d.REIT_AVG_DIV_YIELD }, { name: '10-year Treasury', data: d.DGS10, c: 2 }], note: 'Average of the same six. Dividends of the past year over the price.', src: 'Yahoo Finance, Treasury' },
+        yoyChart('Commercial property prices', [{ name: 'Prices', data: d.COMREPUSQ159N }], { note: 'All property types, not only warehouses.', src: 'BIS' }),
+        { title: 'Late commercial property loans', unit: '% of bank loans 30+ days late', f: F.pct(2), suf: '%', series: [{ name: 'Late', data: d.DRCRELEXFACBS }], src: 'Federal Reserve' },
+        { title: 'Factory construction', unit: 'Billions of dollars, annual rate', f: F.bn(0), pre: '$', suf: 'B', series: [{ name: 'Factories', data: lvl(d.TLMFGCONS, 1e-3) }], src: 'Census Bureau' },
+        { title: 'Factory capacity in use', unit: '% of capacity', f: pct, suf: '%', series: [{ name: 'In use', data: d.MCUMFN }], src: 'Federal Reserve' },
+      ];
+    },
+    get stocks() { return ['Industrial, cold-storage and self-storage REITs', STOCKS]; },
+  },
+
+  'supply-insights': {
+    ids: Object.values(TOPICS).flatMap(t => t[2]),
+    // Names what is near either end of its five-year range, so the table has a
+    // starting point. The dollar wage is left out: it only ever rises.
+    text(d) {
+      const rows = this.ids.filter(id => id !== 'whWage').map(id => reading(id, d, { rangeYears: 5 })).filter(r => r && r.series.length > 24 && r.metric.page.startsWith('/supply/') && r.hi > r.lo);
+      const place = r => (r.last.value - r.lo) / (r.hi - r.lo), top = rows.filter(r => place(r) >= 0.9), low = rows.filter(r => place(r) <= 0.1);
+      const list = a => a.map(r => `<a href="#${r.metric.id}">${r.metric.name}</a> (${r.metric.f(r.last.value)})`).join(', ');
+      return {
+        lede: `${top.length} supply-chain indicators are near the top of their five-year range, and ${low.length} are near the bottom.`,
+        body: `${top.length ? `<b>Near the top:</b> ${list(top)}. ` : ''}${low.length ? `<b>Near the bottom:</b> ${list(low)}.` : ''}`,
+      };
+    },
+  },
+};
+const OWNERS = ['PLD', 'REXR', 'FR', 'STAG', 'EGP', 'TRNO'];
+const STOCKS = [['PLD', 'Prologis'], ['EGP', 'EastGroup'], ['FR', 'First Industrial'], ['STAG', 'STAG Industrial'], ['TRNO', 'Terreno'], ['REXR', 'Rexford'], ['LINE', 'Lineage, cold storage'], ['COLD', 'Americold, cold storage'], ['PSA', 'Public Storage, self-storage'], ['EXR', 'Extra Space, self-storage'], ['CUBE', 'CubeSmart, self-storage']];
+
+page(async () => {
+  const id = document.body.dataset.page, P = PAGES[id], topic = P.topic && TOPICS[P.topic], ids = P.ids || topic[2];
+  const [d, man] = await Promise.all([supply(ids, P.more), window.SF_FRED.manifest()]);
+  lede(P.text(d, i => reading(i, d)));
+  if (P.kpi) kpis('kpis', P.kpi, d);
+  if (P.rel) await releases('releases', P.rel, d);
+  if (id === 'supply-overview') {
+    const short = { truck: ['linehaul', 'truckPpi', 'cassShip', 'diesel', 'truckJobs'], wh: ['invSales', 'whPrices', 'whPay', 'boxes', 'whJobs'], last: ['ecomShare', 'ecomGrow', 'parcel', 'localPpi', 'courier'], trade: ['imports', 'exports', 'portLA', 'suez', 'mexTrucks'], prop: ['crePrices', 'creLate', 'factories', 'capUse', 'reitYield'] };
+    const boxes = [...Object.entries(short).map(([t, list]) => ({ title: TOPICS[t][0], href: TOPICS[t][1], ids: list })), { title: 'Pressure and fuel', href: '/supply/insights/', link: 'All indicators', ids: ['gscpi', 'delivery', 'gasoline', 'power', 'shipFuel'] }];
+    el('board').innerHTML = `<div class="dk-bar"><h2>Key indicators</h2><a class="dk-bar-note" href="/supply/insights/">All ${ids.length} indicators</a></div><div class="dk-grid">${boxes.map((t, i) => `<div id="t${i}"></div>`).join('')}</div>`;
+    boxes.forEach((t, i) => table('t' + i, t, d, man));
   }
-  if (unit && !['k', '$M', 'mm_usd', '$M SAAR', 'TEU', '$'].includes(unit)) {
-    s = s + ' ' + unit;
+  if (P.charts) await charts('charts', await P.charts(d));
+  if (topic) {
+    el('table').innerHTML = `<div class="dk-bar"><h2>All ${topic[0].toLowerCase()} indicators</h2><span class="dk-bar-note">Click a trend line for the full chart</span></div><div id="rows"></div>`;
+    await fullTable('rows', [['<span class="sr-only">Indicator</span>', ids]], d, man);
   }
-  return s.trim();
-}
-
-function fmtSigned(v, decimals = 1, suffix = '') {
-  if (!Number.isFinite(v)) return '—';
-  const sign = v >= 0 ? '+' : '';
-  return `${sign}${v.toFixed(decimals)}${suffix}`;
-}
-
-// ============================ Sparklines ============================
-function renderSpark(el, history, opts = {}) {
-  const w = opts.width || 160;
-  const h = opts.height || 32;
-  const stroke = opts.stroke || '#5a9cff';
-  if (!history || history.length < 2) return;
-  const ys = history.map(p => p[1]);
-  const yMin = Math.min(...ys), yMax = Math.max(...ys);
-  const yPad = (yMax - yMin) * 0.08 || 1;
-  const sx = i => 4 + i / (ys.length - 1) * (w - 8);
-  const sy = v => h - 4 - (v - (yMin - yPad)) / ((yMax + yPad) - (yMin - yPad)) * (h - 8);
-  const root = svg('svg', { viewBox: `0 0 ${w} ${h}`, class: 'spark' });
-  let d = `M ${sx(0).toFixed(1)} ${sy(ys[0]).toFixed(1)}`;
-  for (let i = 1; i < ys.length; i++) d += ` L ${sx(i).toFixed(1)} ${sy(ys[i]).toFixed(1)}`;
-  root.appendChild(svg('path', { d, fill: 'none', stroke, 'stroke-width': '1.4', 'stroke-linejoin': 'round' }));
-  root.appendChild(svg('circle', { cx: sx(ys.length - 1), cy: sy(ys[ys.length - 1]), r: 2.2, fill: stroke }));
-  el.appendChild(root);
-}
-
-// ============================ Deltas ============================
-function computeDeltas(history, freq, longTermNormYears = 10) {
-  if (!history || history.length < 2) return null;
-  const lastIdx = history.length - 1;
-  const last = history[lastIdx][1];
-  const lastDate = new Date(history[lastIdx][0]);
-  const findClosest = (targetDate) => {
-    const targetStr = targetDate.toISOString().slice(0, 10);
-    for (let i = lastIdx - 1; i >= 0; i--) if (history[i][0] <= targetStr) return history[i][1];
-    return null;
-  };
-  const m = new Date(lastDate); m.setUTCMonth(m.getUTCMonth() - 1);
-  const y = new Date(lastDate); y.setUTCFullYear(y.getUTCFullYear() - 1);
-  const lastMo = findClosest(m), lastYr = findClosest(y);
-  const cutoff = new Date(lastDate); cutoff.setUTCFullYear(cutoff.getUTCFullYear() - longTermNormYears);
-  const window = history.filter(h => new Date(h[0]) >= cutoff).map(h => h[1]);
-  const mean = window.length ? window.reduce((s, v) => s + v, 0) / window.length : null;
-  const variance = window.length > 1 ? window.reduce((s, v) => s + (v - mean) ** 2, 0) / (window.length - 1) : null;
-  const sd = variance != null ? Math.sqrt(variance) : null;
-  const z = sd ? (last - mean) / sd : null;
-  const sorted = [...window].sort((a, b) => a - b);
-  let rank = sorted.findIndex(v => v >= last);
-  if (rank < 0) rank = sorted.length - 1;
-  const pct = Math.round((rank / Math.max(1, sorted.length - 1)) * 100);
-  return {
-    last, lastDate: history[lastIdx][0],
-    vsLastMonth: (lastMo != null && lastMo !== 0) ? ((last - lastMo) / Math.abs(lastMo)) * 100 : null,
-    vsLastYear:  (lastYr != null && lastYr !== 0) ? ((last - lastYr) / Math.abs(lastYr)) * 100 : null,
-    vsLongTermMean: z, vsMeanPct: (mean != null && mean !== 0) ? ((last - mean) / Math.abs(mean)) * 100 : null, percentile: pct,
-  };
-}
-
-// ============================ Tooltip ============================
-let TOOLTIP = null;
-function ensureTooltip() {
-  if (TOOLTIP) return TOOLTIP;
-  TOOLTIP = document.createElement('div');
-  TOOLTIP.className = 'tooltip';
-  document.body.appendChild(TOOLTIP);
-  return TOOLTIP;
-}
-
-function showTooltip(target, ind, deltas) {
-  const t = ensureTooltip();
-  const insightForId = (getInsights()?.all || []).find(f => f.id === ind.id);
-  const rightNow = insightForId?.rightNow || '';
-  const tickerInfo = TICKER_INFO[ind.id];
-
-  t.innerHTML = `
-    <h3>${escape(ind.label)}</h3>
-    <div class="latest">${fmtLatest(deltas?.last, ind.decimals, ind.unit)} · ${deltas?.lastDate || '—'}</div>
-    <dl class="deltas">
-      <dt>Δ vs last month</dt><dd class="${cls(deltas?.vsLastMonth)}">${fmtSigned(deltas?.vsLastMonth, 1, '%')}</dd>
-      <dt>Δ vs last year</dt><dd class="${cls(deltas?.vsLastYear)}">${fmtSigned(deltas?.vsLastYear, 1, '%')}</dd>
-      <dt>vs ${ind.longTermNormYears || 10}y avg</dt><dd>${fmtVariancePct(deltas?.vsMeanPct)}</dd>
-      <dt>Percentile</dt><dd>${deltas?.percentile != null ? deltas.percentile + 'th' : '—'}</dd>
-    </dl>
-    ${rightNow ? `<h4>▶ Right now</h4><p class="rightnow">${escape(rightNow)}</p>` : ''}
-    ${tickerInfo ? `<h4>About ${ind.id}</h4><p>${escape(tickerInfo.name)} · ${escape(tickerInfo.sector)} · ${escape(tickerInfo.marketCap)}<br><br>${escape(tickerInfo.role)}</p>` : ''}
-    <h4>Why it matters</h4><p>${escape(ind.whyMatters || '')}</p>
-    <h4>How to read</h4><p>${escape(ind.howToRead || '')}</p>
-    <div class="source-line">Source: ${escape(ind.source)} · ${escape(ind.release || '')}</div>
-  `;
-  positionTooltip(t, target);
-  t.classList.add('show');
-}
-
-function fmtLatest(v, dec, unit) { return Number.isFinite(v) ? fmt(v, dec ?? 1, unit || '') : '—'; }
-function fmtZ(z) {
-  // Render percentile rank from a z-score (standard normal CDF). Avoids σ language.
-  if (z == null || !Number.isFinite(z)) return '—';
-  const t = 1 / (1 + 0.2316419 * Math.abs(z));
-  const d = 0.3989422804014327 * Math.exp(-z * z / 2);
-  const tail = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
-  const p = (z >= 0 ? 1 - tail : tail) * 100;
-  return p.toFixed(0) + '%';
-}
-function fmtVariancePct(p) { if (p == null || !Number.isFinite(p)) return '—'; return (p >= 0 ? '+' : '') + p.toFixed(1) + '%'; }
-function cls(v) { if (!Number.isFinite(v)) return ''; return v > 0 ? 'pos' : v < 0 ? 'neg' : ''; }
-function escape(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
-
-function hideTooltip() { if (TOOLTIP) TOOLTIP.classList.remove('show'); }
-function positionTooltip(t, target) {
-  const r = target.getBoundingClientRect();
-  const tw = 380, th = 380;
-  let x = r.right + 10, y = r.top;
-  if (x + tw > window.innerWidth - 12) x = r.left - tw - 10;
-  if (y + th > window.innerHeight - 12) y = window.innerHeight - th - 12;
-  if (y < 12) y = 12;
-  t.style.left = (x + window.scrollX) + 'px';
-  t.style.top = (y + window.scrollY) + 'px';
-}
-
-// ============================ Tile renderer ============================
-const OLD_AFTER_DAYS = { daily: 21, weekly: 35, monthly: 120, quarterly: 240, annual: 800 };
-// Indexes centered on zero have no meaningful % change: show the distance from
-// their own average instead.
-function changeText(ind, deltas) {
-  if (ind.composite && ind.composite.compute === 'yoy') return 'level';
-  if (ind.zeroBased) return `${fmtSigned(deltas?.vsLongTermMean, 1, ' sd')} vs average`;
-  return 'YoY ' + fmtSigned(deltas?.vsLastYear, 1, '%');
-}
-function renderTile(parent, ind) {
-  const data = SNAPSHOT?.series?.[ind.id];
-  const tile = document.createElement('div');
-  tile.className = 'kpi-tile' + (data && data.lastValue != null ? '' : ' dim');
-  tile.dataset.id = ind.id;
-  tile.dataset.category = ind.category;
-  const accent = CATEGORIES[ind.category]?.accent || '#5a9cff';
-
-  if (data && data.lastValue != null) {
-    const deltas = data.deltas || computeDeltas(data.history, ind.freq, ind.longTermNormYears);
-    const yoyClass = ind.zeroBased ? '' : ind.direction === 'lower_better'
-      ? (deltas?.vsLastYear < 0 ? 'pos' : deltas?.vsLastYear > 0 ? 'neg' : '')
-      : ind.direction === 'higher_better'
-      ? (deltas?.vsLastYear > 0 ? 'pos' : deltas?.vsLastYear < 0 ? 'neg' : '')
-      : '';
-    const insight = (getInsights()?.all || []).find(f => f.id === ind.id);
-    const insightDot = insight ? `<span class="kpi-insight-dot kpi-insight-${insight.class}" title="${insight.headline}"></span>` : '';
-
-    tile.innerHTML = `
-      ${insightDot}
-      <div class="kpi-label">${escape(ind.shortLabel)}</div>
-      <div class="kpi-value">${fmtLatest(data.lastValue, ind.decimals, ind.unit)}</div>
-      <div class="kpi-delta ${yoyClass}">${changeText(ind, deltas)}</div>
-    `;
-    const sparkHolder = document.createElement('div');
-    tile.appendChild(sparkHolder);
-    renderSpark(sparkHolder, data.spark || data.history, { stroke: accent });
-
-    const sourceInfo = MANIFEST?.sources?.[ind.source];
-    const sourceFailing = sourceInfo && sourceInfo.errorCount > 0 && !sourceInfo.successCount;
-    if (sourceInfo?.stale || sourceInfo?.staleDays > 14 || sourceFailing) {
-      const badge = document.createElement('div');
-      badge.className = 'stale-badge';
-      badge.textContent = sourceFailing
-        ? 'source failing'
-        : `stale ${sourceInfo.staleDays}d`;
-      tile.appendChild(badge);
-    } else if (Date.now() - Date.parse(data.lastDate) > (OLD_AFTER_DAYS[ind.freq] || 120) * 864e5) {
-      const badge = document.createElement('div');
-      badge.className = 'stale-badge'; badge.textContent = `to ${data.lastDate.slice(0, 7)}`;
-      tile.appendChild(badge);
-    }
-
-    tile.addEventListener('mouseenter', () => showTooltip(tile, ind, deltas));
-    tile.addEventListener('mouseleave', hideTooltip);
-    tile.addEventListener('click', () => {
-      window.location.href = `${pathPrefix()}metric.html?id=${encodeURIComponent(ind.id)}`;
-    });
-  } else {
-    tile.innerHTML = `
-      <div class="kpi-label">${escape(ind.shortLabel)}</div>
-      <div class="kpi-value" style="color:var(--muted-2);">—</div>
-      <div class="kpi-delta">awaiting data</div>
-    `;
+  if (id === 'supply-insights') {
+    await fullTable('table', Object.values(TOPICS).map(t => [t[0], t[2]]), d, man);
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' });
   }
-  parent.appendChild(tile);
-}
-
-// ============================ Page renderers ============================
-function renderOverview() {
-  const calendarHost = document.getElementById('calendar-strip-host');
-  if (calendarHost) renderCalendarStrip(calendarHost);
-  const watchHost = document.getElementById('watch-band-host');
-  if (watchHost) renderWatchBand(watchHost);
-  const envHost = document.getElementById('environment-summary-host');
-  if (envHost) renderEnvironmentSummary(envHost);
-
-  // Composite tile fallback (kept for backwards compatibility — replaced by env summary above if both exist)
-  const composite = document.getElementById('composite-strip');
-  if (composite && !envHost) {
-    const ind = INDICATORS_BY_ID['SCP_COMPOSITE'];
-    const data = SNAPSHOT?.series?.['SCP_COMPOSITE'];
-    if (ind && data && data.lastValue != null) {
-      const v = data.lastValue;
-      const regime = v < -1 ? 'Loose' : v < 1 ? 'Normal' : v < 2 ? 'Tight' : 'Severe';
-      composite.innerHTML = `
-        <div><div class="label">SC Pressure</div><div class="value">${fmtZ(v)}</div><div class="regime ${regime.toLowerCase()}">${regime} · ${data.lastDate}</div></div>
-        <div id="composite-spark"></div>
-        <div class="why">${escape(ind.whyMatters)}</div>`;
-      renderSpark(document.getElementById('composite-spark'), data.spark || data.history, { stroke: '#f7a700', width: 360, height: 80 });
-    }
-  }
-
-  for (const cat of ['dc', 'middle-mile', 'last-mile', 'international']) {
-    const grid = document.getElementById(`grid-${cat}`);
-    if (!grid) continue;
-    const inds = (INDICATORS_BY_CATEGORY[cat] || []).filter(i => i.featured);
-    inds.forEach(ind => renderTile(grid, ind));
-  }
-}
-
-function renderCategoryPage(cat) {
-  const calendarHost = document.getElementById('calendar-strip-host');
-  if (calendarHost) renderCalendarStrip(calendarHost, { category: cat });
-  const watchHost = document.getElementById('watch-band-host');
-  if (watchHost) renderWatchBand(watchHost, { category: cat });
-  const grid = document.getElementById('dense-grid');
-  if (!grid) return;
-  const inds = (INDICATORS_BY_CATEGORY[cat] || []).filter(i => !i.isTicker);
-  inds.forEach(ind => renderTile(grid, ind));
-}
-
-function renderIndustrialRePage() {
-  const calendarHost = document.getElementById('calendar-strip-host');
-  if (calendarHost) renderCalendarStrip(calendarHost, { category: 'industrial-re' });
-  const watchHost = document.getElementById('watch-band-host');
-  if (watchHost) renderWatchBand(watchHost, { category: 'industrial-re' });
-
-  const all = INDICATORS_BY_CATEGORY['industrial-re'] || [];
-  const baskets = all.filter(i => !i.isTicker);
-  const tickers = all.filter(i => i.isTicker);
-
-  const grid = document.getElementById('dense-grid');
-  if (grid) baskets.forEach(ind => renderTile(grid, ind));
-
-  const tickerGrid = document.getElementById('ticker-grid');
-  if (tickerGrid) tickers.forEach(ind => renderTile(tickerGrid, ind));
-}
-
-function renderDownloadZone() {
-  const tbody = document.querySelector('#download-table tbody');
-  if (!tbody) return;
-  const generated = SNAPSHOT?.generatedAt ? new Date(SNAPSHOT.generatedAt).toUTCString() : 'pending';
-  const heroTime = document.getElementById('refresh-time');
-  if (heroTime) heroTime.textContent = generated;
-  for (const ind of INDICATORS) {
-    const data = SNAPSHOT?.series?.[ind.id];
-    const ok = data && data.lastValue != null;
-    const sourceInfo = MANIFEST?.sources?.[ind.source];
-    const stale = sourceInfo?.stale;
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${escape(ind.id)}</td>
-      <td>${escape(ind.label)}</td>
-      <td>${escape(CATEGORIES[ind.category]?.label || ind.category)}</td>
-      <td>${escape(ind.source)}</td>
-      <td>${data?.lastDate || '—'}</td>
-      <td>${escape(ind.freq)}</td>
-      <td>${ok ? `<a href="./data/history/${ind.id}.csv">CSV</a>` : '<span class="pill">no data yet</span>'} ${stale ? '<span class="pill stale">stale</span>' : (ok ? '<span class="pill fresh">ok</span>' : '')}</td>
-    `;
-    tbody.appendChild(tr);
-  }
-}
-
-async function renderDrillPage() {
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get('id');
-  const ind = INDICATORS_BY_ID[id];
-  const data = SNAPSHOT?.series?.[id];
-  const root = document.getElementById('drill-root');
-  if (!root) return;
-  if (!ind) { root.innerHTML = `<h1>Unknown metric: ${escape(id)}</h1>`; return; }
-  // schemaVersion 2: snapshot.json no longer carries full history -- fetch it.
-  if (data && !data.history) {
-    const hist = await fetch(`${pathPrefix()}data/history.json`).then(r => r.json()).catch(() => null);
-    data.history = (hist && hist[id]) || data.spark || [];
-  }
-  const deltas = data ? (data.deltas || computeDeltas(data.history, ind.freq, ind.longTermNormYears)) : null;
-  const insight = (getInsights()?.all || []).find(f => f.id === id);
-  const tickerInfo = TICKER_INFO[id];
-
-  root.innerHTML = `
-    <div class="drill-header">
-      <h1>${escape(ind.label)}</h1>
-      <div class="meta">${escape(CATEGORIES[ind.category]?.label || '')} · ${escape(ind.freq)} · source: ${escape(ind.source)}</div>
-    </div>
-    ${insight ? `
-      <div class="drill-insight insight-${insight.class}">
-        <div class="ic-head">
-          <span class="ic-score">${insight.score}</span>
-          <span class="ic-icon">${insight.class === 'risk' ? '⚠' : insight.class === 'opportunity' ? '✓' : '◯'}</span>
-          <span class="ic-headline">${escape(insight.headline)}</span>
-        </div>
-        <div class="ic-rightnow">${escape(insight.rightNow || '')}</div>
-      </div>
-    ` : ''}
-    <div class="chart-frame">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-        <div>
-          <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">Latest</div>
-          <div style="font-size:28px;font-weight:600;">${fmtLatest(deltas?.last, ind.decimals, ind.unit)}</div>
-          <div style="color:var(--muted);font-size:12px;">${deltas?.lastDate || '—'}</div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(4,auto);gap:18px;font-size:12px;">
-          <div><div style="color:var(--muted);">Δ MoM</div><div class="${cls(deltas?.vsLastMonth)}">${fmtSigned(deltas?.vsLastMonth, 1, '%')}</div></div>
-          <div><div style="color:var(--muted);">Δ YoY</div><div class="${cls(deltas?.vsLastYear)}">${fmtSigned(deltas?.vsLastYear, 1, '%')}</div></div>
-          <div><div style="color:var(--muted);">vs avg</div><div>${fmtVariancePct(deltas?.vsMeanPct)}</div></div>
-          <div><div style="color:var(--muted);">pct</div><div>${deltas?.percentile ?? '—'}</div></div>
-        </div>
-      </div>
-      <div id="big-chart"></div>
-    </div>
-    <div class="methodology">
-      ${tickerInfo ? `<h3>About ${id}</h3><p><b>${escape(tickerInfo.name)}</b> · ${escape(tickerInfo.sector)} · ${escape(tickerInfo.marketCap)} · ${escape(tickerInfo.footprint)}<br><br>${escape(tickerInfo.role)}</p>` : ''}
-      <h3>Why it matters</h3><p>${escape(ind.whyMatters || '')}</p>
-      <h3>How to read the trend</h3><p>${escape(ind.howToRead || '')}</p>
-      <h3>Methodology</h3><p>${escape(ind.methodology || '')}</p>
-    </div>
-  `;
-  if (data && data.history.length > 1) renderBigChart(document.getElementById('big-chart'), data.history, ind);
-}
-
-function renderBigChart(host, history, ind) {
-  const accent = CATEGORIES[ind.category]?.accent || '#5a9cff';
-  const w = 1040, h = 360;
-  const xs = history.map(p => new Date(p[0]).getTime());
-  const ys = history.map(p => p[1]);
-  const xMin = Math.min(...xs), xMax = Math.max(...xs);
-  const yMin = Math.min(...ys), yMax = Math.max(...ys);
-  const yPad = (yMax - yMin) * 0.06 || 1;
-  const sx = x => 60 + (x - xMin) / (xMax - xMin || 1) * (w - 80);
-  const sy = y => h - 30 - (y - (yMin - yPad)) / ((yMax + yPad) - (yMin - yPad)) * (h - 60);
-  const root = svg('svg', { viewBox: `0 0 ${w} ${h}` });
-  for (let i = 0; i <= 4; i++) {
-    const y = (yMin - yPad) + ((yMax + yPad) - (yMin - yPad)) * i / 4;
-    const yPx = sy(y);
-    root.appendChild(svg('line', { x1: 60, x2: w - 20, y1: yPx, y2: yPx, stroke: '#232b35', 'stroke-width': '0.5' }));
-    const t = svg('text', { x: 50, y: yPx + 3, fill: '#5a6675', 'font-size': '10', 'text-anchor': 'end' });
-    t.textContent = y.toFixed(ind.decimals ?? 1);
-    root.appendChild(t);
-  }
-  let d = `M ${sx(xs[0]).toFixed(1)} ${sy(ys[0]).toFixed(1)}`;
-  for (let i = 1; i < xs.length; i++) d += ` L ${sx(xs[i]).toFixed(1)} ${sy(ys[i]).toFixed(1)}`;
-  root.appendChild(svg('path', { d, fill: 'none', stroke: accent, 'stroke-width': '1.5' }));
-  const li = xs.length - 1;
-  const lx = sx(xs[li]), ly = sy(ys[li]);
-  root.appendChild(svg('circle', { cx: lx, cy: ly, r: 3, fill: accent }));
-  const lt = svg('text', { x: lx - 6, y: ly - 6, fill: accent, 'font-size': '11', 'text-anchor': 'end', 'font-weight': '600' });
-  lt.textContent = `${ys[li].toFixed(ind.decimals ?? 1)} (${history[li][0]})`;
-  root.appendChild(lt);
-  let maxI = 0, minI = 0;
-  for (let i = 1; i < ys.length; i++) {
-    if (ys[i] > ys[maxI]) maxI = i;
-    if (ys[i] < ys[minI]) minI = i;
-  }
-  for (const i of [maxI, minI]) {
-    if (i === li) continue;
-    const px = sx(xs[i]), py = sy(ys[i]);
-    root.appendChild(svg('circle', { cx: px, cy: py, r: 2.5, fill: '#5a6675' }));
-    const t = svg('text', { x: px + 4, y: py - 3, fill: '#8a94a3', 'font-size': '10' });
-    t.textContent = `${ys[i].toFixed(ind.decimals ?? 1)} · ${history[i][0]}`;
-    root.appendChild(t);
-  }
-  const xt1 = svg('text', { x: 60, y: h - 12, fill: '#5a6675', 'font-size': '10' });
-  xt1.textContent = history[0][0];
-  const xt2 = svg('text', { x: w - 20, y: h - 12, fill: '#5a6675', 'font-size': '10', 'text-anchor': 'end' });
-  xt2.textContent = history[li][0];
-  root.appendChild(xt1); root.appendChild(xt2);
-  host.appendChild(root);
-}
-
-function renderInsightsPageWrapper() {
-  const root = document.getElementById('insights-root');
-  if (root) renderInsightsPage(root);
-}
-
-// ============================ Boot ============================
-function populateLastRefresh() {
-  // Shared chrome (layout.js) renders #refresh-text / #refresh-indicator.
-  // Without this the header chip says "Initializing..." forever.
-  const txt = document.getElementById('refresh-text');
-  const dot = document.getElementById('refresh-indicator');
-  if (txt && SNAPSHOT && SNAPSHOT.generatedAt) {
-    const d = new Date(SNAPSHOT.generatedAt);
-    txt.textContent = 'Data: ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    if (dot) dot.classList.add('live');
-  } else if (txt && !SNAPSHOT) {
-    txt.textContent = 'Data unavailable';
-  }
-}
-
-// Aggregate data-health banner: name the sources that failed their last
-// scrape instead of silently showing their last good values.
-// Pipeline age, measured against the wall clock.
-//
-// The per-source "stale" flags are computed relative to the manifest's own
-// generatedAt. That is fine while the pipeline runs, and useless when it
-// stops: if nothing has refreshed since June, every series is equally old
-// relative to the June manifest and every one of them self-reports fresh.
-// This banner is the only check that catches a dead pipeline.
-function renderPipelineAge() {
-  const stamp = MANIFEST?.generatedAt || SNAPSHOT?.generatedAt;
-  const fresh = window.SF_FRESH ? window.SF_FRESH.assess(stamp, 'weekly') : null;
-  if (!fresh || fresh.level === 'fresh') return;
-
-  const host = document.querySelector('main') || document.body;
-  const div = document.createElement('div');
-  div.className = 'sf-notice';
-  div.setAttribute('role', 'status');
-  div.innerHTML =
-    '<strong>Pipeline has not run</strong>' +
-    'The weekly supply-chain refresh last completed ' +
-    (fresh.at ? fresh.at.toISOString().slice(0, 10) : 'at an unknown date') +
-    ', ' + fresh.days + ' days ago. Every value on this page is from that run. ' +
-    'Per-source freshness badges are measured against that snapshot, so they ' +
-    'cannot tell you the snapshot itself is old -- this banner can.';
-  host.insertBefore(div, host.firstChild);
-}
-
-function renderDataHealth() {
-  if (!MANIFEST || !MANIFEST.sources) return;
-  const failing = Object.entries(MANIFEST.sources)
-    .filter(([, src]) => src.errorCount > 0 && !src.successCount)
-    .map(([name]) => name.replace(/^scrape:/, '').toUpperCase());
-  if (!failing.length) return;
-  const main = document.querySelector('main') || document.body;
-  const div = document.createElement('div');
-  div.className = 'data-health-warn';
-  div.textContent = failing.length + ' source' + (failing.length > 1 ? 's' : '') +
-    ' failed the last refresh: ' + failing.join(', ') +
-    '. Affected tiles show their last good values and are marked "source failing".';
-  main.insertBefore(div, main.firstChild);
-}
-
-async function main() {
-  await Promise.all([loadData(), loadV2()]);
-  populateLastRefresh();
-  renderPipelineAge();
-  renderDataHealth();
-  // data-view (not data-page) -- data-page is reserved for nav-config link ids.
-  const page = document.body.dataset.view;
-  if (page === 'overview')          renderOverview();
-  else if (page === 'category')     renderCategoryPage(document.body.dataset.category);
-  else if (page === 'industrial-re') renderIndustrialRePage();
-  else if (page === 'download')     renderDownloadZone();
-  else if (page === 'metric')       renderDrillPage();
-  else if (page === 'insights')     renderInsightsPageWrapper();
-}
-main();
+  if (P.stocks) await quotes('stocks', { title: P.stocks[0], items: [...P.stocks[1], ['SPY', 'S&amp;P 500 (SPY)']], data: P.px });
+});

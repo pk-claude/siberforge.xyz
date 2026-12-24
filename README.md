@@ -12,7 +12,7 @@ scheduled GitHub Actions that snapshot data into the repo.
 | Macro | `/macro/` | Cycle summary, This week, All indicators; Growth, Labor, Inflation, Consumer, Housing; Fed & rates, Liquidity & fiscal, Credit; Recession risk, Signal record, Regime |
 | Markets | `/markets/` | US equities & sectors, Bonds, Global, FX & commodities, Valuation (P/E) |
 | Regional | `/regional/` | Geography, regional inflation, affordability, new vs existing homes, channel mix, climate, demographics, migration |
-| Supply Chain | `/supply/` | SC Pressure composite, insights, DC, industrial RE, middle/last mile, international, downloads |
+| Supply Chain | `/supply/` | Overview, all indicators, trucking and rail, warehousing, last mile, trade and ports, industrial property, downloads |
 | Research | `/research/` | Dated notes: 37 single-name deep dives (`/research/<ticker>/`), Plug Power (`/research/plug/`), AI beneficiaries (`/research/ai/`) |
 | Briefings | `/briefings/` | Talk companions, slide by slide |
 | Tools & Data | `/tools/` | Pair explorer, compare, correlations, regime backtest, ticker lookup, data catalog, A-Z |
@@ -46,8 +46,9 @@ scripts/                  refresh/snapshot pipelines, audits, tests
 - **Market prices**: `/api/stocks?mode=board` (front-page prices, 5 min edge cache) and
   `mode=history` (Yahoo daily closes, 30 min edge cache).
 - **Release dates**: FRED's calendar (`/api/releases`) plus `macro/this-week/schedule.js`, typed from the
-  agencies' published schedules through 2027. Add the next year when they publish it, usually in the autumn.
-- **Supply chain, P/E, single names**: their own weekly/daily workflows commit JSON under
+  agencies' published schedules through 2027 (the supply-chain ones through March 2027). Add the next dates when
+  they publish them, usually in the autumn.
+- **Supply chain, P/E, single names**: their own workflows commit data under
   `supply/data`, `markets/valuation/data`, `research/data`.
 - All data workflows share the concurrency group `data-commits` and `git pull --rebase`
   before pushing. Failures open a GitHub issue.

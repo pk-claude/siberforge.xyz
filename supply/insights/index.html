@@ -1,30 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Siberforge &mdash; Insights</title>
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/supply/styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Siberforge &mdash; All supply-chain indicators</title>
+<meta name="description" content="Every supply-chain indicator in one table: latest, prior, year ago, place in its five-year range, and the next release date." />
+<link rel="canonical" href="https://www.siberforge.xyz/supply/insights/" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Siberforge" />
+<meta property="og:title" content="Siberforge — All supply-chain indicators" />
+<meta property="og:description" content="Every supply-chain indicator in one table: latest, prior, year ago, place in its five-year range, and the next release date." />
+<meta property="og:url" content="https://www.siberforge.xyz/supply/insights/" />
+<meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/lib/page.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
-<script src="/lib/freshness.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-view="insights" data-section="supply" data-page="supply-insights" data-page-sub="Supply Chain Insights" data-page-status-text="Ready">
-<h1 class="sr-only">Supply Chain Insights</h1>
-  <div id="calendar-strip-host"></div>
-  <div id="insights-root"></div>
-  <details class="sf-method-block" id="method">
-  <summary>Methodology &amp; sources</summary>
-  <p>Each tile shows the latest print, its change versus a month and a year earlier, and where it sits against its own 10-year history (the percentile is derived from a z-score against the 10-year mean). The Supply Chain Pressure composite averages the standardized readings of its component series; above average means more pressure (higher costs, tighter capacity).</p>
-  <p>Sources: FRED (BLS, Census, Federal Reserve), EIA, NY Fed GSCPI, Drewry, Freightos, Baltic Exchange and other public feeds, refreshed weekly by a scheduled pipeline. Each series carries its own last-observation date; the header shows when the pipeline last ran, and a banner appears if any source failed. Full histories are on the <a href="/supply/data.html">downloads page</a>.</p>
+<body data-section="supply" data-page="supply-insights">
+<main class="desk">
+<header class="dk-head dk-head--solo"><div>
+  <h1 class="dk-topic">All supply-chain indicators</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div></header>
+<section id="table"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p><b>How to read a row.</b> Prior is the previous print; for daily series it is the value a week earlier. Change is the difference between the two figures shown. The bar places today between the lowest and highest values of the last five years.</p>
+  <p><b>Near the top or bottom.</b> The latest reading is within a tenth of the highest or lowest value of the past five years, measured on the bar in its row.</p>
+  <p><b>Freshness.</b> Series on FRED are refreshed twice each weekday. The others (Cass, the New York Fed index, ports, canals, electricity, ship fuel and dividends) come from a separate refresh every Tuesday and Friday.</p>
+  <p><b>Limits.</b> History shows today&rsquo;s revised figures. Every series can be downloaded from <a href="/supply/data.html">downloads</a>. More on <a href="/about/">sources and method</a>.</p>
 </details>
+</main>
 <script type="module" src="/supply/dashboard.js"></script>
 </body>
 </html>

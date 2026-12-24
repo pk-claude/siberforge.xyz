@@ -1,43 +1,52 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Siberforge &mdash; Industrial Real Estate</title>
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/supply/styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Siberforge &mdash; Industrial property</title>
+<meta name="description" content="Warehouse owners and commercial property: REIT prices and dividends, property prices, late loans and factory construction." />
+<link rel="canonical" href="https://www.siberforge.xyz/supply/dc/industrial-re.html" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Siberforge" />
+<meta property="og:title" content="Siberforge — Industrial property" />
+<meta property="og:description" content="Warehouse owners and commercial property: REIT prices and dividends, property prices, late loans and factory construction." />
+<meta property="og:url" content="https://www.siberforge.xyz/supply/dc/industrial-re.html" />
+<meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/lib/page.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
-<script src="/lib/freshness.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-view="industrial-re" data-section="supply" data-page="supply-industrial" data-page-sub="Industrial Real Estate" data-page-status-text="Ready">
-<h1 class="sr-only">Industrial Real Estate</h1>
-  <div id="calendar-strip-host"></div>
-  <div id="watch-band-host"></div>
-  <div class="section-head">
-    <h2>Industrial Real Estate</h2>
-    <div class="sub">Construction pipeline · Pricing &amp; cap-rate · Operator economics</div>
-  </div>
-  <div class="dense-grid" id="dense-grid"></div>
-  <div class="section-head">
-    <h2>REIT Constituents</h2>
-    <div class="sub">Industrial · Cold Storage · Self-Storage — hover any ticker for the company description</div>
-  </div>
-  <div class="ticker-grid" id="ticker-grid"></div>
-  <div style="padding:16px 24px;color:var(--muted);font-size:12px;max-width:900px;">
-    <p>Industrial-RE depth in v2 uses national series, the public-market REIT basket as a price/cap-rate proxy, and individual REIT constituents broken out as their own tickers. Metro-level vacancy and rent (broker quarterly reports - CBRE, JLL, Cushman, Colliers, Newmark) remain out of scope; if added later, they would scrape quarterly PDFs into this same registry.</p>
-  </div>
-  <details class="sf-method-block" id="method">
-  <summary>Methodology &amp; sources</summary>
-  <p>Each tile shows the latest print, its change versus a month and a year earlier, and where it sits against its own 10-year history (the percentile is derived from a z-score against the 10-year mean). The Supply Chain Pressure composite averages the standardized readings of its component series; above average means more pressure (higher costs, tighter capacity).</p>
-  <p>Sources: FRED (BLS, Census, Federal Reserve), EIA, NY Fed GSCPI, Drewry, Freightos, Baltic Exchange and other public feeds, refreshed weekly by a scheduled pipeline. Each series carries its own last-observation date; the header shows when the pipeline last ran, and a banner appears if any source failed. Full histories are on the <a href="/supply/data.html">downloads page</a>.</p>
+<body data-section="supply" data-page="supply-industrial">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">Industrial property</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="kpis"></section>
+<section id="charts"></section>
+<section id="table"></section>
+<section id="stocks"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p><b>Property prices.</b> From the Bank for International Settlements, all commercial property types, published about five months late. No free series covers warehouses alone.</p>
+  <p><b>Late loans.</b> Loans on commercial property at US banks, excluding farmland, 30 or more days late or no longer accruing interest.</p>
+  <p><b>REITs.</b> The dividend yield is the average of Prologis, Rexford, First Industrial, STAG, EastGroup and Terreno: dividends paid over the past year divided by the price. The share-price comparison leaves dividends out.</p>
+  <p><b>Freshness.</b> Series on FRED are refreshed twice each weekday. The others (Cass, the New York Fed index, ports, canals, electricity, ship fuel and dividends) come from a separate refresh every Tuesday and Friday.</p>
+  <p><b>Limits.</b> History shows today&rsquo;s revised figures. Every series can be downloaded from <a href="/supply/data.html">downloads</a>. More on <a href="/about/">sources and method</a>.</p>
 </details>
+</main>
 <script type="module" src="/supply/dashboard.js"></script>
 </body>
 </html>

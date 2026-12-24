@@ -22,11 +22,6 @@
       "permanent": true
     },
     {
-      "source": "/core/macro/markets.js",
-      "destination": "/markets/markets.js",
-      "permanent": true
-    },
-    {
       "source": "/core/macro/holdings.js",
       "destination": "/markets/holdings.js",
       "permanent": true
@@ -34,16 +29,6 @@
     {
       "source": "/core/macro/bonds.html",
       "destination": "/markets/bonds/",
-      "permanent": true
-    },
-    {
-      "source": "/core/macro/bonds.js",
-      "destination": "/markets/bonds/bonds.js",
-      "permanent": true
-    },
-    {
-      "source": "/core/macro/stock-bond-corr.js",
-      "destination": "/markets/bonds/stock-bond-corr.js",
       "permanent": true
     },
     {
@@ -184,6 +169,11 @@
     {
       "source": "/core/equity/:path*",
       "destination": "/markets/valuation/",
+      "permanent": true
+    },
+    {
+      "source": "/supply/metric.html",
+      "destination": "/supply/insights/",
       "permanent": true
     },
     {

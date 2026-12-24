@@ -2,7 +2,9 @@ name: refresh-supply
 
 on:
   schedule:
-    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+    # Tuesdays and Fridays. EIA posts fuel prices on Monday evenings, so a
+    # Monday-morning run always published last week's.
+    - cron: '0 11 * * 2,5'   # 11:00 UTC
   workflow_dispatch: {}
 
 permissions:
@@ -46,8 +48,8 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes."
           else
-            git commit -m "data: weekly supply-chain refresh $(date -u +%F)"
-            git pull --rebase origin main
+            git commit -m "data: supply-chain refresh $(date -u +%F)"
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push
           fi
 

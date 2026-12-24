@@ -263,6 +263,7 @@ div.dk-span2:not(.dk-panel) { display: grid; }
   .dk-chart[data-span], .dk-span2, .dk-fill, .dk-grid:not(:has(> .dk-quad)) > .dk-panel:last-child:nth-child(odd) { grid-column: auto; }
   .dk-table .spark { width: 58px; }
   .dk-table .dk-text { display: none; }
+  .dk-table--wide tbody th:first-child { min-width: 168px; }
   .dk-tape .spark, .dk-scorecard .dk-sub { display: none; }
   .dk-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dk-kpi { padding: 11px 12px; }
