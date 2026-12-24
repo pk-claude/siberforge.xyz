@@ -111,7 +111,7 @@ async function yahooHistory(symbol, years) {
     if (c == null) continue;
     out.push({ date: new Date(ts[i] * 1000).toISOString().slice(0, 10), value: c });
   }
-  return { symbol, closes: out };
+  return { symbol, name: r.meta?.longName, currency: r.meta?.currency, closes: out };
 }
 
 // ---- Yahoo Finance (the market row: latest price, previous close, one year) ----

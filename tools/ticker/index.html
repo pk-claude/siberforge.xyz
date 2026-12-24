@@ -20,6 +20,13 @@
 <h1 class="sr-only">Ticker Lookup</h1>
 
 <section class="ticker-hero">
+  <form class="ticker-lookup" action="/tools/ticker/" role="search">
+    <label for="t-input">Look up a ticker</label>
+    <input id="t-input" name="symbol" type="text" placeholder="e.g. HD" required autocomplete="off" autocapitalize="characters" spellcheck="false" />
+    <button type="submit">Look up</button>
+    <span>US-listed stocks, ETFs and mutual funds, by symbol</span>
+  </form>
+  <p class="ticker-lookup-msg" id="t-lookup-msg" role="alert"></p>
   <div class="ticker-headline">
     <div class="ticker-symbol-block">
       <div class="ticker-symbol" id="t-symbol">—</div>

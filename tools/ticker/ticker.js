@@ -18,14 +18,18 @@ import { ETF_HOLDINGS } from '/markets/holdings.js';
 import { SECTOR_PROFILES } from '/macro/regime/sector-profiles.js';
 
 const params = new URLSearchParams(location.search);
-const SYM = (params.get('symbol') || params.get('sym') || 'SPY').toUpperCase();
+// Share classes: BRK-B and BRK.B are both shown as BRK.B. Finnhub's news wants the dot, Yahoo the dash.
+const SYM = (params.get('symbol') || params.get('sym') || '').trim().toUpperCase().replace(/-([AB])$/, '.$1') || 'SPY';
+const YAHOO_SYM = SYM.replace(/\.([AB])$/, '-$1');
 
 const state = {
   symbol: SYM,
   isEtf: !!ETF_HOLDINGS[SYM],
   years: 5,
   mode: 'normalized', // 'normalized' | 'absolute'
-  history: {},        // { symbol: closes[] }
+  history: {},        // { Yahoo symbol: closes[] }
+  name: '',
+  currency: 'USD',
   quote: null,
   spyQuote: null,
   holdingsQuotes: {}, // symbol -> Finnhub quote
@@ -49,9 +53,9 @@ async function fetchJSON(url) {
 // ---------- header / quote ----------
 
 async function loadQuote() {
-  const j = await fetchJSON(`/api/stocks?mode=quote&symbols=${state.symbol},SPY`);
+  const j = await fetchJSON(`/api/stocks?mode=quote&symbols=${encodeURIComponent(state.symbol)},SPY`);
   for (const q of j.quotes) {
-    if (q.symbol === state.symbol) state.quote = q;
+    if (q.symbol === state.symbol && q.price) state.quote = q; // Finnhub answers 0 for a symbol it does not know
     if (q.symbol === 'SPY')         state.spyQuote = q;
   }
 }
@@ -59,7 +63,7 @@ async function loadQuote() {
 function renderHeader() {
   const profile = SECTOR_PROFILES[state.symbol];
   el('t-symbol').textContent = state.symbol;
-  el('t-name').textContent = profile?.label || (ETF_HOLDINGS[state.symbol]?.label || 'Equity');
+  el('t-name').textContent = profile?.label || ETF_HOLDINGS[state.symbol]?.label || state.name;
 
   if (state.quote) {
     const q = state.quote;
@@ -71,6 +75,11 @@ function renderHeader() {
     el('t-open').textContent     = `$${fmt(q.open, 2)}`;
     el('t-hilo').textContent     = `$${fmt(q.low, 2)} – $${fmt(q.high, 2)}`;
     el('t-prevclose').textContent= `$${fmt(q.prevClose, 2)}`;
+  } else {
+    // No live quote (mutual funds): the last daily close.
+    const last = state.history[YAHOO_SYM].at(-1);
+    el('t-price').textContent = `$${fmt(last.value, 2)}`;
+    el('t-change').textContent = `Close ${last.date}`;
   }
 
   if (profile) {
@@ -83,10 +92,13 @@ function renderHeader() {
 // ---------- price chart ----------
 
 async function loadHistory() {
-  const symbols = state.symbol === 'SPY' ? ['SPY'] : [state.symbol, 'SPY'];
+  const symbols = state.symbol === 'SPY' ? ['SPY'] : [encodeURIComponent(YAHOO_SYM), 'SPY'];
   const j = await fetchJSON(`/api/stocks?mode=history&years=${state.years}&symbols=${symbols.join(',')}`);
   state.history = {};
-  for (const s of j.series) state.history[s.symbol] = s.closes;
+  for (const s of j.series) {
+    state.history[s.symbol] = s.closes;
+    if (s.symbol === YAHOO_SYM) { state.name = s.name || ''; state.currency = s.currency || 'USD'; }
+  }
 }
 
 function normalizeToHundred(closes) {
@@ -112,17 +124,19 @@ function annualizedReturn(closes) {
   if (!closes || closes.length < 2) return NaN;
   const first = closes[0].value, last = closes[closes.length - 1].value;
   const years = (new Date(closes[closes.length - 1].date) - new Date(closes[0].date)) / (365.25 * 86400000);
-  if (years <= 0 || first <= 0) return NaN;
+  if (years < 0.95 || first <= 0) return NaN; // a few months are not annualized
   return (Math.pow(last / first, 1 / years) - 1) * 100;
 }
 
 function renderChart() {
-  const targetCloses = state.history[state.symbol] || [];
-  const spyCloses    = state.history.SPY || [];
+  const targetCloses = state.history[YAHOO_SYM] || [];
   if (!targetCloses.length) {
     el('t-chart-note').textContent = 'No price history available.';
     return;
   }
+  // SPY over the same dates, so a recent listing is not compared with five years of SPY.
+  const from = targetCloses[0].date, to = targetCloses.at(-1).date;
+  const spyCloses = (state.history.SPY || []).filter(o => o.date >= from && o.date <= to);
 
   const isAbsolute = state.mode === 'absolute';
   const datasets = [];
@@ -178,7 +192,7 @@ function renderChart() {
         tooltip: { backgroundColor: '#13171c', borderColor: '#232b35', borderWidth: 1 },
       },
       scales: {
-        x: { type: 'time', time: { unit: state.years <= 2 ? 'month' : 'year' },
+        x: { type: 'time', time: { unit: new Date(to) - new Date(from) < 2 * 365 * 86400000 ? 'month' : 'year' },
              grid: { color: 'rgba(255,255,255,0.04)' },
              ticks: { color: '#8a94a3', font: { size: 10 } } },
         y: { grid: { color: 'rgba(255,255,255,0.04)' },
@@ -198,13 +212,13 @@ function renderChart() {
   const sign = v => v > 0 ? '+' : '';
   el('t-chart-stats').innerHTML = `
     <div class="t-stat"><div class="t-stat-key">Total return</div><div class="t-stat-val ${total >= 0 ? 'pos' : 'neg'}">${sign(total)}${fmt(total, 1)}%</div></div>
-    <div class="t-stat"><div class="t-stat-key">Annualized</div><div class="t-stat-val ${ann >= 0 ? 'pos' : 'neg'}">${sign(ann)}${fmt(ann, 1)}%</div></div>
+    ${Number.isFinite(ann) ? `<div class="t-stat"><div class="t-stat-key">Annualized</div><div class="t-stat-val ${ann >= 0 ? 'pos' : 'neg'}">${sign(ann)}${fmt(ann, 1)}%</div></div>` : ''}
     <div class="t-stat"><div class="t-stat-key">Max drawdown</div><div class="t-stat-val neg">${fmt(md.dd, 1)}%</div></div>
     ${vsSpy != null ? `<div class="t-stat"><div class="t-stat-key">vs SPY</div><div class="t-stat-val ${vsSpy >= 0 ? 'pos' : 'neg'}">${sign(vsSpy)}${fmt(vsSpy, 1)} pp</div></div>` : ''}
   `;
   el('t-chart-note').textContent = state.symbol === 'SPY'
-    ? `${state.years}-year history. Total returns include reinvested dividends (Yahoo adjusted close).`
-    : `${state.years}-year history. Solid line = ${state.symbol}; dashed = SPY benchmark, both rebased to 100 at start. Total returns include reinvested dividends.`;
+    ? `Daily history since ${from}. Total returns include reinvested dividends (Yahoo adjusted close).`
+    : `Daily history since ${from}. Solid line = ${state.symbol}; dashed = SPY benchmark, both rebased to 100 at start. Total returns include reinvested dividends.`;
 }
 
 // ---------- top holdings ----------
@@ -227,6 +241,7 @@ function renderHoldings() {
   const asOf = el('t-holdings-asof');
   if (!state.isEtf) {
     el('t-holdings-table').parentElement.style.display = 'none';
+    document.querySelector('.ticker-grid').style.gridTemplateColumns = '1fr';
     return;
   }
   const def = ETF_HOLDINGS[state.symbol];
@@ -298,7 +313,7 @@ async function loadNews() {
     ? ETF_HOLDINGS[state.symbol].holdings.slice(0, 3).map(h => h.sym)
     : [state.symbol];
   try {
-    const j = await fetchJSON(`/api/stocks?mode=news&days=14&symbols=${newsSymbols.join(',')}`);
+    const j = await fetchJSON(`/api/stocks?mode=news&days=14&symbols=${newsSymbols.map(encodeURIComponent).join(',')}`);
     // Flatten + dedupe by URL, sort by datetime desc, take top 12.
     const seen = new Set();
     const merged = [];
@@ -367,16 +382,29 @@ function wireControls() {
   });
 }
 
+function showNoData(message) {
+  el('t-lookup-msg').textContent = message;
+  document.querySelectorAll('.ticker-headline, .ticker-chart-section, .ticker-grid').forEach(n => { n.style.display = 'none'; });
+  setStatus('error', 'No data');
+}
+
 async function main() {
   document.title = `${state.symbol} — Siberforge`;
   setStatus('stale', 'Loading…');
   wireControls();
 
   try {
-    await loadQuote();
+    // Two sources, and either can lack a symbol: mutual funds have history but no live quote.
+    await Promise.allSettled([loadQuote(), loadHistory()]);
+    if (state.currency !== 'USD') {
+      return showNoData(`${state.symbol} is priced in ${state.currency}. This page covers US-dollar listings only.`);
+    }
+    if (!state.quote && !state.history[YAHOO_SYM]?.length) {
+      return showNoData(`No prices found for ${state.symbol}. Enter the ticker symbol, not the company name (HD, not Home Depot). If the symbol is right, the price source may be down: try again in a minute.`);
+    }
     renderHeader();
-    await Promise.all([loadHistory(), loadHoldingsQuotes(), loadNews()]);
     renderChart();
+    await Promise.all([loadHoldingsQuotes(), loadNews()]);
     renderHoldings();
     el('last-updated').textContent = `Fetched ${new Date().toLocaleString()} \u2014 series carry their own observation dates`;
     setStatus('live', 'Live');

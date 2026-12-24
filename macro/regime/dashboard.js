@@ -9,7 +9,7 @@ import {
   pearson,
   zscore,
   logReturns,
-} from '/lib/analytics.js';
+} from '/lib/pair-math.js';
 import {
   buildRegimeMap,
   regimeDistribution,
@@ -412,7 +412,6 @@ function renderRegression(macroTransformed, stockCloses) {
       if (!info) continue;
       buckets[info.regime].push({ x: aligned.x[i], y: aligned.y[i] });
     }
-    const xRange = [Math.min(...aligned.x), Math.max(...aligned.x)];
     for (const [regime, pts] of Object.entries(buckets)) {
       if (!pts.length) continue;
       const meta = REGIMES[regime];
@@ -426,14 +425,16 @@ function renderRegression(macroTransformed, stockCloses) {
         pointRadius: 2,
       });
       // Per-regime OLS line (only if at least 30 observations — below that,
-      // the slope is too noisy to draw)
+      // the slope is too noisy to draw). It spans that regime's own readings,
+      // and β is in the chart's units: % daily return per unit of indicator.
       if (pts.length >= 30) {
         const xs = pts.map(p => p.x);
         const ys = pts.map(p => p.y);
         const r = regression(xs, ys);
+        const xRange = [Math.min(...xs), Math.max(...xs)];
         datasets.push({
           type: 'line',
-          label: `${meta.label} fit β=${fmt(r.beta, 3)} R²=${fmt(r.r2, 2)}`,
+          label: `${meta.label} fit β=${fmt(r.beta * 100, 3)} R²=${fmt(r.r2, 2)}`,
           data: [
             { x: xRange[0], y: (r.alpha + r.beta * xRange[0]) * 100 },
             { x: xRange[1], y: (r.alpha + r.beta * xRange[1]) * 100 },
@@ -493,7 +494,7 @@ function renderRegression(macroTransformed, stockCloses) {
   } else {
     el('regression-note').textContent =
       `β = ${fmt(reg.beta, 4)}, α = ${fmt(reg.alpha, 4)}, R² = ${fmt(reg.r2, 3)}, n = ${reg.n}. ` +
-      `Regime data still loading — once available, points will color by regime and per-regime regressions will appear.`;
+      `Regime data did not load, so points are not colored by regime.`;
   }
 }
 
@@ -589,6 +590,15 @@ async function fetchRawSeries(id, start) {
   const obs = j.series[0]?.observations || [];
   state.regimeRawSeries[cacheKey] = obs;
   return obs;
+}
+
+// Regime of each month, for the colors on the Pair Explorer's scatter tab.
+// That page has no regime table, so renderRegimeReturns() stops before this.
+async function loadRegimeMap() {
+  const start = `${new Date().getFullYear() - 40}-01-01`;
+  const [cpi, indpro, payems, rrsfs] = await Promise.all(
+    ['CPILFESL', 'INDPRO', 'PAYEMS', 'RRSFS'].map(id => fetchRawSeries(id, start)));
+  state.regimeMap = buildRegimeMap({ cpi, indpro, payems, rrsfs });
 }
 
 async function renderRegimeReturns() {
@@ -1549,8 +1559,9 @@ async function main() {
     await loadCatalogs();
     wireControls();
     const recessionPromise = loadRecessionRanges().catch(e => { console.warn('USREC fetch failed:', e); return []; });
+    const regimePromise = loadRegimeMap().catch(e => console.warn('regime fetch failed:', e));
     await loadQuotes();
-    await recessionPromise;
+    await Promise.all([recessionPromise, regimePromise]);
     await rerenderActive();
     await renderRegimeReturns();
 
