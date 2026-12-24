@@ -781,6 +781,26 @@ footer {
 .ticker-hero {
   padding: 10px 24px;
 }
+.ticker-lookup {
+  display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap;
+  margin: 4px 0 12px;
+  font-size: 13px;
+}
+.ticker-lookup label { font-weight: 600; }
+.ticker-lookup span  { color: var(--muted); }
+.ticker-lookup input,
+.ticker-lookup button {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.ticker-lookup input { width: 110px; text-transform: uppercase; }
+.ticker-lookup input::placeholder { color: var(--muted); text-transform: none; }
+.ticker-lookup button { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; cursor: pointer; }
+.ticker-lookup-msg { margin: 0; font-size: 14px; }
 .ticker-headline {
   display: flex;
   align-items: baseline;
