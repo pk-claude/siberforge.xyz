@@ -5,8 +5,8 @@
 //
 // LA and Long Beach are combined under a single "Los Angeles-Long Beach" entry
 // (portid=port664). To preserve two tiles in the dashboard, we surface two
-// complementary views of that complex: container TEU-equivalent imports
-// (PORT_LA_TEU) and container ship-call count (PORT_LB_TEU). NY-NJ uses
+// complementary views of that complex: container imports
+// (PORT_LA_TEU, metric tons) and container ship-call count (PORT_LB_TEU). NY-NJ uses
 // portid=port815. Suez=chokepoint1, Panama=chokepoint2.
 
 import { fetchWithRetry } from '../lib/http.mjs';
@@ -92,7 +92,10 @@ async function fetchAllRows(baseUrl, portid, fields) {
     });
     const url = `${baseUrl}?${params}`;
     const json = await fetchWithRetry(url, { tries: 3, timeout: 30000, expectJson: true });
-    const feats = (json && json.features) || [];
+    // ArcGIS reports its own failures with status 200 and an error object. Read
+    // as an empty page, that would cut the history short or empty it.
+    if (json?.error || !Array.isArray(json?.features)) throw new Error(json?.error?.message || 'no features in reply');
+    const feats = json.features;
     for (const f of feats) allRows.push(f.attributes || {});
     if (feats.length < PAGE_LIMIT) break;
     offset += PAGE_LIMIT;
@@ -117,9 +120,13 @@ function aggregateMonthly(rows, fields) {
   }
   const out = [...buckets.entries()].map(([date, value]) => ({ date, value }));
   out.sort((a,b) => a.date.localeCompare(b.date));
-  const now = new Date();
-  const curMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth()+1).padStart(2,'0')}-01`;
-  if (out.length > 0 && out[out.length-1].date === curMonth) out.pop();
+  // The daily feed runs a week or more behind, so early in a month the last one
+  // is still missing days. Keep a month only once its final day is in.
+  const last = rows.map(r => coerceDate(r.date)).filter(Boolean).sort().pop();
+  if (last) {
+    const next = new Date(last + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1);
+    if (next.getUTCDate() !== 1) out.pop();
+  }
   return out;
 }
 

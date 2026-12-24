@@ -86,56 +86,42 @@ async function basketIndex(tickers) {
   return out;
 }
 
+// Average trailing dividend yield of the basket. A year of dividends is what was
+// paid in the 350 days up to the latest payment: four quarterly or twelve
+// monthly ones. Counting back 365 days from each date instead sometimes caught
+// a fifth quarterly payment and put false spikes in the series. The first
+// year of history only fills the window, and a date counts only when every
+// company has a figure, so the average never changes members.
 async function basketDivYield(tickers) {
-  // Approximate trailing-12-month div yield: sum dividends in last 365d / current price.
-  // Yahoo chart with events=div returns dividend events on the timestamp grid via `events.dividends`.
-  const yields = [];
-  for (const t of tickers) {
+  const perTicker = await pMapLimit(tickers, 3, async t => {
     const url = new URL(`${BASE}/${encodeURIComponent(t)}`);
-    url.searchParams.set('range', '5y');
+    url.searchParams.set('range', '10y');
     url.searchParams.set('interval', '1d');
     url.searchParams.set('events', 'div');
-    let json;
-    try { json = await fetchWithRetry(url.toString(), { expectJson: true, tries: 4 }); }
-    catch { continue; }
+    const json = await fetchWithRetry(url.toString(), { expectJson: true, tries: 4 });
     const r = json?.chart?.result?.[0];
-    if (!r) continue;
-    const ts = r.timestamp || [];
-    const close = r.indicators?.quote?.[0]?.close || [];
-    const divs = r.events?.dividends || {};
-    const divList = Object.values(divs)
-      .map(d => ({ date: tsToDate(d.date), amount: Number(d.amount) }))
-      .filter(d => d.date && Number.isFinite(d.amount));
+    if (!r) throw new Error(`Yahoo: no result for ${t}`);
+    const days = (r.timestamp || []).map((ts, i) => ({ date: tsToDate(ts), value: r.indicators?.quote?.[0]?.close?.[i] }));
+    const paid = Object.values(r.events?.dividends || {}).map(d => ({ date: tsToDate(d.date), amount: Number(d.amount) }));
+    return new Map(trailingYield(days, paid).map(o => [o.date, o.value]));
+  });
+  return [...perTicker[0].keys()].filter(d => perTicker.every(m => m.has(d))).sort()
+    .map(date => ({ date, value: round(perTicker.reduce((s, m) => s + m.get(date), 0) / perTicker.length, 3) }));
+}
 
-    // Build daily yield series.
-    for (let i = 0; i < ts.length; i++) {
-      const date = tsToDate(ts[i]);
-      const price = close[i];
-      if (!Number.isFinite(price) || price <= 0) continue;
-      const cutoff = new Date(date); cutoff.setUTCDate(cutoff.getUTCDate() - 365);
-      const cutoffStr = cutoff.toISOString().slice(0, 10);
-      const annualDiv = divList.filter(d => d.date <= date && d.date > cutoffStr).reduce((s, d) => s + d.amount, 0);
-      if (annualDiv > 0) {
-        const y = (annualDiv / price) * 100;
-        yields.push({ ticker: t, date, value: y });
-      }
-    }
-  }
-  // Average across tickers per date (only dates where all six have data).
-  const byDate = new Map();
-  for (const r of yields) {
-    if (!byDate.has(r.date)) byDate.set(r.date, []);
-    byDate.get(r.date).push(r.value);
-  }
-  const out = [];
-  for (const [date, list] of [...byDate.entries()].sort()) {
-    if (list.length >= Math.max(2, Math.floor(tickers.length * 0.7))) {
-      const avg = list.reduce((s, v) => s + v, 0) / list.length;
-      out.push({ date, value: round(avg, 3) });
-    }
+export function trailingYield(days, dividends) {
+  const paid = dividends.filter(d => d.date && Number.isFinite(d.amount)).sort((a, b) => a.date.localeCompare(b.date));
+  const out = []; if (!days.length) return out;
+  const start = shift(days[0].date, 365);
+  for (const { date, value } of days) {
+    if (date < start || !(value > 0)) continue;
+    const upTo = paid.filter(d => d.date <= date); if (!upTo.length) continue;
+    const from = shift(upTo[upTo.length - 1].date, -350);
+    out.push({ date, value: upTo.filter(d => d.date > from).reduce((s, d) => s + d.amount, 0) / value * 100 });
   }
   return out;
 }
 
+const shift = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 function tsToDate(ts) { return new Date(ts * 1000).toISOString().slice(0, 10); }
 function round(v, d) { const m = 10 ** d; return Math.round(v * m) / m; }

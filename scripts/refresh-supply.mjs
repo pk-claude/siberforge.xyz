@@ -1,6 +1,6 @@
 // scripts/refresh-supply.mjs
-// Weekly refresh orchestrator. Pulls from each source, writes per-series
-// CSVs, builds snapshot.json, runs insights + calendar, builds bundle.zip.
+// Supply-chain refresh, Tuesdays and Fridays. Pulls from each source, writes per-series
+// CSVs, builds snapshot.json and bundle.zip.
 //
 // Run locally:        node scripts/refresh-supply.mjs
 // Run dry (no write): node scripts/refresh-supply.mjs --dry-run
@@ -20,21 +20,9 @@ import * as fredSrc from './sources/fred.mjs';
 import * as eiaSrc from './sources/eia.mjs';
 import * as yahooSrc from './sources/yahoo.mjs';
 import * as gscpiSrc from './sources/nyfed-gscpi.mjs';
-import * as aarSrc from './sources/aar-rail.mjs';
 import * as cassSrc from './sources/cass.mjs';
-import * as drewrySrc from './sources/drewry.mjs';
-import * as scfiSrc from './sources/scfi.mjs';
-import * as fbxSrc from './sources/freightos.mjs';
-import * as bdiSrc from './sources/bdi.mjs';
 import * as bunkerSrc from './sources/shipbunker.mjs';
-import * as datSrc from './sources/dat.mjs';
-import * as actFtrSrc from './sources/act-ftr.mjs';
-import * as uspsSrc from './sources/usps.mjs';
-import * as portsSrc from './sources/ports.mjs';
 import * as btsBordersSrc from './sources/bts-borders.mjs';
-import * as suezSrc from './sources/suez-canal.mjs';
-import * as panamaSrc from './sources/panama-canal.mjs';
-import * as euEtsSrc from './sources/eu-ets.mjs';
 import * as reshoringSrc from './sources/reshoring.mjs';
 import * as portWatchSrc from './sources/imf-portwatch.mjs';
 
@@ -50,21 +38,9 @@ const SOURCE_MODULES = {
   'eia': eiaSrc,
   'yahoo': yahooSrc,
   'scrape:nyfed-gscpi': gscpiSrc,
-  'scrape:aar': aarSrc,
   'scrape:cass': cassSrc,
-  'scrape:drewry': drewrySrc,
-  'scrape:scfi': scfiSrc,
-  'scrape:freightos': fbxSrc,
-  'scrape:bdi': bdiSrc,
   'scrape:shipbunker': bunkerSrc,
-  'scrape:dat': datSrc,
-  'scrape:act-ftr': actFtrSrc,
-  'scrape:usps': uspsSrc,
-  'scrape:ports': portsSrc,
   'scrape:bts-borders': btsBordersSrc,
-  'scrape:suez-canal': suezSrc,
-  'scrape:panama-canal': panamaSrc,
-  'scrape:eu-ets': euEtsSrc,
   'scrape:reshoring': reshoringSrc,
   'scrape:imf-portwatch': portWatchSrc,
 };
@@ -80,6 +56,10 @@ async function main() {
   const manifest = await readManifest(MANIFEST_PATH);
   manifest.sources = manifest.sources || {};
   manifest.series = manifest.series || {};
+  // Forget series and sources that are no longer collected.
+  const ids = new Set(INDICATORS.map(i => i.id));
+  for (const k of Object.keys(manifest.series)) if (!ids.has(k)) delete manifest.series[k];
+  for (const k of Object.keys(manifest.sources)) if (!INDICATORS_BY_SOURCE[k]) delete manifest.sources[k];
 
   for (const [source, entries] of Object.entries(INDICATORS_BY_SOURCE)) {
     if (source === 'derived') continue;
@@ -120,25 +100,6 @@ async function main() {
   if (!dryRun) await writeSnapshot(SNAPSHOT_PATH, snapshot, INDICATORS);
   if (!dryRun) await writeManifest(MANIFEST_PATH, manifest);
 
-  // Insights
-  try {
-    const { buildInsights } = await import('./insights.mjs');
-    const ins = await buildInsights({ snapshot, indicators: INDICATORS, dryRun });
-    console.log(`[refresh-supply] insights: ${ins.summary.risks} risks, ${ins.summary.opportunities} opportunities, ${ins.summary.watches} watches`);
-  } catch (err) {
-    console.error('[refresh-supply] insights failed:', err.message);
-  }
-
-  // Calendar
-  try {
-    const { buildCalendar } = await import('./calendar.mjs');
-    const { RELEASE_CADENCE } = await import(url.pathToFileURL(path.join(REPO_ROOT, 'supply/cadence.js')).toString());
-    const cal = await buildCalendar({ snapshot, indicators: INDICATORS, cadenceMap: RELEASE_CADENCE, dryRun });
-    console.log(`[refresh-supply] calendar: ${cal.windows.next14.length} entries in next 14 days`);
-  } catch (err) {
-    console.error('[refresh-supply] calendar failed:', err.message);
-  }
-
   if (!dryRun) await writeBundle();
 
   const summary = Object.entries(manifest.sources)
@@ -159,7 +120,6 @@ async function computeDerivedSeries(indicators, manifest, dryRun) {
       switch (ind.composite.compute) {
         case 'yoy':              observations = deriveYoy(deps[ind.composite.dependsOn[0]]); break;
         case 'spread_bps':       observations = deriveSpreadBps(deps[ind.composite.dependsOn[0]], deps[ind.composite.dependsOn[1]]); break;
-        case 'scp_zscore_blend': observations = deriveScpComposite(deps); break;
         default:                 throw new Error(`unknown compute ${ind.composite.compute}`);
       }
       if (observations.length > 0 && !dryRun) {
@@ -172,6 +132,8 @@ async function computeDerivedSeries(indicators, manifest, dryRun) {
   }
 }
 
+const round3 = v => Math.round(v * 1000) / 1000;
+
 function deriveYoy(obs) {
   if (!obs || obs.length < 13) return [];
   const out = [];
@@ -180,7 +142,7 @@ function deriveYoy(obs) {
     const cutoff = target.toISOString().slice(0, 10);
     let prev = null;
     for (let j = i - 1; j >= 0; j--) if (obs[j].date <= cutoff) { prev = obs[j]; break; }
-    if (prev && prev.value !== 0) out.push({ date: obs[i].date, value: ((obs[i].value - prev.value) / prev.value) * 100 });
+    if (prev && prev.value !== 0) out.push({ date: obs[i].date, value: round3(((obs[i].value - prev.value) / prev.value) * 100) });
   }
   return out;
 }
@@ -189,58 +151,8 @@ function deriveSpreadBps(a, b) {
   if (!a?.length || !b?.length) return [];
   const m = new Map(b.map(o => [o.date, o.value]));
   const out = [];
-  for (const o of a) if (m.has(o.date)) out.push({ date: o.date, value: (o.value - m.get(o.date)) * 100 });
+  for (const o of a) if (m.has(o.date)) out.push({ date: o.date, value: round3((o.value - m.get(o.date)) * 100) });
   return out;
-}
-
-function deriveScpComposite(deps) {
-  const gscpi = deps.GSCPI || [];
-  if (gscpi.length === 0) return [];
-  const cass = deps.CASS_SHIPMENTS || [];
-  const diesel = deps.DIESEL_RETAIL || [];
-  const bunker = deps.BUNKER_VLSFO_SIN || [];
-  const out = [];
-  for (let gi = 0; gi < gscpi.length; gi++) {
-    const g = gscpi[gi];
-    const components = [];
-    components.push(zscoreAsOf(gscpi, gi, 120));
-    const cassZ = zscoreNearest(cass, g.date, 120); if (cassZ != null) components.push(-cassZ);
-    const dieselZ = zscoreNearest(diesel, g.date, 520); if (dieselZ != null) components.push(dieselZ);
-    const bunkerZ = zscoreNearest(bunker, g.date, 1825); if (bunkerZ != null) components.push(bunkerZ);
-    const valid = components.filter(v => Number.isFinite(v));
-    if (valid.length >= 2) {
-      const avg = valid.reduce((s, v) => s + v, 0) / valid.length;
-      out.push({ date: g.date, value: Math.round(avg * 1000) / 1000 });
-    }
-  }
-  return out;
-}
-
-function zscoreAsOf(series, idx, lookback) {
-  const start = Math.max(0, idx - lookback);
-  const window = series.slice(start, idx + 1).map(o => o.value);
-  return zscore(series[idx].value, window);
-}
-
-function zscoreNearest(series, date, lookback) {
-  if (!series?.length) return null;
-  let cur = null, idx = -1;
-  for (let i = 0; i < series.length; i++) {
-    if (series[i].date <= date) { cur = series[i]; idx = i; } else break;
-  }
-  if (!cur) return null;
-  const start = Math.max(0, idx - lookback);
-  const window = series.slice(start, idx + 1).map(o => o.value);
-  return zscore(cur.value, window);
-}
-
-function zscore(v, window) {
-  if (!window.length) return null;
-  const m = window.reduce((s, x) => s + x, 0) / window.length;
-  const variance = window.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(1, window.length - 1);
-  const sd = Math.sqrt(variance);
-  if (sd === 0) return 0;
-  return (v - m) / sd;
 }
 
 async function writeBundle() {

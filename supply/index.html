@@ -1,54 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Siberforge &mdash; Supply Chain Dashboard</title>
-  <meta name="description" content="Distribution-center, middle-mile, last-mile and international supply-chain indicators with deep-dive views.">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/supply/styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Siberforge &mdash; Supply chain</title>
+<meta name="description" content="What it costs to move goods: truckload rates, freight volumes, diesel, inventories, ports and the New York Fed supply pressure index." />
+<link rel="canonical" href="https://www.siberforge.xyz/supply/" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Siberforge" />
+<meta property="og:title" content="Siberforge — Supply chain" />
+<meta property="og:description" content="What it costs to move goods: truckload rates, freight volumes, diesel, inventories, ports and the New York Fed supply pressure index." />
+<meta property="og:url" content="https://www.siberforge.xyz/supply/" />
+<meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/lib/page.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
-<script src="/lib/freshness.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-view="overview" data-section="supply" data-page="supply-overview" data-page-sub="Supply Chain Dashboard" data-page-status-text="Initializing…" data-page-hub="true">
-<h1 class="sr-only">Supply Chain Dashboard</h1>
-  <div id="calendar-strip-host"></div>
-  <div id="watch-band-host"></div>
-  <div id="environment-summary-host" class="env-summary"></div>
-  <div class="quadrants">
-    <div class="quadrant">
-      <h2><span class="accent" style="background:#3b82f6;"></span>Distribution Center</h2>
-      <div class="kpi-grid" id="grid-dc"></div>
-      <a class="open-link" href="/supply/dc/">Open deep dive →</a>
-    </div>
-    <div class="quadrant">
-      <h2><span class="accent" style="background:#10b981;"></span>Middle Mile</h2>
-      <div class="kpi-grid" id="grid-middle-mile"></div>
-      <a class="open-link" href="/supply/middle-mile/">Open deep dive →</a>
-    </div>
-    <div class="quadrant">
-      <h2><span class="accent" style="background:#f59e0b;"></span>Last Mile</h2>
-      <div class="kpi-grid" id="grid-last-mile"></div>
-      <a class="open-link" href="/supply/last-mile/">Open deep dive →</a>
-    </div>
-    <div class="quadrant">
-      <h2><span class="accent" style="background:#ef4444;"></span>International / Sourcing</h2>
-      <div class="kpi-grid" id="grid-international"></div>
-      <a class="open-link" href="/supply/international/">Open deep dive →</a>
-    </div>
-  </div>
-  <details class="sf-method-block" id="method">
-  <summary>Methodology &amp; sources</summary>
-  <p>Each tile shows the latest print, its change versus a month and a year earlier, and where it sits against its own 10-year history (the percentile is derived from a z-score against the 10-year mean). The Supply Chain Pressure composite averages the standardized readings of its component series; above average means more pressure (higher costs, tighter capacity).</p>
-  <p>Sources: FRED (BLS, Census, Federal Reserve), EIA, NY Fed GSCPI, Drewry, Freightos, Baltic Exchange and other public feeds, refreshed weekly by a scheduled pipeline. Each series carries its own last-observation date; the header shows when the pipeline last ran, and a banner appears if any source failed. Full histories are on the <a href="/supply/data.html">downloads page</a>.</p>
+<body data-section="supply" data-page="supply-overview">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">Supply chain</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="kpis"></section>
+<section id="board"></section>
+<section id="charts"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p><b>Supply pressure index.</b> Published by the New York Fed on the fourth business day of the month. It combines ocean and air shipping costs with factory surveys on delivery times, backlogs and stocks. Zero is the average since 1998, and each point is one standard deviation.</p>
+  <p><b>Freight.</b> Cass processes freight bills for large US shippers. Shipments counts the bills across all modes, freight bills adds up what they cost, and the truckload index tracks the price per mile before fuel and extra charges. None is adjusted for seasons, so they are read against a year earlier.</p>
+  <p><b>Ports.</b> The IMF estimates container weight from ship positions and draft, so these are not the ports&rsquo; own container counts.</p>
+  <p><b>Freshness.</b> Series on FRED are refreshed twice each weekday. The others (Cass, the New York Fed index, ports, canals, electricity, ship fuel and dividends) come from a separate refresh every Tuesday and Friday.</p>
+  <p><b>Limits.</b> History shows today&rsquo;s revised figures. Every series can be downloaded from <a href="/supply/data.html">downloads</a>. More on <a href="/about/">sources and method</a>.</p>
 </details>
+</main>
 <script type="module" src="/supply/dashboard.js"></script>
 </body>
 </html>

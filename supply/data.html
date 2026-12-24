@@ -1,40 +1,47 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Siberforge &mdash; Data &amp; Downloads</title>
-  <link rel="icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/supply/styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Siberforge &mdash; Supply-chain downloads</title>
+<meta name="description" content="Every supply-chain series on the site as a CSV file, with its source, unit and latest date." />
+<link rel="canonical" href="https://www.siberforge.xyz/supply/data.html" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Siberforge" />
+<meta property="og:title" content="Siberforge — Supply-chain downloads" />
+<meta property="og:description" content="Every supply-chain series on the site as a CSV file, with its source, unit and latest date." />
+<meta property="og:url" content="https://www.siberforge.xyz/supply/data.html" />
+<meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
-<script src="/lib/freshness.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
 </head>
-<body data-view="download" data-section="supply" data-page="supply-downloads" data-page-sub="Data Downloads" data-page-status-text="Ready">
-  <div class="download-zone">
-    <h1>Data &amp; Downloads</h1>
-    <p style="color:var(--muted);">Every series in the dashboard, available as CSV. The full bundle includes all per-series CSVs plus snapshot.json and manifest.json. Refresh runs every Monday 06:00 UTC.</p>
-    <div class="hero">
-      <div>
-        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">Last refresh</div>
-        <div id="refresh-time" style="font-size:18px;font-weight:600;">pending</div>
-      </div>
-      <a class="bundle-btn" href="/supply/data/bundle.zip">Download all (.zip)</a>
-    </div>
-    <table id="download-table">
-      <thead>
-        <tr>
-          <th>ID</th><th>Label</th><th>Category</th><th>Source</th><th>Last Date</th><th>Frequency</th><th>Download</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <script type="module" src="/supply/dashboard.js"></script>
+<body data-section="supply" data-page="supply-downloads">
+<main class="desk">
+<header class="dk-head dk-head--solo"><div>
+  <h1 class="dk-topic">Supply-chain downloads</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div></header>
+<section id="table"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p><b>Files.</b> Each CSV has one comment line naming the series and its source, then a date and a value on every line. The .zip holds all of them. Figures are as published, before the percent changes shown on the topic pages.</p>
+  <p><b>Refresh.</b> The files are rebuilt every Tuesday and Friday. When a source does not answer, the last good file stays in place and the series is marked Late once it falls behind its usual schedule.</p>
+  <p><b>Port and canal figures.</b> IMF PortWatch estimates them from ship tracking and revises them as it improves its method. A month is added once every day of it is in.</p>
+  <p><b>Limits.</b> History shows today&rsquo;s revised figures. Cass, the New York Fed and the other publishers keep the rights to their data; check their terms before republishing it. More on <a href="/about/">sources and method</a>.</p>
+</details>
+</main>
+<script type="module" src="/supply/downloads.js"></script>
 </body>
 </html>

@@ -65,12 +65,11 @@ picker), `research:plug`, `research:ai`.
 | `data-section`          | yes      | Top-level tab id, must exist in `SECTIONS` |
 | `data-page`             | yes*     | Link id inside that section's `PAGES` entry — this is what highlights |
 | `data-sub-section`      | no       | Selects `PAGES["section:sub"]` for deep sub-trees (PLUG) |
-| `data-page-parent`      | yes*     | For drill-downs that are not nav entries (`indicator.html`, `metric.html`): the link id to highlight and breadcrumb back to |
+| `data-page-parent`      | yes*     | For drill-downs that are not nav entries (`indicator.html`): the link id to highlight and breadcrumb back to |
 | `data-page-sub`         | no       | Subtitle in the header, and the final breadcrumb on drill-downs |
 | `data-page-hub`         | no       | `"true"` appends an auto-generated list of every view in the section |
 | `data-page-status[-text]` | no     | Status dot and label |
 | `data-page-download`    | no       | `"true"` renders the Download data button |
-| `data-view`             | no       | Supply-chain render mode only (`overview`/`category`/…). **Not** a nav attribute |
 
 \* one of `data-page` or `data-page-parent`.
 

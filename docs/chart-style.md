@@ -38,7 +38,7 @@ never repaints the others. Text is never in a series color. Five lines is the li
 
 ## Older pages
 
-Regional, supply chain, research and some tools pages still build their own Chart.js configs.
+Regional, research and some tools pages still build their own Chart.js configs.
 `lib/chart-theme.js` maps their old hex values to the tokens above, straightens lines and drops fills;
 `lib/chart-range.js` gives them the five-year default and the range buttons.
 `<canvas data-range="Max">` or `<body data-chart-range="Max">` overrides the default.

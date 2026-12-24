@@ -108,14 +108,15 @@ export const CATALOG = {
 
   // ===================== SUPPLY CHAIN DASHBOARD (/supply/) =====================
   // Distribution Center
-  CES4300000008:    { label: 'TTU Avg Hourly Earnings',           freq: 'monthly', unit: 'usd',     transform: 'level',   group: 'supply' },
+  CES4300000008:    { label: 'Transportation & Warehousing Hourly Pay', freq: 'monthly', unit: 'usd',     transform: 'level',   group: 'supply' },
   CES4349300001:    { label: 'Warehousing & Storage Employment',  freq: 'monthly', unit: 'count',   transform: 'level',   group: 'supply' },
   JTU480099JOL:     { label: 'JOLTS: TWU Job Openings',           freq: 'monthly', unit: 'count',   transform: 'level',   group: 'supply' },
   JTU480099QUR:     { label: 'JOLTS: TWU Quits Rate',             freq: 'monthly', unit: 'percent', transform: 'level',   group: 'supply' },
   JTU480099LDR:     { label: 'JOLTS: TWU Layoffs Rate',           freq: 'monthly', unit: 'percent', transform: 'level',   group: 'supply' },
-  WPU091503:        { label: 'PPI: Corrugated Paperboard',        freq: 'monthly', unit: 'index',   transform: 'level',   group: 'supply' },
+  WPU091503:        { label: 'PPI: Paper Boxes & Containers',     freq: 'monthly', unit: 'index',   transform: 'level',   group: 'supply' },
   WPU0841:          { label: 'PPI: Wood Pallets',                 freq: 'monthly', unit: 'index',   transform: 'level',   group: 'supply' },
-  WPU114:           { label: 'PPI: Material Handling Equipment',  freq: 'monthly', unit: 'index',   transform: 'level',   group: 'supply' },
+  WPU114:           { label: 'PPI: General Purpose Machinery',    freq: 'monthly', unit: 'index',   transform: 'level',   group: 'supply' },
+  WPU1144:          { label: 'PPI: Material Handling Equipment',  freq: 'monthly', unit: 'index',   transform: 'level',   group: 'supply' },
   PCU493493:        { label: 'PPI: Warehousing & Storage Svcs',   freq: 'monthly', unit: 'index',   transform: 'level',   group: 'supply' },
   ISRATIO:          { label: 'Inventories-to-Sales Ratio',        freq: 'monthly', unit: 'ratio',   transform: 'level',   group: 'supply' },
   MNFCTRIMSA:       { label: 'Manufacturing Inventories',         freq: 'monthly', unit: 'mm_usd',  transform: 'level',   group: 'supply' },
@@ -126,7 +127,7 @@ export const CATALOG = {
   TLPRVCONS:        { label: 'Total Private Construction Spending', freq: 'monthly', unit: 'mm_usd', transform: 'level',  group: 'supply' },
   TLMFGCONS:        { label: 'Manufacturing Construction Spending', freq: 'monthly', unit: 'mm_usd', transform: 'level',  group: 'supply' },
   DRCRELEXFACBS:    { label: 'CRE Loan Delinquency Rate (ex Farmland)', freq: 'quarterly', unit: 'percent', transform: 'level', group: 'supply' },
-  COMREPUSQ159N:    { label: 'Commercial Real Estate Prices',     freq: 'quarterly', unit: 'index',   transform: 'level',   group: 'supply' },
+  COMREPUSQ159N:    { label: 'Commercial Real Estate Prices, YoY', freq: 'quarterly', unit: 'percent', transform: 'level',   group: 'supply' },
   MCUMFN:           { label: 'Capacity Utilization: Mfg (NAICS)', freq: 'monthly', unit: 'percent', transform: 'level',   group: 'supply' },
 
   // Middle Mile
@@ -145,6 +146,7 @@ export const CATALOG = {
   ECOMSA:           { label: 'E-commerce Retail Sales',           freq: 'quarterly', unit: 'mm_usd',  transform: 'level', group: 'supply' },
   CEU4200000001:    { label: 'Retail Trade Employment',           freq: 'monthly', unit: 'count',   transform: 'level',   group: 'supply' },
   LTRUCKSA:         { label: 'Light Trucks SAAR',                 freq: 'monthly', unit: 'count',   transform: 'level',   group: 'supply' },
+  GASDESW:          { label: 'Retail Diesel Price',               freq: 'weekly',  unit: 'usd',     transform: 'level',   group: 'supply' },
   GASREGW:          { label: 'Retail Gasoline Price',             freq: 'weekly',  unit: 'usd',     transform: 'level',   group: 'supply' },
   PCU492492:        { label: 'PPI: Couriers & Messengers',        freq: 'monthly', unit: 'index',   transform: 'level',   group: 'supply' },
   PCU484110484110:  { label: 'PPI: General Freight Trucking, Local', freq: 'monthly', unit: 'index', transform: 'level',  group: 'supply' },

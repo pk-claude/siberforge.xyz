@@ -24,7 +24,6 @@ const EXCUSED = new Set([
   'index.html',                    // landing
   'core/equity/index.html',        // legacy redirect stub
   'macro/indicators/indicator.html',      // drill-down, uses data-page-parent
-  'supply/metric.html',       // drill-down, uses data-page-parent
   'research/archive/influencers/index.html',   // Home Depot work, deliberately unlisted
 ]);
 

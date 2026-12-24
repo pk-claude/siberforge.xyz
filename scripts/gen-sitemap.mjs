@@ -6,7 +6,7 @@
 //
 //   node scripts/gen-sitemap.mjs
 //
-// Parameterised drill-downs (indicator.html?id=, metric.html?id=) are
+// Parameterised drill-downs (indicator.html?id=) are
 // deliberately excluded: they have no meaningful bare URL.
 
 import { readFileSync, writeFileSync } from 'node:fs';
