@@ -1,6 +1,6 @@
 // Front page: the state of the economy and markets on one screen. Everything
 // on it is computed from the same data and definitions as the topic pages.
-import { page, lede, kpis, tape, table, charts, releases, scoreHistory, shortDay, isOut, board } from '/lib/desk.js';
+import { page, lede, kpis, tape, table, charts, releases, scoreHistory, shortDay, isOut, board, withLive } from '/lib/desk.js';
 import { F, seriesOf, reading, period, diff, avg, annualized, yoyM, real } from '/lib/metrics.js';
 import { el, fred, last, at, addDays, todayIso } from '/lib/sf-kit.js';
 import { upcoming } from '/lib/calendar.js';
@@ -17,7 +17,7 @@ const TABLES = [
   { title: 'Housing', href: '/macro/housing/', ids: ['mortgage', 'starts', 'permits', 'newhomes', 'prices'] },
   { title: 'Rates and credit', href: '/macro/policy/', ids: ['fedfunds', 'curve210', 'real10', 'baa', 'nfci'] },
 ];
-const live = board();
+const marketRow = board();
 
 // ---- one cell of the market row: the live price, or FRED's last close ----
 const et = t => { const d = new Date(t), o = x => d.toLocaleString('en-US', { ...x, timeZone: 'America/New_York' }); return o({ dateStyle: 'short' }) === new Date().toLocaleString('en-US', { dateStyle: 'short', timeZone: 'America/New_York' }) ? o({ hour: 'numeric', minute: '2-digit' }) + ' ET' : o({ month: 'short', day: 'numeric' }); };
@@ -55,7 +55,7 @@ page(async () => {
     <div class="dk-list-h">Coming up</div><ul class="dk-list">${major.map(i => `<li><span><a href="${i.href}">${i.name}</a></span><span class="dk-sub">${i.date === todayIso() ? 'Today' : shortDay(i.date)}</span></li>`).join('')}</ul>`;
 
   // ---- markets ----
-  const b = await live, tnx = b['^TNX'], y10 = last(d.DGS10).value;
+  const b = await marketRow, tnx = b['^TNX'], y10 = last(d.DGS10).value;
   // The live 10-year is used only when it is on the same scale as the official one.
   const ten = tnx && Math.abs(tnx.price - y10) < 1 ? { ...rate('10-year Treasury', '/macro/policy/', [...tnx.closes.slice(0, -1), { date: tnx.closes[tnx.closes.length - 1].date, value: tnx.price }], F.pct(2)), when: et(tnx.time) } : rate('10-year Treasury', '/macro/policy/', d.DGS10, F.pct(2));
   tape('tape', [
@@ -72,8 +72,7 @@ page(async () => {
   TABLES.forEach((t, i) => table('t' + i, t, d, man));
 
   // ---- charts ----
-  const goal = [{ v: 2, label: 'Fed goal 2%' }], bp = a => a.map(o => ({ date: o.date, value: o.value * 100 })), link = (href, t) => `<a href="${href}">${t}</a>`, spx = b['^GSPC'];
-  const live = spx ? spx.closes.filter(o => o.date > last(d.SP500).date) : [];
+  const goal = [{ v: 2, label: 'Fed goal 2%' }], bp = a => a.map(o => ({ date: o.date, value: o.value * 100 })), link = (href, t) => `<a href="${href}">${t}</a>`;
   await charts('charts', [
     { title: link('/macro/growth/', 'Real GDP'), unit: '% change from the prior quarter, annual rate', f: pct, suf: '%', series: [{ name: 'GDP', data: gdp, type: 'bar', signed: true }, ahead && { name: `GDPNow for ${period('Q', now.date)}`, data: [now], type: 'bar', c: 4 }], src: 'BEA, Atlanta Fed' },
     { title: link('/macro/labor/', 'Jobs added each month'), unit: 'Nonfarm payrolls, thousands', f: F.sk, suf: 'K', series: [{ name: 'Monthly change', data: diff(d.PAYEMS), type: 'bar', c: 1, signed: true }, { name: '3-month average', data: jobs, c: 4 }], src: 'BLS' },
@@ -83,7 +82,7 @@ page(async () => {
     { title: link('/macro/housing/', 'Permits and starts'), unit: 'Thousands of homes, annual rate, 3-month average', f: F.k, suf: 'K', series: [{ name: 'Permits', data: avg(d.PERMIT, 3) }, { name: 'Starts', data: avg(d.HOUST, 3), c: 2 }], src: 'Census Bureau' },
     { title: link('/macro/policy/', 'Interest rates'), unit: '%', f: F.pct(2), suf: '%', series: [{ name: 'Fed funds', data: d.DFF, c: 'ref', step: true }, { name: '2-year Treasury', data: d.DGS2, c: 4 }, { name: '10-year Treasury', data: d.DGS10, c: 1 }], src: 'Federal Reserve, Treasury' },
     { title: link('/macro/credit/', 'Corporate credit spread'), unit: 'Baa yield over the 10-year Treasury, basis points', f: F.num(0, ' bp'), dec: 0, series: [{ name: 'Baa spread', data: bp(d.BAA10Y) }], src: 'Moody\u2019s' },
-    { title: link('/markets/', 'S&amp;P 500'), unit: 'Index, daily close', f: F.comma(0), dec: 0, series: [{ name: 'S&amp;P 500', data: [...d.SP500, ...live] }], src: 'S&amp;P' },
+    { title: link('/markets/', 'S&amp;P 500'), unit: 'Index, daily close', f: F.comma(0), dec: 0, series: [{ name: 'S&amp;P 500', data: withLive(d.SP500, b['^GSPC']) }], src: 'S&amp;P' },
   ], { title: 'Trends' });
 
   // ---- cycle ----
