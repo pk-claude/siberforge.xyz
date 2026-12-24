@@ -132,6 +132,8 @@ async function computeDerivedSeries(indicators, manifest, dryRun) {
   }
 }
 
+const round3 = v => Math.round(v * 1000) / 1000;
+
 function deriveYoy(obs) {
   if (!obs || obs.length < 13) return [];
   const out = [];
@@ -140,7 +142,7 @@ function deriveYoy(obs) {
     const cutoff = target.toISOString().slice(0, 10);
     let prev = null;
     for (let j = i - 1; j >= 0; j--) if (obs[j].date <= cutoff) { prev = obs[j]; break; }
-    if (prev && prev.value !== 0) out.push({ date: obs[i].date, value: ((obs[i].value - prev.value) / prev.value) * 100 });
+    if (prev && prev.value !== 0) out.push({ date: obs[i].date, value: round3(((obs[i].value - prev.value) / prev.value) * 100) });
   }
   return out;
 }
@@ -149,7 +151,7 @@ function deriveSpreadBps(a, b) {
   if (!a?.length || !b?.length) return [];
   const m = new Map(b.map(o => [o.date, o.value]));
   const out = [];
-  for (const o of a) if (m.has(o.date)) out.push({ date: o.date, value: (o.value - m.get(o.date)) * 100 });
+  for (const o of a) if (m.has(o.date)) out.push({ date: o.date, value: round3((o.value - m.get(o.date)) * 100) });
   return out;
 }
 
