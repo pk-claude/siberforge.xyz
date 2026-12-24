@@ -46,7 +46,8 @@
       btn.disabled = false;
       if (err) { say(said, err); return; }
       btn.hidden = true; history.replaceState(null, '', location.pathname);
-      say(said, 'You are on the list. The next issue arrives Monday at 7:30 in the morning, Eastern time.');
+      $('h1').textContent = 'You are on the list';
+      say(said, 'The next issue arrives Monday at 7:30 in the morning, Eastern time.');
     });
   }
 

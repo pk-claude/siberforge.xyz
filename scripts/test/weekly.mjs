@@ -91,11 +91,11 @@ await t('no email address but the site\u2019s own is in the newsletter files', (
   for (const p of [...walk(join(R, 'weekly')), ...walk(join(R, 'scripts/weekly')), ...walk(join(R, 'docs/weekly'))]) for (const a of readFileSync(p, 'utf8').match(/[\w.+-]+@[\w-]+\.[a-z]{2,}/gi) || []) if (!['siberforge@gmail.com', 'you@example.com'].includes(a)) throw new Error(`${a} in ${p}`);
 });
 await t('sign-up box: bad address is caught, good one is answered', async () => {
-  const dom = new JSDOM('<div data-weekly-signup></div>', { runScripts: 'outside-only', url: 'https://www.siberforge.xyz/weekly/' }), w = dom.window; let asked = 0;
+  const dom = new JSDOM(`<style>${readFileSync(join(R, 'weekly/weekly.css'), 'utf8')}</style><div data-weekly-signup></div>`, { runScripts: 'outside-only', url: 'https://www.siberforge.xyz/weekly/' }), w = dom.window; let asked = 0;
   w.fetch = async () => { asked++; return { ok: true, json: async () => ({ ok: true }) }; };
   w.eval(readFileSync(join(R, 'weekly/weekly.js'), 'utf8'));
   const form = w.document.querySelector('form'), go = async v => { form.elements.email.value = v; form.dispatchEvent(new w.Event('submit', { cancelable: true })); await new Promise(r => setTimeout(r, 10)); };
-  await go('nope'); is(asked, 0); await go('a@b.co'); is(asked, 1); is(form.hidden, true); if (!/Check your inbox/.test(w.document.querySelector('.wk-said').textContent)) throw new Error('no answer shown');
+  await go('nope'); is(asked, 0); await go('a@b.co'); is(asked, 1); is(w.getComputedStyle(form).display, 'none', 'form after sign-up'); if (!/Check your inbox/.test(w.document.querySelector('.wk-said').textContent)) throw new Error('no answer shown');
 });
 console.log(errors.length ? `${errors.length} newsletter failure(s)` : 'newsletter: all passed.');
 process.exit(errors.length ? 1 : 0);

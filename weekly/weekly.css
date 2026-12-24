@@ -46,6 +46,7 @@ main.wk { max-width: 780px; margin: 0 auto; padding: 30px 24px 10px; --bar: #4b5
 /* Sign-up box: the same one on every page that has it. */
 .wk-box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 20px; }
 .wk-form { display: flex; gap: 10px; }
+.wk-box [hidden] { display: none; }
 .wk-form input[type="email"] { flex: 1; min-width: 0; height: 46px; padding: 0 14px; font: 400 16px var(--font-sans); color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: var(--r-md); }
 .wk-btn { height: 46px; padding: 0 22px; font: 600 16px var(--font-sans); color: var(--on-accent); background: var(--accent); border: 0; border-radius: var(--r-md); cursor: pointer; white-space: nowrap; }
 .wk-btn[disabled] { opacity: .6; cursor: default; }
