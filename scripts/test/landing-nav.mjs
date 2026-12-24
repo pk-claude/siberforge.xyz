@@ -11,7 +11,7 @@ const w = dom.window, d = w.document;
 const home = readFileSync(R + '/home.js', 'utf8');
 
 t('one h1, and it says what the page covers', () => { const h = [...d.querySelectorAll('h1')]; if (h.length !== 1 || !/economy and markets/i.test(h[0].textContent)) throw new Error(h.map(x => x.textContent).join(' / ')); });
-t('no dead subscribe form', () => { if (d.querySelector('#subscribe, form')) throw new Error('form present'); });
+t('newsletter sign-up has its place and its script', () => { if (!d.querySelector('[data-weekly-signup]') || !d.querySelector('script[src="/weekly/weekly.js"]')) throw new Error('missing'); });
 t('home.js is the page module', () => { if (!d.querySelector('script[type="module"][src="/home.js"]')) throw new Error('not loaded'); });
 t('every part has a place, and home.js fills it', () => {
   for (const id of ['lede', 'body', 'kpis', 'releases', 'tape', 'board', 'charts', 'cycle']) {

@@ -25,7 +25,12 @@ const EXCUSED = new Set([
   'core/equity/index.html',        // legacy redirect stub
   'macro/indicators/indicator.html',      // drill-down, uses data-page-parent
   'research/archive/influencers/index.html',   // Home Depot work, deliberately unlisted
+  'weekly/confirm/index.html',     // opened from the sign-up email
+  'weekly/feedback/index.html',    // opened from an issue
 ]);
+// Newsletter issues: listed in weekly/issues.json and on /weekly/, not in the nav.
+const ISSUES = JSON.parse(readFileSync(join(ROOT, 'weekly/issues.json'), 'utf8')).map((i) => `/weekly/${i.date}/`);
+const EMAIL = /^weekly\/\d{4}-\d\d-\d\d\/email\.html$/;       // the mailed edition, no site chrome
 
 // Pages that load layout.js purely for the header + global search and are
 // deliberately outside the taxonomy. 404 is the only one: it has no section
@@ -117,15 +122,15 @@ for (const href of hrefsInNav) {
 
 // ---- 5: every file is reachable --------------------------------------------
 for (const rel of files) {
-  if (EXCUSED.has(rel)) continue;
+  if (EXCUSED.has(rel) || EMAIL.test(rel)) continue;
   const route = '/' + rel.replace(/index\.html$/, '');
-  if (!hrefsInNav.has(route)) errors.push(`${rel}: orphan -- route ${route} appears nowhere in nav-config`);
+  if (!hrefsInNav.has(route) && !ISSUES.includes(route)) errors.push(`${rel}: orphan -- route ${route} appears nowhere in nav-config`);
 }
 
 // ---- 6: sitemap matches nav ------------------------------------------------
 const sitemap = readFileSync(join(ROOT, 'sitemap.xml'), 'utf8');
 const inMap = new Set([...sitemap.matchAll(/<loc>https:\/\/www\.siberforge\.xyz([^<]*)<\/loc>/g)].map((m) => m[1]));
-const expected = new Set(['/', ...NAV.index().map((v) => v.href)]);
+const expected = new Set(['/', ...NAV.index().map((v) => v.href), ...ISSUES]);
 for (const h of expected) if (!inMap.has(h)) errors.push(`sitemap.xml: missing ${h} -- run node scripts/gen-sitemap.mjs`);
 for (const h of inMap) if (!expected.has(h)) errors.push(`sitemap.xml: stale entry ${h} -- run node scripts/gen-sitemap.mjs`);
 
