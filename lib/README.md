@@ -1,4 +1,4 @@
-# /core/lib — shared dashboard utilities
+# /lib — shared dashboard utilities
 
 Modules consumed by every macro/deep-dive page. Keep these dependency-free
 (no framework, no build step, plain ES modules + a few non-module scripts).
@@ -8,16 +8,21 @@ Modules consumed by every macro/deep-dive page. Keep these dependency-free
 | `analytics.js`          | ES module    | Numerics: rolling correlation, regression, z-scores, log returns |
 | `chart-range.js`        | classic JS   | Auto-attaches 1Y/3Y/5Y/10Y/Max range buttons over Chart.js time-axis canvases |
 | `charts.js`             | ES module    | Chart.js helpers and shared options |
+| `calendar.js`           | ES module    | Next release per topic: FRED's calendar plus `macro/this-week/schedule.js` |
+| `chart-theme.js`        | classic JS   | One look for every Chart.js chart; maps old hex colors to the tokens |
+| `correlate.js`          | ES module    | Pairs, correlation, rolling correlation, lead and lag (Compare, Correlations) |
+| `desk.js`, `desk.css`   | ES module    | **Page kit**: headline, number strip, tables, charts, score block. Rules in `docs/chart-style.md` |
 | `composite-scores.js`   | ES module    | The 6 composite-score functions: cycle, inflation, housing, consumer, credit, labor |
 | `csv-export.js`         | ES module    | `downloadCSV`, `downloadJSON`, `seriesToCSV`, `tableToCSV` |
 | `download-button.js`    | classic JS   | Universal click handler for every page's "Download data" button |
 | `fred-client.js`        | ES module    | FRED API client with the catalog passthrough |
 | `sf-kit.js`             | ES module    | Data (snapshot + prices), series math, tiles and Chart.js helpers for template pages |
 | `fred-snapshot.js`      | classic JS   | First script on every page: serves /api/fred from data/fred/ snapshots |
-| `page.css`              | CSS          | Standard page template: page head, dials, tables, methodology block |
-| `layout.css`            | CSS          | Header, two-tier nav, tab menus, breadcrumbs, search overlay, hub child lists |
+| `page.css`              | CSS          | Older page template: page head, tables, methodology block |
+| `layout.css`            | CSS          | Header, tabs, page row, tab menus, phone menu, breadcrumbs, search, hub lists |
 | `layout.js`             | classic JS   | Injects the shared chrome on every dashboard page: header, nav, breadcrumbs, global search |
-| `nav-config.js`         | classic JS   | **Single source of truth for navigation.** Sections, pages, landing hub, flat search index |
+| `nav-config.js`         | classic JS   | **Single source of truth for navigation.** Sections, pages, search words, related pages |
+| `metrics.js`            | ES module    | What each indicator is: series, transform, format, release, page. Tables, search and Compare read it |
 | `metric-context.js`     | ES module    | Curated educational content + citations for each metric (the tooltip catalog) |
 | `plotly-theme.js`       | ES module    | Plotly theme defaults |
 | `theme-toggle.js`       | classic JS   | Light/dark theme switcher with localStorage persistence |
@@ -26,16 +31,16 @@ Modules consumed by every macro/deep-dive page. Keep these dependency-free
 | `transforms.js`         | ES module    | yoy_pct, mom_pct, level — series transforms |
 | `ui.js`                 | ES module    | Shared UI helpers |
 
-## Navigation — one config, six sections
+## Navigation — one config
 
 `nav-config.js` is the only place the site's structure is written down. It feeds
-the interior tab row, the tab dropdown menus, the breadcrumbs, the global search,
-the landing page top bar, the landing Themes grid, the landing hub tree, the A-Z
+the tabs, the page row under them, the tab menus, the breadcrumbs, search, the A-Z
 index at `/tools/a-z/`, and `sitemap.xml`. Nothing else defines structure. If a page is
 not in `nav-config.js`, it does not exist as far as the site is concerned.
 
-The six sections are **Macro, Markets, Regional, Supply Chain, Research,
-Tools & Data** (ids `macro`, `markets`, `regional`, `supply`, `research`, `tools`).
+The sections are **Macro, Markets, Regional, Supply Chain, Research, Briefings,
+Tools & Data** (ids `macro`, `markets`, `regional`, `supply`, `research`, `briefings`,
+`tools`). The Overview tab is `/`, with an empty `data-section`.
 Sub-trees use `data-sub-section`: `research:single` (companies, rendered as a
 picker), `research:plug`, `research:ai`.
 

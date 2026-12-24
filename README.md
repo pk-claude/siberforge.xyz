@@ -4,28 +4,30 @@ Independent US macro, markets and supply-chain dashboards at https://www.siberfo
 Static HTML/JS (no build step) on Vercel, a few serverless proxies in `api/`, and
 scheduled GitHub Actions that snapshot data into the repo.
 
-## Site map (six sections)
+## Site map
 
 | Section | URL | What it answers |
 |---|---|---|
-| Macro | `/macro/` | State of the Cycle (front door), This Week, Regime & base rates, Labor, Consumer, Housing, Inflation, All indicators, Policy & Rates, Liquidity & Fiscal, Credit, Cycle & Recession, Recession signals |
-| Markets | `/markets/` | US equities & sectors (breadth, vol), Rates & credit, Global FX & commodities, Valuation (P/E) |
-| Regional | `/regional/` | Geography, CPI dispersion, affordability, build vs buy, channel mix, climate, demographics, migration |
+| Overview | `/` | The dashboard: headline, market prices, 30 key indicators, nine charts, releases, where the cycle stands |
+| Macro | `/macro/` | Cycle summary, This week, All indicators; Growth, Labor, Inflation, Consumer, Housing; Fed & rates, Liquidity & fiscal, Credit; Recession risk, Signal record, Regime |
+| Markets | `/markets/` | US equities & sectors, Bonds, Global, FX & commodities, Valuation (P/E) |
+| Regional | `/regional/` | Geography, regional inflation, affordability, new vs existing homes, channel mix, climate, demographics, migration |
 | Supply Chain | `/supply/` | SC Pressure composite, insights, DC, industrial RE, middle/last mile, international, downloads |
 | Research | `/research/` | Dated notes: 37 single-name deep dives (`/research/<ticker>/`), Plug Power (`/research/plug/`), AI beneficiaries (`/research/ai/`) |
-| Tools & Data | `/tools/` | Pair explorer, compare, correlation network, regime backtest, ticker lookup, data catalog, A-Z |
+| Briefings | `/briefings/` | Talk companions, slide by slide |
+| Tools & Data | `/tools/` | Pair explorer, compare, correlations, regime backtest, ticker lookup, data catalog, A-Z |
 
-`lib/nav-config.js` is the single source of truth for navigation, search, the landing
-section grid, the A-Z index and `sitemap.xml`. Old `/core/...` URLs 301 to the new ones
+`lib/nav-config.js` is the single source of truth for navigation, search, the A-Z index and `sitemap.xml`. Old `/core/...` URLs 301 to the new ones
 (`vercel.json`).
 
 ## Layout
 
 ```
-index.html, home.css      landing page
-lib/                      shared: layout (chrome), nav-config, tokens, page.css (page template),
-                          sf-kit.js (data + chart helpers), fred-snapshot.js (data shim),
-                          composite-scores.js (all composite scores), freshness, chart theme
+index.html, home.js       front page (the dashboard)
+lib/                      shared: layout (chrome), nav-config, tokens, desk.js + desk.css (page kit),
+                          metrics.js (what each indicator is), calendar.js (release dates),
+                          sf-kit.js (data), fred-snapshot.js (data shim), composite-scores.js
+docs/chart-style.md       page and chart rules
 macro/ markets/ regional/ supply/ research/ tools/    one folder per section
 data/fred/                FRED snapshot (generated; do not hand-edit)
 api/                      Vercel functions: fred, stocks, releases, bls, eia, edgar (+ _guard)
@@ -41,7 +43,10 @@ scripts/                  refresh/snapshot pipelines, audits, tests
   `lib/fred-snapshot.js` is the first script on every page: it serves `/api/fred?...`
   requests from the snapshot and only calls the live proxy for series the snapshot lacks.
   Reason: FRED's CDN blocks Vercel's shared IPs at times (seen 2026-09-26).
-- **Market prices**: `/api/stocks?mode=history` (Yahoo daily closes, 24h edge cache).
+- **Market prices**: `/api/stocks?mode=board` (front-page prices, 5 min edge cache) and
+  `mode=history` (Yahoo daily closes, 30 min edge cache).
+- **Release dates**: FRED's calendar (`/api/releases`) plus `macro/this-week/schedule.js`, typed from the
+  agencies' published schedules through 2027. Add the next year when they publish it, usually in the autumn.
 - **Supply chain, P/E, single names**: their own weekly/daily workflows commit JSON under
   `supply/data`, `markets/valuation/data`, `research/data`.
 - All data workflows share the concurrency group `data-commits` and `git pull --rebase`
@@ -66,7 +71,7 @@ scripts/                  refresh/snapshot pipelines, audits, tests
 
 ## Front door, history and share card
 
-- `macro/state-core.js` is the State of the Cycle computation with no DOM. The page
+- `macro/state-core.js` is the Cycle summary computation with no DOM. The page
   (`macro/state.js`), `scripts/build-state.mjs` and the share card all call it, so they cannot disagree.
 - `scripts/build-state.mjs` runs in the `snapshot-fred` workflow after each snapshot and writes
   `data/macro/state.json` (today), `data/macro/state-history.json` (the same dials at every
@@ -78,10 +83,8 @@ scripts/                  refresh/snapshot pipelines, audits, tests
 - "When did it last look like this?" (`macro/analog.js`) ranks past months by the gap between
   their dials and today's. Matches must be at least two years old and have 60% of each score's
   inputs; the text says resemblance, never forecast.
-- The second-tier nav is a single row that scrolls sideways when it does not fit (`lib/layout.css`,
-  `wireNavRow` in `lib/layout.js`).
-- Score pages (Labor, Consumer, Housing, Inflation, Credit, Cycle) share the header template in
-  `lib/page.css`: eyebrow, title, one computed line (`headerHtml`), data dates, methodology block.
+- Macro, Markets and front-page modules are built from `lib/desk.js`: headline (`lede`), number strip
+  (`kpis`), charts on one time range (`charts`), tables (`table`, `quotes`) and the score block (`score`).
 
 ## Local preview
 
@@ -89,7 +92,7 @@ scripts/                  refresh/snapshot pipelines, audits, tests
 node scripts/dev-server.mjs 8790     # static files + /api/* forwarded to the live site
 ```
 
-Head metadata (title, description, canonical, Open Graph) for the Macro pages is written by
+Head metadata (title, description, canonical, Open Graph) for the main pages is written by
 `node scripts/set-head-meta.mjs`; add a row there when a page is added.
 
 ## Local check before pushing
