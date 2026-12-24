@@ -308,7 +308,7 @@ async function main() {
       { x: ffL.date, y: ffL.value, text: `Now ${f2(ffL.value)}%`, color: C.blue, side: 'left', dy: -9 },
     ].filter(Boolean),
   });
-  $('an-ff').innerHTML = `The rate is <b>${f2(ffL.value)}%</b>, below its ${f1(ffAvg)}% long-run average. Subtract inflation and it is about <b>${sg(realL.value, 1)}%</b> in real terms: ${realL.value > 1 ? 'tight enough to slow spending' : realL.value > 0 ? 'only mildly tight' : 'still loose'}. Markets expect a hike on Dec 9.`;
+  $('an-ff').innerHTML = `The rate is <b>${f2(ffL.value)}%</b>, below its ${f1(ffAvg)}% long-run average. Subtract inflation and it is about <b>${sg(realL.value, 1)}%</b> in real terms: ${realL.value > 1 ? 'tight enough to slow spending' : realL.value > 0 ? 'only mildly tight' : 'still loose'}.${lastMove ? ` The Fed last ${lastMove.d > 0 ? 'raised' : 'cut'} it in ${monthName(lastMove.date)}.` : ''}`;
   $('tk2').textContent = `Inflation is ${f1(cpiL.value)}% against a 2% goal.`;
 
   ts('ch-core', [
@@ -553,7 +553,7 @@ const PAGE_URL = 'https://www.siberforge.xyz/briefings/2026-12-macro/';
 let qrLib = null;
 async function qrSvg(cell) {
   try {
-    if (!qrLib) { const mod = await import('https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.mjs'); qrLib = mod.default || mod.qrcode || mod; }
+    if (!qrLib) { const mod = await import('/lib/vendor/qrcode-2.0.4.mjs'); qrLib = mod.default || mod.qrcode || mod; }
     const q = qrLib(0, 'M'); q.addData(PAGE_URL); q.make();
     return q.createSvgTag({ cellSize: cell, margin: 2, scalable: true });
   } catch (e) { return ''; }

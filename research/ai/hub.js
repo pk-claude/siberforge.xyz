@@ -21,34 +21,35 @@ const SANKEY_DATA = {
   ]
 };
 
+const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const script = src => document.querySelector(`script[src="${src}"]`) ? Promise.resolve() : new Promise((ok, fail) => {
+  const el = document.createElement('script');
+  el.src = src; el.onload = ok; el.onerror = () => fail(new Error('could not load ' + src));
+  document.head.append(el);
+});
+
 async function renderSankey() {
   const container = document.getElementById('ai-sankey');
   if (!container) return;
 
-  // Dynamic import: handle both named-export and default-export shapes from
-  // jsdelivr's +esm bundle.
-  const d3Mod = await import('https://cdn.jsdelivr.net/npm/d3@7.8.5/+esm');
-  const d3 = d3Mod.default || d3Mod;
-  const sankeyMod = await import('https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/+esm');
-  const d3Sankey = sankeyMod.sankey || (sankeyMod.default && sankeyMod.default.sankey);
-  const sankeyLinkHorizontal = sankeyMod.sankeyLinkHorizontal || (sankeyMod.default && sankeyMod.default.sankeyLinkHorizontal);
-  if (!d3 || !d3.create || !d3Sankey) {
-    throw new Error('d3/d3-sankey CDN bundle missing expected exports');
-  }
+  await script('/lib/vendor/d3-7.8.5.min.js');
+  await script('/lib/vendor/d3-sankey-0.12.3.min.js');   // adds sankey to window.d3
+  const d3 = window.d3, { sankey: d3Sankey, sankeyLinkHorizontal } = d3;
 
-  const width = container.clientWidth || 960;
+  const box = getComputedStyle(container);
+  const width = Math.max(640, (container.clientWidth || 960) - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight));
   const height = 460;
-  const margin = { top: 20, right: 160, bottom: 20, left: 160 };
+  const margin = { top: 20, right: 0, bottom: 20, left: 0 };
 
   // Per-source colors so each hyperscaler's flow is traceable.
   const SOURCE_COLORS = {
-    'MSFT': '#5aa6ff',
-    'GOOGL': '#3fd17a',
-    'META':  '#ef6b6b',
-    'AMZN':  '#f7a700'
+    'MSFT': token('--c1'),
+    'GOOGL': token('--c3'),
+    'META':  token('--c2'),
+    'AMZN':  token('--c4')
   };
-  const INTERMEDIATE_COLOR = '#9aa0a6';
-  const SINK_COLOR = '#7a8290';
+  const INTERMEDIATE_COLOR = token('--c-ref');
+  const SINK_COLOR = token('--c-ref');
 
   function nodeColor(node) {
     if (SOURCE_COLORS[node.name]) return SOURCE_COLORS[node.name];
@@ -87,7 +88,8 @@ async function renderSankey() {
     .attr('width', width)
     .attr('height', height)
     .attr('viewBox', [0, 0, width, height])
-    .attr('style', 'max-width: 100%; height: auto;');
+    .attr('style', 'display: block');
+  container.style.overflowX = 'auto';
 
   svg.append('g')
     .attr('fill', 'none')
@@ -96,7 +98,8 @@ async function renderSankey() {
     .join('path')
     .attr('d', sankeyLinkHorizontal())
     .attr('stroke', d => linkColor(d, d.source.category === 'source' ? 0.55 : 0.4))
-    .attr('stroke-width', d => Math.max(1.5, d.width));
+    .attr('stroke-width', d => Math.max(1.5, d.width))
+    .append('title').text(d => `${d.source.name} to ${d.target.name}: about $${d.value}B`);
 
   svg.append('g')
     .selectAll('rect')
@@ -119,7 +122,7 @@ async function renderSankey() {
     .attr('y', d => (d.y1 + d.y0) / 2)
     .attr('dy', '0.35em')
     .attr('text-anchor', d => d.x0 < width / 2 ? 'start' : 'end')
-    .attr('fill', d => SOURCE_COLORS[d.name] ? d3.color(SOURCE_COLORS[d.name]).brighter(0.3).toString() : 'var(--text)')
+    .attr('fill', 'var(--text)')
     .attr('font-weight', d => SOURCE_COLORS[d.name] ? 600 : 500)
     .text(d => d.name);
 
@@ -133,17 +136,41 @@ function setupThemeListener() {
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }
 
+// One number per pillar, computed from files the data jobs refresh. A pillar
+// whose file does not load keeps its dash.
+const getJson = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+const quarters = async tickers => (await Promise.all(tickers.map(t => getJson(`/research/data/${t}.json`)))).map(c => c.quarterly);
+const yearAgo = (points, date) => points.find(p => p.date === `${date.slice(0, 4) - 1}${date.slice(4)}`);
+const growth = (a, b) => `${a >= b ? '+' : '\u2212'}${Math.abs((a / b - 1) * 100).toFixed(Math.abs(a / b - 1) < 0.1 ? 1 : 0)}%`;
+const monthYear = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+const METRICS = {
+  async compute() {
+    const all = await quarters(['NVDA', 'AMD', 'AVGO', 'TSM']), sum = k => all.reduce((t, q) => t + q[q.length - k].revenue, 0);
+    return [growth(sum(1), sum(5)), 'revenue, latest quarter against a year ago (NVDA, AMD, AVGO, TSM)'];
+  },
+  async hyperscaler() {
+    const all = await quarters(['MSFT', 'GOOGL', 'META', 'AMZN']), last = all.map(q => q[q.length - 1].capex);
+    if (last.some(v => !(v > 0))) throw new Error('a company has no capex for the latest quarter');
+    return [`$${Math.round(last.reduce((a, b) => a + b, 0) / 1e9)}B`, 'capital spending, latest quarter, all four'];
+  },
+  async power() {
+    const rows = (await fetch('/supply/data/history/ELEC_INDUSTRIAL.csv').then(r => r.text())).trim().split(/\r?\n/).map(l => l.split(',')).map(([date, v]) => ({ date, value: +v })).filter(p => p.value > 0);
+    const l = rows[rows.length - 1];
+    return [growth(l.value, yearAgo(rows, l.date).value), `US industrial electricity price, from a year ago, ${monthYear(l.date)}`];
+  },
+  async adopter() {
+    const rows = (await getJson('/api/fred?series=OPHNFB')).series[0].observations.map(o => ({ date: o.date, value: +o.value })).filter(p => p.value > 0), l = rows[rows.length - 1];
+    return [growth(l.value, yearAgo(rows, l.date).value), `US output per hour, from a year ago, Q${Math.ceil(l.date.slice(5, 7) / 3)} ${l.date.slice(0, 4)}`];
+  },
+};
 function setMetrics() {
-  const vals = {
-    'hub-compute-val': '+47%',
-    'hub-hyperscaler-val': '$99B',
-    'hub-power-val': '+0.4%',
-    'hub-adopter-val': '+13%'
-  };
-  for (const [id, value] of Object.entries(vals)) {
-    const el = document.getElementById(id);
-    if (el) el.textContent = value;
-  }
+  Object.entries(METRICS).forEach(async ([id, compute]) => {
+    try {
+      const [value, label] = await compute(), el = document.getElementById(`hub-${id}-val`);
+      el.textContent = value; el.nextElementSibling.textContent = label;
+    } catch (err) { console.warn(`${id}: no number`, err); }
+  });
 }
 
 window.addEventListener('DOMContentLoaded', async () => {

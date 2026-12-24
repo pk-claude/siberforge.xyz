@@ -1,7 +1,7 @@
 // Liquidity and federal finances page: how much cash the Fed leaves in the
 // system, and what the deficit and interest bill look like.
 import { page, lede, releases, kpis, charts } from '/lib/desk.js';
-import { F, lvl } from '/lib/metrics.js';
+import { F, lvl, period } from '/lib/metrics.js';
 import { fred, last, at, asof, combine, change, since } from '/lib/sf-kit.js';
 
 page(async () => {
@@ -25,8 +25,8 @@ page(async () => {
     lede: `${move}, and the deficit is ${df.value > calmAvg * 1.25 ? 'large for an economy that is not in recession' : df.value < calmAvg * 0.75 ? 'small by recent standards' : 'about average for an economy that is not in recession'}.`,
     body: `Net liquidity, the Fed&rsquo;s assets minus the Treasury&rsquo;s cash and the reverse repo facility, is <b>${T(n.value)}</b>, ${n13 >= 0 ? 'up' : 'down'} ${F.usd(0)(Math.abs(n13) * 1000)}bn over three months. Bank reserves are ${pct(rp.value)} of GDP; money markets seized up in September 2019 at ${pct(scarce)}. The federal deficit over the last 12 months is <b>${pct(df.value)}</b> of GDP, against an average of ${pct(calmAvg)} outside recessions since 1990, and interest takes <b>${pct(it.value)}</b> of federal revenue.`,
   });
-  const K = (name, s, f, title) => { const l = last(s), y = at(s, `${+l.date.slice(0, 4) - 1}${l.date.slice(4)}`), q = f; return { name, title, val: q(l.value), series: s, when: new Date(l.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }), meta: y ? `<span>Year ago <b>${q(y.value)}</b></span>` : '' }; };
-  kpis('kpis', [K('Net liquidity', net, usdT), K('Fed balance sheet', lvl(d.WALCL, 1e-6), usdT), K('Bank reserves, % of GDP', res, pct), K('Deficit, % of GDP', def, pct, 'Last 12 months'), K('Interest, % of revenue', int, pct), K('Federal debt, % of GDP', d.GFDEGDQ188S, F.pct(0))], d);
+  const K = (name, s, f, title, freq = 'M') => { const l = last(s), y = at(s, `${+l.date.slice(0, 4) - 1}${l.date.slice(4)}`), q = f; return { name, title, val: q(l.value), series: s, when: period(freq, l.date), meta: y ? `<span>Year ago <b>${q(y.value)}</b></span>` : '' }; };
+  kpis('kpis', [K('Net liquidity', net, usdT, '', 'D'), K('Fed balance sheet', lvl(d.WALCL, 1e-6), usdT, '', 'D'), K('Bank reserves, % of GDP', res, pct, '', 'D'), K('Deficit, % of GDP', def, pct, 'Last 12 months'), K('Interest, % of revenue', int, pct, '', 'Q'), K('Federal debt, % of GDP', d.GFDEGDQ188S, F.pct(0), '', 'Q')], d);
   await releases('releases', ['Fed decision', 'GDP', 'CPI']);
   await charts('charts', [
     { title: 'Net liquidity', unit: 'Fed assets minus Treasury cash and reverse repo, trillions of dollars', f: usdT, pre: '$', suf: 'tn', series: [{ name: 'Net liquidity', data: net }], note: `Often used to call stocks. Since 2024 its three-month changes have had a correlation of ${F.num(2)(corr)} with the S&amp;P 500${Math.abs(corr) < 0.3 ? ', close to none' : ''}.`, src: 'Federal Reserve; Siberforge calculation' },

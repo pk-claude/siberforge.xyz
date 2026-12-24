@@ -2578,16 +2578,16 @@ footer {
 @media (max-width: 800px) { .ai-hub-grid, .ai-hub-grid-2 { grid-template-columns: 1fr; } }
 
 .ai-hub-card { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s; }
-.ai-hub-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.ai-hub-card:hover { border-color: var(--accent); }
 .ai-hub-card-pillar { --lit: var(--accent); border-radius: 6px; }
 .ai-hub-card-name { --lit: var(--muted); border-radius: 6px; }
 .ai-hub-card-eyebrow { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
 .ai-hub-card-name .ai-hub-card-eyebrow { color: var(--muted); }
 .ai-hub-card h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; color: var(--text); letter-spacing: -0.003em; }
 .ai-hub-card p { font-size: 12.5px; color: var(--muted); margin: 0 0 12px; line-height: 1.45; }
-.ai-hub-card-metric { display: flex; align-items: baseline; gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ai-hub-card-metric { display: flex; align-items: baseline; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .ai-hub-card-val { font-size: 18px; font-weight: 600; color: var(--text); }
-.ai-hub-card-label { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+.ai-hub-card-label { font-size: 12px; line-height: 1.4; color: var(--muted); }
 
 
 /* AI pillar pages (added: Phase 2) */

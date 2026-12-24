@@ -20,7 +20,7 @@ page(async () => {
   const next = (await upcoming(30)).filter(i => !isOut(i.date, man)), first = next.filter(i => i.date === next[0]?.date), n = GROUPS.flatMap(g => g[1]).length;
   lede({
     lede: `${n} US indicators, with where each one stands and when it updates next.`,
-    body: next.length ? `Next: ${first.map(i => i.name.toLowerCase().replace('cpi', 'CPI').replace('gdp', 'GDP').replace('fed ', 'Fed ')).join(' and ')} on ${first[0].date === todayIso() ? 'today' : shortDay(first[0].date)}. Click a trend line for the full chart.` : 'Click a trend line for the full chart.',
+    body: next.length ? `Next: ${first.map(i => i.name.toLowerCase().replace('cpi', 'CPI').replace('gdp', 'GDP').replace('fed ', 'Fed ')).join(' and ')} ${first[0].date === todayIso() ? 'today' : `on ${shortDay(first[0].date)}`}. Click a trend line for the full chart.` : 'Click a trend line for the full chart.',
   });
   await fullTable('table', GROUPS, data, man);
 });

@@ -12,7 +12,8 @@ page(async () => {
   // 30-day mean of the effective rate: single days jump at quarter-ends.
   const win = d.DFF.filter(o => o.date > addDays(ff.date, -30)), ff30 = { date: ff.date, value: win.reduce((t, o) => t + o.value, 0) / win.length };
   const st = policyRead(d, ff30, neutral);
-  const moves = []; for (let i = 1; i < d.DFEDTARU.length; i++) { const a = d.DFEDTARU[i - 1], b = d.DFEDTARU[i]; if (a.value !== b.value) moves.push({ date: b.date, bp: Math.round((b.value - a.value) * 100) }); }
+  // The new range takes effect the day after the decision.
+  const moves = []; for (let i = 1; i < d.DFEDTARU.length; i++) { const a = d.DFEDTARU[i - 1], b = d.DFEDTARU[i]; if (a.value !== b.value) moves.push({ date: addDays(b.date, -1), bp: Math.round((b.value - a.value) * 100) }); }
   const mv = moves[moves.length - 1], pm = moves[moves.length - 2], verb = m => (m.bp > 0 ? 'raised' : 'cut'), turned = pm && Math.sign(pm.bp) !== Math.sign(mv.bp);
   // The 1-year rate one year ahead implied by the 1- and 2-year yields.
   const fwd = combine(d.DGS2, d.DGS1, (y2, y1) => 2 * y2 - y1), fw = last(fwd), gap = (fw.value - ff30.value) * 100;
