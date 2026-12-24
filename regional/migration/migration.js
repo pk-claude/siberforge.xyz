@@ -100,7 +100,7 @@ function renderCumulativeTable() {
     </tr>`;
   }).join('');
   el('cumulative-table').innerHTML = `<table class="reg-table">
-    <thead><tr><th>State</th><th>Latest year</th><th>5-year cumulative</th></tr></thead>
+    <thead><tr><th>State</th><th>One year</th><th>5-year cumulative</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
 }

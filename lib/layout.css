@@ -451,6 +451,13 @@ main.sf-main > .sf-seealso {
   .sf-search-btn { min-width: 0; }
   .sf-search-btn kbd { display: none; }
   .sf-status #refresh-text { display: none; }
+  .sf-nav-group { gap: 16px; }
+  .sf-nav-group + .sf-nav-group { margin-left: 14px; padding-left: 14px; }
+}
+/* Keep the tab menus inside the window. */
+@media (max-width: 1200px) {
+  .sf-tab-menu { grid-auto-columns: 180px; }
+  .sf-tab-wrap:nth-last-child(-n + 3) .sf-tab-menu { left: auto; right: -18px; }
 }
 @media (max-width: 1080px) {
   .sf-search-text { display: none; }
