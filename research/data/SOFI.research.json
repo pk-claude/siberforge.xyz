@@ -54,7 +54,7 @@
       "q": "How much of the profit is cash, and how much is fair-value accounting?",
       "bull": "The negative operating cash flow is mechanical: loans originated to sell or held at fair value run through operating cash flow, so a record $16.9B origination quarter shows up as cash 'burn' that is really funded by $5.8B of new deposits in a quarter. Tangible book per share grew 25% YoY, which fair-value inflation alone cannot fake.",
       "bear": "The computed check shows TTM operating cash flow of -$8.5B against $636M of net income and diluted shares up 14% YoY through Q2 2026. Earnings depend on marks, gain-on-sale and loan platform fees that disappear when loan buyers step back - exactly what the Mar 2026 Muddy Waters report attacked.",
-      "view": "For a bank, tangible book per share and charge-offs are the cash test, not CFO; we treat the cash conversion flag as an accounting artifact but the marks as a real risk. It becomes a thesis-breaker if tangible book growth stalls while reported EPS keeps rising. Note the filings feed tags a sub-line as revenue, so its revenue growth and capex-to-revenue rows overstate volatility and capex burden (true capex is ~6% of net revenue).",
+      "view": "For a bank, tangible book per share and charge-offs are the cash test, not CFO; we treat the cash conversion flag as an accounting artifact but the marks as a real risk. It becomes a thesis-breaker if tangible book growth stalls while reported EPS keeps rising.",
       "signpost": {
         "metric": "Tangible book value per share growth YoY; loan platform third-party volume",
         "threshold": "TBV/share growth below 15% YoY or platform volume below $3B a quarter = red flag",

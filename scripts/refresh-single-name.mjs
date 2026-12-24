@@ -53,7 +53,8 @@ const TIER1 = [
   { t: 'SPCX',  edgar: true,  peers: ['RKLB', 'ASTS', 'LMT'] },
   { t: 'BE',    edgar: true,  peers: ['PLUG', 'FCEL', 'GEV'] },
   { t: 'RIVN',  edgar: true,  peers: ['TSLA', 'GM', 'F', 'LCID'] },
-  { t: 'SOFI',  edgar: true,  peers: ['HOOD', 'LC', 'NU', 'ALLY'] },
+  // SoFi's contract-revenue tag covers only fee income; total net revenue is a bank tag.
+  { t: 'SOFI',  edgar: true,  revenue: ['RevenuesNetOfInterestExpense'], peers: ['HOOD', 'LC', 'NU', 'ALLY'] },
   { t: 'TSLA',  edgar: true,  peers: ['RIVN', 'GM', 'F', 'BYDDY'] },
   { t: 'VST',   edgar: true,  peers: ['CEG', 'NRG', 'TLN'] },
   { t: 'CAT',   edgar: true,  peers: ['DE', 'CMI', 'HON'] },
@@ -83,14 +84,14 @@ async function fx(code) {
 }
 
 // ---- EDGAR pull -----------------------------------------------------------
-async function edgarSeries(ticker) {
+async function edgarSeries(ticker, revenue = CONCEPTS.revenue) {
   const cik = await cikForTicker(ticker);
   if (!cik) { console.warn(`  [${ticker}] no CIK found, skipping EDGAR`); return null; }
   const cf = await fetchCompanyFacts(cik);
   const facts = cf?.facts?.['us-gaap'];
   if (!facts) { console.warn(`  [${ticker}] no us-gaap facts`); return null; }
   const out = { annual: {}, quarterly: {}, instant: {} };
-  for (const [k, chain] of Object.entries(CONCEPTS)) {
+  for (const [k, chain] of Object.entries({ ...CONCEPTS, revenue })) {
     out.annual[k] = annualSeries(facts, chain);
     out.quarterly[k] = quarterlySeries(facts, chain);
   }
@@ -203,7 +204,7 @@ async function main() {
 
     let edgar = null;
     if (cfg.edgar) {
-      try { edgar = await edgarSeries(T); await sleep(150); }
+      try { edgar = await edgarSeries(T, cfg.revenue); await sleep(150); }
       catch (e) { console.warn(`  [${T}] EDGAR failed: ${e.message}`); }
     }
 
