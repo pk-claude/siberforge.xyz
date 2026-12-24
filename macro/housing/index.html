@@ -5,174 +5,46 @@
 <script src="/lib/fred-snapshot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Siberforge &mdash; Housing</title>
-<meta name="description" content="The US housing cycle: permits, starts, sales, inventory, prices, mortgage rates, affordability and delinquencies." />
+<meta name="description" content="US housing: permits, starts, sales, supply, prices, mortgage rates and what a payment takes from income." />
 <link rel="canonical" href="https://www.siberforge.xyz/macro/housing/" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Siberforge" />
 <meta property="og:title" content="Siberforge — Housing" />
-<meta property="og:description" content="The US housing cycle: permits, starts, sales, inventory, prices, mortgage rates, affordability and delinquencies." />
+<meta property="og:description" content="US housing: permits, starts, sales, supply, prices, mortgage rates and what a payment takes from income." />
 <meta property="og:url" content="https://www.siberforge.xyz/macro/housing/" />
 <meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-<link rel="stylesheet" href="/lib/dashboard.css" />
-<link rel="stylesheet" href="/macro/cycle/cycle.css" />
-<link rel="stylesheet" href="/macro/housing/housing.css" />
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script defer src="/lib/chart-theme.js"></script>
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/lib/page.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-section="macro" data-page="housing" data-chart-range="10Y" data-page-sub="Housing" data-page-status-text="Initializing…" data-page-download="true">
-<main class="sf-page">
-<header class="sf-page-head">
-  <div class="sf-eyebrow">Macro &middot; Housing</div>
-  <h1>Where is the housing cycle?</h1>
-  <p class="sf-dek" id="verdict">Reading the data&hellip;</p>
-  <div class="sf-meta" id="asof"></div>
-</header>
-<p class="sf-intro">The housing pipeline in order: permits lead starts, starts lead completions, completions feed inventory, inventory sets pricing power, prices and mortgage rates set affordability, and affordability drives turnover. The score below combines seven of these series; the sections after it show about twenty, one mechanism at a time.</p>
-
-<!-- Composite Housing Cycle Score -->
-<section class="cycle-score-section" id="housing-score-section"></section>
-
-<!-- Synthesis — moved above detail sections so the takeaway reads first -->
-<section class="cycle-section cycle-section-synthesis" id="section-synthesis">
-  <div class="cycle-section-head">
-    <h2>What the score is made of</h2>
-    <p class="cycle-section-sub">Which inputs push the score up, which hold it down, and how it moved over three months. A description of the data, not a forecast or a recommendation.</p>
-  </div>
-  <div id="housing-synthesis-content"></div>
-</section>
-
-<!-- Section 1: Activity Pipeline -->
-<section class="cycle-section" id="section-pipeline">
-  <div class="cycle-section-head">
-    <h2>1. Activity pipeline &mdash; permits &rarr; starts &rarr; completions &rarr; sales</h2>
-    <p class="cycle-section-sub">
-      The cycle flows from permits (intent) to starts (actual breaking-ground) to completions
-      (supply hitting the market) to sales (absorption). Permits lead starts by 1&ndash;2 months;
-      completions lag starts by 7&ndash;9 months for houses and longer for apartments. Single-family
-      and multifamily run different cycles: single-family follows owner demand and mortgage rates,
-      multifamily follows rents and financing costs. Monthly readings of these series are noisy
-      (sampling error of 10% or more), so the chart and tiles show the year-over-year change of the
-      <b>3-month average</b>. Existing home sales has only about a year of history in this data,
-      so it is a single-month comparison.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-pipeline"></canvas></div>
-    <div class="cycle-tiles" id="tiles-pipeline"></div>
-  </div>
-  <p class="cycle-note" id="note-pipeline"></p>
-</section>
-
-<!-- Section 2: Inventory & Prices -->
-<section class="cycle-section" id="section-inventory">
-  <div class="cycle-section-head">
-    <h2>2. Inventory &amp; prices</h2>
-    <p class="cycle-section-sub">
-      Months of supply is homes for sale divided by the monthly sales pace. For existing
-      homes the usual reading is <strong>below 4</strong> a sellers&rsquo; market, 4&ndash;6 balanced,
-      <strong>above 6</strong> a buyers&rsquo; market; FRED carries only the last 13 months of that
-      series (it is NAR data), so the long history shown is the Census new-home series.
-      Prices follow inventory with a lag of a few quarters. The rental vacancy rate measures
-      the rental side: tight rentals feed rent and owners&rsquo;-equivalent-rent inflation.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-inventory"></canvas></div>
-    <div class="cycle-tiles" id="tiles-inventory"></div>
-  </div>
-  <p class="cycle-note" id="note-inventory"></p>
-</section>
-
-<!-- Section 3: Affordability -->
-<section class="cycle-section" id="section-affordability">
-  <div class="cycle-section-head">
-    <h2>3. Affordability &mdash; can people actually buy?</h2>
-    <p class="cycle-section-sub">
-      Affordability depends on three things: the home price, the mortgage rate and income.
-      The red line is the principal-and-interest payment on a 30-year fixed mortgage for the
-      median <em>new</em> home (20% down) as a share of median household income, both in
-      dollars not adjusted for inflation. The Census income figure is annual and arrives with
-      a lag, so later months assume income has grown in line with average hourly earnings.
-      Lenders&rsquo; rule of thumb caps housing costs at about 28% of gross
-      income, and that includes taxes and insurance, which this ratio leaves out.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-affordability"></canvas></div>
-    <div class="cycle-tiles" id="tiles-affordability"></div>
-  </div>
-  <p class="cycle-note" id="note-affordability"></p>
-</section>
-
-<!-- Section 4: Stress + Construction + Materials -->
-<section class="cycle-section" id="section-stress">
-  <div class="cycle-section-head">
-    <h2>4. Stress, construction &amp; materials</h2>
-    <p class="cycle-section-sub">
-      Mortgage delinquency shows whether existing owners are under payment stress; it lags
-      the price cycle by a quarter or two. Construction employment is the labor side of the
-      cycle: builders shed workers when starts slow. Lumber PPI is an input cost for building
-      and remodeling. Residential construction spending measures activity in dollars.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-stress"></canvas></div>
-    <div class="cycle-tiles" id="tiles-stress"></div>
-  </div>
-  <p class="cycle-note" id="note-stress"></p>
-</section>
-
-<!-- Section 5: Market-Implied (equities) -->
-<section class="cycle-section" id="section-equities">
-  <div class="cycle-section-head">
-    <h2>5. Housing-linked equities</h2>
-    <p class="cycle-section-sub">
-      One-year price performance of housing-linked equities against the S&amp;P 500: XHB
-      (homebuilders and their supply chain), ITB (a narrower builder fund), WOOD (timber and
-      forestry), the two large home-improvement retailers and one building-materials
-      distributor. Shown as market context, not as a view on any of them.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-equities"></canvas></div>
-    <div class="cycle-tiles" id="tiles-equities"></div>
-  </div>
-  <p class="cycle-note" id="note-equities"></p>
-</section>
-
-<details class="sf-method-block" id="method">
-  <summary>Methodology &amp; sources</summary>
+<body data-section="macro" data-page="housing">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">Housing</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="kpis"></section>
+<section id="charts"></section>
+<section id="stocks"></section>
+<section id="score"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
   <p><b>Score.</b> Each input is ranked against its own last 20 years, with the direction set so that 100 means the most risk; the score is their weighted average. The inputs, weights and transforms are listed under &ldquo;How this score is built&rdquo; next to the score.</p>
   <p><b>Data.</b> Data: FRED (Census, NAR, Freddie Mac, S&amp;P Cotality Case-Shiller, BLS, Federal Reserve series) and Yahoo Finance daily closes. Read from a static snapshot refreshed twice each weekday.</p>
   <p><b>Limits.</b> History uses today&rsquo;s revised figures. BLS published no October 2025 CPI or household-survey data; that month is interpolated so year-over-year rates span 12 months. Thresholds quoted in the tiles are reference points from history, not rules. More on <a href="/about/">sources and method</a>.</p>
 </details>
 </main>
-
-<footer>
-  <span>Data: FRED (Census, NAR, Freddie Mac, S&amp;P Cotality Case-Shiller, BLS, Federal Reserve series) and Yahoo Finance daily closes.</span>
-  <span id="last-updated"></span>
-</footer>
-
 <script type="module" src="/macro/housing/housing.js"></script>
-<script src="/lib/ui.js"></script>
-<script src="/lib/download-button.js"></script>
-<script src="/lib/chart-range.js"></script>
-<script type="module" src="/lib/tile-tooltip.js"></script>
 </body>
 </html>

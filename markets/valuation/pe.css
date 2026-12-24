@@ -51,7 +51,7 @@
   font-size:10px;font-weight:600;letter-spacing:.6px;
   text-transform:uppercase;
   padding:3px 8px;border-radius:var(--r-sm);
-  background:rgba(247,167,0,0.14);color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 14%, transparent);color:var(--accent);
 }
 .rb-pill--ok{background:rgba(62,207,142,0.14);color:var(--green)}
 .rb-pill--warn{background:rgba(239,79,90,0.14);color:var(--red)}

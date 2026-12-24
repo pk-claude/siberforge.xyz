@@ -16,6 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchFundamentals } from './sources/yahoo-equity-pe.mjs';
 import { pMapLimit } from './lib/http.mjs';
+import { writeHistory } from './lib/pe-history.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DATA = path.join(ROOT, 'markets', 'valuation', 'data');
@@ -118,6 +119,9 @@ async function main() {
   const out = path.join(SNAP, `${day}.json`);
   await fs.writeFile(out, JSON.stringify(snapshot));
   console.log(`  wrote ${out} (${(JSON.stringify(snapshot).length / 1024).toFixed(0)} KB)`);
+
+  const days = await writeHistory();
+  console.log(`  history.json: ${days.length} days`);
 
   // Update last-refresh.json snapshot_count
   try {

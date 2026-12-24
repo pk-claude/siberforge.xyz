@@ -269,7 +269,7 @@ async function renderIntensityHeatmap() {
       datasets: coIndexes.map((co, idx) => ({
         label: co,
         data: heatmapData[idx],
-        backgroundColor: ['#ff6b6b', '#ffa500', '#ffeb3b', '#4caf50'][idx],
+        backgroundColor: ['#f7a700', '#5aa6ff', '#3fd17a', '#ef6b6b'][idx],
         borderColor: 'transparent'
       }))
     },
@@ -300,8 +300,8 @@ async function renderAIShareChart() {
   
   // Compute total capex and AI-attributable share
   const datasets = [];
-  const aiColors = ['#ff6b6b', '#ffa500', '#ffeb3b', '#4caf50'];
-  const nonAiColors = ['#ffb3b3', '#ffc2a3', '#fff9c4', '#a5d6a7'];
+  const aiColors = ['#f7a700', '#5aa6ff', '#3fd17a', '#ef6b6b'];
+  const nonAiColors = aiColors.map(c => c + '55');
   
   for (let i = 0; i < HYPERSCALER_COMPANIES.length; i++) {
     const co = HYPERSCALER_COMPANIES[i];

@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="/lib/dashboard.css" />
 <link rel="stylesheet" href="/macro/cycle/cycle.css" />
 <link rel="stylesheet" href="/tools/backtest/backtest.css" />
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
+<script defer src="/lib/vendor/chartjs-adapter-date-fns-3.0.0.bundle.min.js"></script>
 <script defer src="/lib/chart-theme.js"></script>
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
@@ -17,7 +17,6 @@
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
 <link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
 </head>
 <body data-section="tools" data-page="backtest" data-page-sub="Regime Backtest" data-page-status-text="Ready">
 
@@ -52,7 +51,7 @@
       <strong>60/40</strong> = 60% SPY + 40% IEF (7-10Y Treasury), rebalanced monthly.
     </p>
   </div>
-  <div class="bt-chart-wrap"><canvas id="chart-equity"></canvas></div>
+  <div class="bt-chart-wrap"><canvas id="chart-equity" data-range="Max"></canvas></div>
 </section>
 
 <!-- Metrics table -->

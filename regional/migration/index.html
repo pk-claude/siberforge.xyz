@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/lib/dashboard.css" />
 <link rel="stylesheet" href="/macro/cycle/cycle.css" />
 <link rel="stylesheet" href="/regional/regional.css" />
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 <script defer src="/lib/chart-theme.js"></script>
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
@@ -16,7 +16,6 @@
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
 <link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
 </head>
 <body data-section="regional" data-page="migration" data-page-sub="Migration" data-page-status-text="Ready">
 <section class="cycle-intro">
@@ -30,20 +29,19 @@
 </section>
 
 <div class="reg-snapshot-banner">
-  <strong>Snapshot data.</strong> Net migration figures below are most-recent IRS SOI county-to-county
-  migration data, expressed as % of state population. IRS releases annually with ~18-month lag.
-  Refresh this page's data when new vintage drops.
+  <strong>Approximate figures.</strong> The migration rates below were entered by hand for 2019 to 2023. They are not
+  linked to the IRS files, and no exact source table is on record. Read the ranking, not the decimals.
 </div>
 
 <section class="cycle-section">
   <div class="cycle-section-head">
-    <h2>Net domestic migration &mdash; latest year, % of state population</h2>
+    <h2>Net domestic migration &mdash; one year, % of state population</h2>
     <p class="cycle-section-sub">
       Positive = net inflow of US residents from other states; negative = net outflow.
       International immigration excluded so this isolates pure domestic preference signal.
     </p>
   </div>
-  <div class="reg-chart-wrap" style="height:600px"><canvas id="chart-migration"></canvas></div>
+  <div class="reg-chart-wrap" style="height:860px"><canvas id="chart-migration"></canvas></div>
   <p class="cycle-note" id="note-migration"></p>
 </section>
 
@@ -78,7 +76,7 @@
 </section>
 
 <footer>
-  <span>Source: IRS Statistics of Income (SOI) county-to-county migration. Snapshot vintage refreshed quarterly.</span>
+  <span>Based on IRS Statistics of Income migration data, entered by hand; not refreshed.</span>
 </footer>
 
 <script type="module" src="/regional/migration/migration.js"></script>

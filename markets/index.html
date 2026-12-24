@@ -4,142 +4,48 @@
 <meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Siberforge &mdash; Markets</title>
-<link rel="stylesheet" href="/lib/dashboard.css" />
-<style>
-/* markets.html — page-specific layout above the shared ticker drilldown DOM */
-.markets-banner-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 14px 24px 0;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.markets-banner-head h1 {
-  font-size: 18px;
-  margin: 0;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-}
-.markets-banner-head .markets-sub {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.45;
-  margin: 4px 0 0;
-}
-
-.markets-detail {
-  margin-top: 8px;
-  border-top: 1px solid var(--line);
-  padding-top: 4px;
-}
-.quote-tile.is-selected {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-</style>
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script defer src="/lib/chart-theme.js"></script>
+<title>Siberforge &mdash; US stock market</title>
+<meta name="description" content="The S&amp;P 500 and its 11 sectors: returns, what drove the index, distance from the high, and breadth." />
+<link rel="canonical" href="https://www.siberforge.xyz/markets/" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Siberforge" />
+<meta property="og:title" content="Siberforge — US stock market" />
+<meta property="og:description" content="The S&amp;P 500 and its 11 sectors: returns, what drove the index, distance from the high, and breadth." />
+<meta property="og:url" content="https://www.siberforge.xyz/markets/" />
+<meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/macro/cycle/cycle.css" />
-<link rel="stylesheet" href="/lib/page.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-section="markets" data-page="markets" data-page-hub="true" data-page-sub="Markets" data-page-status-text="Initializing…">
-
-<header class="sf-page-head">
-  <div class="sf-eyebrow">Markets &middot; US equities &amp; sectors</div>
-  <h1>US equities: trend, breadth and leadership</h1>
-  <p class="sf-dek" id="mk-verdict">Reading the data&hellip;</p>
-  <div class="sf-meta">Prices: Yahoo Finance daily adjusted closes (total return); intraday quotes: Finnhub. Volatility: CBOE VIX via FRED. Macro context: <a href="/macro/">State of the Cycle</a>.</div>
-</header>
-<section class="cycle-section">
-  <div class="cycle-chart-row sf-split">
-    <div class="sf-card sf-table-wrap"><h3>Sector scoreboard</h3><table class="sf-table" id="mk-sectors"></table></div>
-    <div class="cycle-tiles" id="mk-breadth"></div>
-  </div>
-</section>
-<div class="section-head" style="padding:0 24px"><h2 style="font-size:15px">Single-ticker detail &middot; click any tile</h2></div>
-
-<!-- Banner: live quotes strip. Same DOM hook as the Regime page so the quotes
-     module from dashboard.js can populate it identically. -->
-<section class="quotes" id="quotes-strip"></section>
-
-<!-- Selected ticker drilldown: same DOM ids as ticker.html so the rendering
-     logic is identical. markets.js swaps the active symbol on hashchange. -->
-<div class="markets-detail">
-  <section class="ticker-hero">
-    <div class="ticker-headline">
-      <div class="ticker-symbol-block">
-        <div class="ticker-symbol" id="t-symbol">&mdash;</div>
-        <div class="ticker-name" id="t-name">&mdash;</div>
-      </div>
-      <div class="ticker-price-block">
-        <div class="ticker-price" id="t-price">&mdash;</div>
-        <div class="ticker-change" id="t-change">&mdash;</div>
-      </div>
-      <div class="ticker-meta-block">
-        <div class="ticker-meta-row"><span class="t-meta-label">Open</span> <span id="t-open">&mdash;</span></div>
-        <div class="ticker-meta-row"><span class="t-meta-label">Day H/L</span> <span id="t-hilo">&mdash;</span></div>
-        <div class="ticker-meta-row"><span class="t-meta-label">Prev close</span> <span id="t-prevclose">&mdash;</span></div>
-      </div>
-
-    </div>
-    <p class="ticker-profile" id="t-profile"></p>
-  </section>
-
-  <section class="ticker-chart-section">
-    <div class="ticker-chart-controls">
-      <div class="control-group">
-        <span class="control-label">Period</span>
-        <div class="control-tabs">
-          <button class="period-tab" data-y="1">1Y</button>
-          <button class="period-tab active" data-y="5">5Y</button>
-          <button class="period-tab" data-y="10">10Y</button>
-          <button class="period-tab" data-y="30">Max</button>
-        </div>
-      </div>
-      <div class="control-group">
-        <span class="control-label">Mode</span>
-        <div class="control-tabs">
-          <button class="chart-mode-tab active" data-m="normalized">Normalized vs SPY</button>
-          <button class="chart-mode-tab" data-m="absolute">Absolute price</button>
-        </div>
-      </div>
-      <div id="t-chart-stats" class="ticker-chart-stats"></div>
-    </div>
-    <div class="ticker-chart-wrap"><canvas id="ticker-chart"></canvas></div>
-    <p class="note" id="t-chart-note"></p>
-  </section>
-
-  <section class="ticker-grid">
-    <div class="ticker-holdings">
-      <h2>Top Holdings <span class="t-as-of" id="t-holdings-asof"></span></h2>
-      <div id="t-holdings-table"></div>
-      <p class="t-holdings-note" id="t-holdings-note"></p>
-    </div>
-    <div class="ticker-news">
-      <h2>Relative strength vs SPY <span class="t-as-of">1 year, rebased</span></h2>
-      <div class="cycle-chart-wrap" style="height:320px"><canvas id="mk-rel"></canvas></div>
-    </div>
-  </section>
-</div>
-
-<footer>
-  <span>Quotes via Finnhub. Daily history via Yahoo Finance (adjusted close). Not investment advice.</span>
-  <span id="last-updated"></span>
-</footer>
-
-<script type="module" src="/markets/markets.js"></script>
-<script src="/lib/ui.js"></script>
-<script src="/lib/chart-range.js"></script>
-<script type="module" src="/markets/breadth.js"></script>
+<body data-section="markets" data-page="markets">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">US stock market</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div></header>
+<section id="kpis"></section>
+<section id="charts"></section>
+<section id="sectors"></section>
+<section id="prices"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p>S&amp;P 500 index level and VIX from FRED (SP500, VIXCLS; FRED carries the last ten years of the index), with the newest close from Yahoo Finance until FRED has it. Everything else is computed from Yahoo Finance daily closes adjusted for dividends and splits: SPY (S&amp;P 500), QQQ (Nasdaq-100), IWM (Russell 2000), RSP (S&amp;P 500, equal weight) and the 11 sector SPDR funds.</p>
+  <p><b>Breadth.</b> A sector counts as rising when its latest close is above the average of its last 200 closes. &ldquo;Equal weight less S&amp;P 500&rdquo; is the three-month return of RSP minus SPY, in percentage points.</p>
+  <p><b>Returns.</b> One month, three months and one year are 30, 91 and 365 calendar days. &ldquo;This year&rdquo; runs from the last close of the previous year.</p>
+  <p><b>Index or fund.</b> The sentence at the top, the first three numbers and the first two charts use the index itself, without dividends. The sector bars, the ratios and the table use funds with dividends, so SPY shows a slightly higher return than the index.</p>
+</details>
+</main>
+<script type="module" src="/markets/equities.js"></script>
 </body>
 </html>

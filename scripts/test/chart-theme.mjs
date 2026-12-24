@@ -4,8 +4,8 @@ import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
 
 const dom = new JSDOM(`<!doctype html><html data-theme="dark"><head>
-<style>:root{--muted:#8a94a3;--text:#e5e9ee;--panel:#13171c;--line:#232b35}
-:root[data-theme="light"]{--muted:#5a6470;--text:#1a2028;--panel:#ffffff;--line:#d8dee5}</style>
+<style>:root{--muted:#8a94a3;--text:#e5e9ee;--panel:#13171c;--line:#232b35;--c4:#c98a1b;--grid:rgba(255,255,255,0.07)}
+:root[data-theme="light"]{--muted:#5a6470;--text:#1a2028;--panel:#ffffff;--line:#d8dee5;--c4:#a86a00;--grid:rgba(26,32,40,0.08)}</style>
 </head><body></body></html>`, { runScripts: 'outside-only' });
 const w = dom.window;
 
@@ -21,15 +21,14 @@ w.eval(readFileSync(process.cwd() + '/lib/chart-theme.js', 'utf8'));
 const errors = [];
 const t = (label, fn) => { try { fn(); console.log('  PASS', label); } catch (e) { console.log('  FAIL', label, '--', e.message); errors.push(label); } };
 
-t('plugin registered', () => { if (plugins.length !== 1) throw new Error('n=' + plugins.length); });
+t('theme and crosshair plugins registered', () => { const ids = plugins.map(p => p.id).join(); if (ids !== 'siberforgeTheme,siberforgeCrosshair') throw new Error(ids); });
 
-// A config copied from macro/regime/dashboard.js
-const chart = { options: {
+// The shape of a config on an older page, drawn with dark-theme literals.
+const chart = { config: { type: 'line' }, options: {
   plugins: { legend: { labels: { color: '#e5e9ee' } },
              tooltip: { backgroundColor: '#13171c', borderColor: '#232b35' } },
   scales: { x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3' } } },
-  data: { datasets: [{ borderColor: '#f7a700' }] },
-} };
+}, data: { datasets: [{ borderColor: '#f7a700', borderWidth: 3, tension: 0.4 }, { borderColor: '#123456' }] } };
 
 plugins[0].beforeUpdate(chart);
 t('dark: tick colour resolved to --muted', () => {
@@ -40,9 +39,17 @@ t('dark: grid stays low-alpha white', () => {
   const v = chart.options.scales.x.grid.color;
   if (!/255,255,255/.test(v)) throw new Error(v);
 });
-t('dataset colours untouched', () => {
-  const v = chart.options.data.datasets[0].borderColor;
-  if (v !== '#f7a700') throw new Error(v);
+t('old series colour becomes the palette token', () => {
+  const v = chart.data.datasets[0].borderColor;
+  if (v !== '#c98a1b') throw new Error(v);
+});
+t('unknown series colour untouched', () => {
+  const v = chart.data.datasets[1].borderColor;
+  if (v !== '#123456') throw new Error(v);
+});
+t('lines are straight and at most 2px', () => {
+  const ds = chart.data.datasets[0];
+  if (ds.tension !== 0 || ds.borderWidth !== 2) throw new Error(ds.tension + ' / ' + ds.borderWidth);
 });
 
 // Flip to light and re-run, as the themechange listener does.
@@ -63,6 +70,11 @@ t('light: tooltip bg follows the theme', () => {
 t('light: grid inverts to dark ink', () => {
   const v = chart.options.scales.x.grid.color;
   if (!/26,32,40/.test(v)) throw new Error(v);
+});
+
+t('light: series colour follows the theme', () => {
+  const v = chart.data.datasets[0].borderColor;
+  if (v !== '#a86a00') throw new Error(v);
 });
 
 // Flip back: must map from the ORIGINAL literal, not the substituted one.

@@ -4,132 +4,51 @@
 <meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Siberforge &mdash; Recession signals</title>
-<meta name="description" content="Four recession triggers (labor, rates, credit, activity) with each signal's track record and false alarms against NBER dates." />
+<title>Siberforge &mdash; Recession signals: the record</title>
+<meta name="description" content="Four recession signals tested against every NBER recession on file, false alarms included." />
 <link rel="canonical" href="https://www.siberforge.xyz/macro/recession/" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Siberforge" />
-<meta property="og:title" content="Siberforge — Recession signals" />
-<meta property="og:description" content="Four recession triggers (labor, rates, credit, activity) with each signal's track record and false alarms against NBER dates." />
+<meta property="og:title" content="Siberforge — Recession signals: the record" />
+<meta property="og:description" content="Four recession signals tested against every NBER recession on file, false alarms included." />
 <meta property="og:url" content="https://www.siberforge.xyz/macro/recession/" />
 <meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-<link rel="stylesheet" href="/macro/indicators/styles.css" />
 <!-- Recession signals: four threshold triggers (labor, rates, credit, activity) with a live track record. Logic in recession-core.js. -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uplot@1.6.31/dist/uPlot.min.css" />
-<script src="https://cdn.jsdelivr.net/npm/uplot@1.6.31/dist/uPlot.iife.min.js"></script>
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/lib/page.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body class="recession" data-section="macro" data-page="recession" data-page-sub="Recession signals" data-page-status-text="Ready">
-
-<main class="recession-main">
-
-  <header class="recession-header">
-    <span class="eyebrow">Macro &middot; Recession signals</span>
-    <h1 class="recession-title">Recession signals: how many are on</h1>
-    <p class="recession-sub">
-      Four signals, one per channel (labor, rates, credit, activity), each on or off
-      against a fixed threshold. The score is the count that are on. The table
-      below shows each signal's own track record against NBER recession dates.
-    </p>
-  </header>
-
-  <!-- Big composite gauge -->
-  <section class="gauge-section" id="gauge-section">
-    <div class="gauge-score">
-      <div class="gauge-count" id="gauge-count">—</div>
-      <div class="gauge-denom">of 4 signals triggered</div>
-    </div>
-    <div class="gauge-tier" id="gauge-tier">
-      <span class="tier-label" id="tier-label">Loading…</span>
-      <span class="tier-sub" id="tier-sub"></span>
-    </div>
-    <div class="gauge-dots" id="gauge-dots" aria-label="Signal status summary"></div>
-  </section>
-
-  <!-- component tiles -->
-  <section class="signal-grid" id="signal-grid">
-    <!-- Signals inserted by recession.js -->
-  </section>
-
-  <!-- Historical composite timeline -->
-  <section class="chart-section timeline-section">
-    <div class="timeline-header">
-      <h2>Composite History</h2>
-      <span class="timeline-meta" id="timeline-meta">—</span>
-    </div>
-    <div class="chart-wrap timeline-wrap" id="timeline-chart">
-      <div class="chart-placeholder">Loading historical composite…</div>
-    </div>
-    <p class="timeline-note">
-      Count of triggered signals over time. Orange = 2 signals (elevated),
-      red = 3+ (high). Grey bars mark NBER-dated recessions. Three of the four
-      signals are coincident, so the count mostly confirms recessions as they
-      start; only the yield curve has fired well ahead of them.
-    </p>
-  </section>
-
-  <section class="chart-section">
-    <div class="timeline-header"><h2>Track record</h2><span class="timeline-meta">computed on load from FRED</span></div>
-    <div class="sf-table-wrap" id="calibration">Computing&hellip;</div>
-  </section>
-
-  <!-- Methodology -->
-  <section class="drill-info methodology-section">
-    <div class="info-panel methodology-panel">
-      <h2>Methodology</h2>
-      <div id="methodology-body">
-        <p class="method-crossref">
-          <strong>This is one of two recession reads on the site.</strong> This page counts threshold
-          triggers. The <a href="/macro/cycle/">Cycle Risk Composite</a> scores five signals as percentiles
-          of their own history and averages them. A signal just short of its trigger counts for nothing
-          here and for a lot there, so the two can disagree near thresholds.
-        </p>
-        <dl class="method-list">
-          <dt>Labor: Sahm rule <span class="method-cite">(Sahm, 2019; FRED SAHMREALTIME)</span></dt>
-          <dd>3-month average unemployment rate minus its low over the prior 12 months, using first-release data. Trigger at 0.50pp. It replaces three separate labor triggers (Sahm, 6-month unemployment change, payroll pace) that moved together and made one labor wobble look like three signals.</dd>
-          <dt>Rates: 10Y&minus;3M curve <span class="method-cite">(Estrella &amp; Mishkin 1996)</span></dt>
-          <dd>Monthly average spread; trigger when negative. It inverted before every recession since 1968, with lags of roughly 6 to 18 months, and it also inverted from late 2022 into 2025 without a recession.</dd>
-          <dt>Credit: Baa&minus;10Y spread <span class="method-cite">(Moody's via FRED BAA10Y)</span></dt>
-          <dd>Trigger at 3.00%. Used instead of the ICE BofA high-yield OAS because FRED now publishes only about three years of the ICE series.</dd>
-          <dt>Activity: CFNAI 3-month average <span class="method-cite">(Chicago Fed)</span></dt>
-          <dd>Weighted average of 85 monthly indicators, 0 = trend growth. Trigger below &minus;0.70, the Chicago Fed's own rule of thumb for an increasing likelihood that a recession has begun.</dd>
-        </dl>
-        <p class="method-caveat">
-          <strong>What this is not:</strong> a recession forecast. It's a scoreboard
-          of widely-watched signals. When multiple trip simultaneously, the historical
-          record says recession probability rises — but the composite is not
-          calibrated as a probability model. Read it as "how many canaries are
-          coughing," not "P(recession) = X%."
-        </p>
-      </div>
-    </div>
-  </section>
-
+<body data-section="macro" data-page="recession">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">Recession signals: the record</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="kpis"></section>
+<section id="record"></section>
+<section id="charts"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p><b>Two reads.</b> This page counts triggers that are on or off. The <a href="/macro/cycle/">recession risk score</a> ranks five signals against their own history and averages them. A signal just short of its trigger counts for nothing here and for a lot there, so the two can disagree.</p>
+  <p><b>Labor: Sahm rule (Sahm, 2019; FRED SAHMREALTIME).</b> 3-month average unemployment rate minus its low over the prior 12 months, using first-release data. Trigger at 0.50pp. It replaces three separate labor triggers (Sahm, 6-month unemployment change, payroll pace) that moved together and made one labor wobble look like three signals.</p>
+  <p><b>Rates: 10Y&minus;3M curve (Estrella &amp; Mishkin 1996).</b> Monthly average spread; trigger when negative. It inverted before every recession since 1968, with lags of roughly 6 to 18 months, and it also inverted from late 2022 into 2025 without a recession.</p>
+  <p><b>Credit: Baa&minus;10Y spread (Moody's via FRED BAA10Y).</b> Trigger at 3.00%. Used instead of the ICE BofA high-yield OAS because FRED now publishes only about three years of the ICE series.</p>
+  <p><b>Activity: CFNAI 3-month average (Chicago Fed).</b> Weighted average of 85 monthly indicators, 0 = trend growth. Trigger below &minus;0.70, the Chicago Fed's own rule of thumb for an increasing likelihood that a recession has begun.</p>
+  <p><b>Track record.</b> A recession counts as caught when the signal came on between 24 months before its start and 6 months after. A run of months with the signal on is a false alarm when it began more than 24 months before the next recession and more than 12 months after the last one. The share followed by a recession counts only months outside recessions. It is computed from today&rsquo;s revised data, so the record in real time was somewhat worse.</p>
+  <p><b>What this is not.</b> A forecast. It counts widely watched signals and shows how each has done.</p>
+</details>
 </main>
-
-<footer>
-  Data: <a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED (St. Louis Fed)</a> ·
-  NBER recession dates from the <a href="https://www.nber.org/research/business-cycle-dating" target="_blank" rel="noopener">NBER Business Cycle Dating Committee</a> ·
-  <a href="/macro/">Back to State of the Cycle</a>
-</footer>
-
 <script type="module" src="/macro/recession/recession.js"></script>
-<script src="/lib/ui.js"></script>
-<script src="/macro/indicators/ui.js"></script>
-
 </body>
 </html>

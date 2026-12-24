@@ -183,6 +183,14 @@ function positionTooltip(t, target) {
 }
 
 // ============================ Tile renderer ============================
+const OLD_AFTER_DAYS = { daily: 21, weekly: 35, monthly: 120, quarterly: 240, annual: 800 };
+// Indexes centered on zero have no meaningful % change: show the distance from
+// their own average instead.
+function changeText(ind, deltas) {
+  if (ind.composite && ind.composite.compute === 'yoy') return 'level';
+  if (ind.zeroBased) return `${fmtSigned(deltas?.vsLongTermMean, 1, ' sd')} vs average`;
+  return 'YoY ' + fmtSigned(deltas?.vsLastYear, 1, '%');
+}
 function renderTile(parent, ind) {
   const data = SNAPSHOT?.series?.[ind.id];
   const tile = document.createElement('div');
@@ -193,7 +201,7 @@ function renderTile(parent, ind) {
 
   if (data && data.lastValue != null) {
     const deltas = data.deltas || computeDeltas(data.history, ind.freq, ind.longTermNormYears);
-    const yoyClass = ind.direction === 'lower_better'
+    const yoyClass = ind.zeroBased ? '' : ind.direction === 'lower_better'
       ? (deltas?.vsLastYear < 0 ? 'pos' : deltas?.vsLastYear > 0 ? 'neg' : '')
       : ind.direction === 'higher_better'
       ? (deltas?.vsLastYear > 0 ? 'pos' : deltas?.vsLastYear < 0 ? 'neg' : '')
@@ -205,7 +213,7 @@ function renderTile(parent, ind) {
       ${insightDot}
       <div class="kpi-label">${escape(ind.shortLabel)}</div>
       <div class="kpi-value">${fmtLatest(data.lastValue, ind.decimals, ind.unit)}</div>
-      <div class="kpi-delta ${yoyClass}">${(ind.composite && ind.composite.compute === 'yoy') ? 'level' : ('YoY ' + fmtSigned(deltas?.vsLastYear, 1, '%'))}</div>
+      <div class="kpi-delta ${yoyClass}">${changeText(ind, deltas)}</div>
     `;
     const sparkHolder = document.createElement('div');
     tile.appendChild(sparkHolder);
@@ -219,6 +227,10 @@ function renderTile(parent, ind) {
       badge.textContent = sourceFailing
         ? 'source failing'
         : `stale ${sourceInfo.staleDays}d`;
+      tile.appendChild(badge);
+    } else if (Date.now() - Date.parse(data.lastDate) > (OLD_AFTER_DAYS[ind.freq] || 120) * 864e5) {
+      const badge = document.createElement('div');
+      badge.className = 'stale-badge'; badge.textContent = `to ${data.lastDate.slice(0, 7)}`;
       tile.appendChild(badge);
     }
 

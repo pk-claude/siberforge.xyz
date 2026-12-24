@@ -90,7 +90,7 @@ export function renderWatchBand(host, opts = {}) {
   wrap.className = 'watch-band';
   const head = document.createElement('div');
   head.className = 'watch-band-head';
-  head.innerHTML = `<span class="watch-band-title">⚠ TOP MOVES</span>`;
+  head.innerHTML = `<span class="watch-band-title">Furthest from normal</span>`;
   wrap.appendChild(head);
 
   const cards = document.createElement('div');
@@ -98,12 +98,12 @@ export function renderWatchBand(host, opts = {}) {
   for (const f of list.slice(0, 5)) {
     const card = document.createElement('div');
     card.className = `watch-card watch-${f.class}`;
-    const icon = f.class === 'risk' ? '⚠' : f.class === 'opportunity' ? '✓' : '◯';
+    const kind = f.class === 'risk' ? 'Risk' : f.class === 'opportunity' ? 'Relief' : 'Watch';
+    const norm = (/ vs \d+y avg/.exec(f.rightNow || '') || [''])[0].replace('y avg', '-year average');
     card.innerHTML = `
-      <div class="watch-score">${f.score}</div>
-      <div class="watch-icon">${icon}</div>
+      <div class="watch-kind">${kind}</div>
       <div class="watch-label">${escape(f.shortLabel || f.label)}</div>
-      <div class="watch-z">${formatVariance(f)}</div>
+      <div class="watch-z">${formatVariance(f)}${norm}</div>
       <div class="watch-headline">${escape(f.headline)}</div>
     `;
     card.title = f.rightNow || '';
@@ -138,7 +138,7 @@ export function renderEnvironmentSummary(host) {
         ? `Tighter than ${empPct}% of months since ${startYear}`
         : regimeUC.includes('LOOSE')
           ? `Looser than ${100 - empPct}% of months since ${startYear}`
-          : `Near long-run average since ${startYear}`);
+          : `Normal range, tighter than ${empPct}% of months since ${startYear}`);
 
   // When SCP composite is unavailable, show top-3 movers as fallback signal.
   const fallback = (scpVal == null && Array.isArray(INSIGHTS.all))
@@ -147,10 +147,10 @@ export function renderEnvironmentSummary(host) {
 
   host.innerHTML = `
     <div class="env-head">
-      <div class="env-title">ENVIRONMENT · refresh ${(INSIGHTS.generatedAt || '').slice(0, 10)}</div>
+      <div class="env-title">Updated ${(INSIGHTS.generatedAt || '').slice(0, 10)}</div>
       <div class="env-meta">
         <span class="env-pill env-risk">${s.risks} risks</span>
-        <span class="env-pill env-oppty">${s.opportunities} opportunities</span>
+        <span class="env-pill env-oppty">${s.opportunities} relief</span>
         <span class="env-pill env-watch">${s.watches} watch</span>
       </div>
     </div>
@@ -180,18 +180,18 @@ export function renderEnvironmentSummary(host) {
     `)}
     ${s.topAction ? `
       <div class="env-action env-action-risk">
-        <div class="env-action-label">⚠ TOP ACTION</div>
+        <div class="env-action-label">Largest risk</div>
         <div class="env-action-headline">${escape(s.topAction.headline)}</div>
         <div class="env-action-rightnow">${escape(s.topAction.rightNow || '')}</div>
-        <a class="env-action-drill" href="${pathPrefix()}metric.html?id=${encodeURIComponent(s.topAction.id)}">drill →</a>
+        <a class="env-action-drill" href="${pathPrefix()}metric.html?id=${encodeURIComponent(s.topAction.id)}">Open the series</a>
       </div>
     ` : ''}
     ${s.topOpportunity ? `
       <div class="env-action env-action-oppty">
-        <div class="env-action-label">✓ TOP OPPORTUNITY</div>
+        <div class="env-action-label">Largest relief</div>
         <div class="env-action-headline">${escape(s.topOpportunity.headline)}</div>
         <div class="env-action-rightnow">${escape(s.topOpportunity.rightNow || '')}</div>
-        <a class="env-action-drill" href="${pathPrefix()}metric.html?id=${encodeURIComponent(s.topOpportunity.id)}">drill →</a>
+        <a class="env-action-drill" href="${pathPrefix()}metric.html?id=${encodeURIComponent(s.topOpportunity.id)}">Open the series</a>
       </div>
     ` : ''}
   `;
@@ -212,13 +212,13 @@ export function renderInsightsPage(host) {
   host.innerHTML = `
     <div class="insights-page">
       <div id="env-summary-host"></div>
-      <h2>Top Risks (${risks.length})</h2>
+      <h2>Risks (${risks.length})</h2>
       <div class="insight-grid" id="risks-grid"></div>
-      <h2>Top Opportunities (${oppty.length})</h2>
+      <h2>Relief (${oppty.length})</h2>
       <div class="insight-grid" id="oppty-grid"></div>
-      <h2>On the Inflection (${watches.length})</h2>
+      <h2>Worth watching (${watches.length})</h2>
       <div class="insight-grid" id="watch-grid"></div>
-      <h2>All Active Outliers</h2>
+      <h2>All of them in one table</h2>
       <table class="insights-table">
         <thead><tr><th>Score</th><th>Class</th><th>Metric</th><th>Category</th><th>Headline</th><th>z</th><th>Right now</th></tr></thead>
         <tbody id="insights-tbody"></tbody>
@@ -256,11 +256,9 @@ function fillGrid(id, list) {
   for (const f of list) {
     const card = document.createElement('div');
     card.className = `insight-card insight-${f.class}`;
-    const icon = f.class === 'risk' ? '⚠' : f.class === 'opportunity' ? '✓' : '◯';
     card.innerHTML = `
       <div class="ic-head">
         <span class="ic-score">${f.score}</span>
-        <span class="ic-icon">${icon}</span>
         <a class="ic-label" href="${pathPrefix()}metric.html?id=${encodeURIComponent(f.id)}">${escape(f.label)}</a>
       </div>
       <div class="ic-headline">${escape(f.headline)}</div>

@@ -166,7 +166,7 @@ function renderCohortChart() {
       scales: {
         x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 9 }, callback: v => `${v.toFixed(1)}x` },
              title: { display: true, text: '% pop 25-54 / % pop 65+', color: '#8a94a3', font: { size: 10 } } },
-        y: { grid: { display: false }, ticks: { color: '#e5e9ee', font: { size: 9 } } },
+        y: { grid: { display: false }, ticks: { color: '#e5e9ee', autoSkip: false, font: { size: 10 } } },
       },
     },
   });

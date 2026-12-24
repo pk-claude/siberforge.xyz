@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchWithRetry } from './lib/http.mjs';
 import * as cheerio from 'cheerio';
+import { computeSeries } from './lib/pe-series.mjs';
 import {
   fetchAllFundamentals,
   fetchAllHistory,
@@ -143,8 +144,7 @@ function computePeers(records) {
 // -------------------------------------------------------------------------
 // 3b) Compute Normalized P/E (Shiller-style) + cycle stats per ticker
 //     Uses the historical TTM EPS series (price / trailing-PE at each month)
-//     EXCLUDING the trailing 6 months — which are biased low for tickers
-//     whose latest fiscal year hasn't yet closed (annual data hasn't rolled).
+//     EXCLUDING the trailing 6 months, so the average stays one of the past.
 //     Yahoo's reported eps_t is used as the authoritative "current EPS" for
 //     percentile calculation.
 // -------------------------------------------------------------------------
@@ -162,7 +162,6 @@ function computeNormalized(records, series) {
     const s = series[r.t] || [];
     const px = r.px;
     if (!s.length || px == null || px <= 0) { r.npe = null; r.cycle = null; continue; }
-    // Trim last 6 months — same fix as in our seed script
     const cut = Math.max(0, s.length - 6);
     const epsHist = [];
     for (let i = 0; i < cut; i++) {
@@ -196,74 +195,6 @@ function computeNormalized(records, series) {
     r.cycle      = cycleTag(pctile);
     r.n_months   = epsHist.length;
   }
-}
-
-// -------------------------------------------------------------------------
-// 4) Compute monthly TTM and forward-PF P/E series per ticker
-// -------------------------------------------------------------------------
-function computeSeries(history) {
-  const series = {};
-  for (const h of history) {
-    if (h.err || !h.prices?.length) continue;
-    const prices = h.prices; // [['YYYY-MM', close], ...]
-    const qe = h.qe || [];
-    const ae = h.ae || [];
-    if (!qe.length && !ae.length) continue;
-
-    // monthly index
-    const monthIdx = prices.map(p => p[0]);
-    const monthMap = new Map(monthIdx.map((m, i) => [m, i]));
-    const eps = new Array(monthIdx.length).fill(null);
-    const hasQ = new Array(monthIdx.length).fill(false);
-
-    // Quarterly contributions: each quarter ending at q_date covers 3 months
-    for (const [qstr, q_eps] of qe) {
-      const [y, m] = qstr.slice(0, 7).split('-').map(Number);
-      for (let off = 0; off < 3; off++) {
-        const dy = y, dm = m - off;
-        const adj = dm <= 0 ? { y: dy - 1, m: dm + 12 } : { y: dy, m: dm };
-        const ym = `${adj.y}-${String(adj.m).padStart(2, '0')}`;
-        const idx = monthMap.get(ym);
-        if (idx != null) { eps[idx] = q_eps / 3; hasQ[idx] = true; }
-      }
-    }
-    // Annual fallback: 12 months back from year-end
-    const annual = new Array(monthIdx.length).fill(null);
-    for (const [astr, a_eps] of ae) {
-      const [y, m] = astr.slice(0, 7).split('-').map(Number);
-      for (let off = 0; off < 12; off++) {
-        const dy = y, dm = m - off;
-        const adj = dm <= 0 ? { y: dy - 1, m: dm + 12 } : { y: dy, m: dm };
-        const ym = `${adj.y}-${String(adj.m).padStart(2, '0')}`;
-        const idx = monthMap.get(ym);
-        if (idx != null) annual[idx] = a_eps / 12;
-      }
-    }
-    for (let i = 0; i < eps.length; i++) {
-      if (!hasQ[i]) eps[i] = annual[i];
-    }
-
-    // Compute TTM and forward-PF
-    const out = [];
-    for (let i = 0; i < monthIdx.length; i++) {
-      if (i < 11) continue;
-      const ttmWin = eps.slice(i - 11, i + 1);
-      const ttm = ttmWin.filter(v => v != null).length >= 6 ? ttmWin.reduce((s, v) => s + (v || 0), 0) : null;
-      let fwd = null;
-      if (i + 12 < monthIdx.length) {
-        const fwdWin = eps.slice(i + 1, i + 13);
-        if (fwdWin.filter(v => v != null).length >= 6) {
-          fwd = fwdWin.reduce((s, v) => s + (v || 0), 0);
-        }
-      }
-      const px = prices[i][1];
-      const tpe = (ttm && ttm > 0) ? Math.round((px / ttm) * 100) / 100 : null;
-      const fpe = (fwd && fwd > 0) ? Math.round((px / fwd) * 100) / 100 : null;
-      out.push([monthIdx[i], px, tpe, fpe]);
-    }
-    if (out.length) series[h.t] = out.slice(-60); // last 60 months
-  }
-  return series;
 }
 
 // -------------------------------------------------------------------------

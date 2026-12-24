@@ -18,7 +18,7 @@ const OUT = path.join(ROOT, 'share', 'macro.png');
 const FONT_DIR = path.join(ROOT, 'scripts', 'assets', 'fonts');
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-const C = { bg: '#0b0d10', panel: '#13171c', line: '#2a323d', text: '#e5e9ee', muted: '#8a94a3', accent: '#f7a700', red: '#ef4f5a' };
+const C = { bg: '#0e1217', panel: '#14181e', line: '#28303a', text: '#e6eaef', muted: '#9aa5b3', accent: '#7fb2ee', red: '#ef4f5a' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const sgn = (n, d = 1) => (n > 0 ? '+' : '') + Number(n).toFixed(d);
 
@@ -33,10 +33,10 @@ export async function cardSvg(state) {
     state.inflation ? [`${state.inflation.core12.toFixed(1)}%`, 'core PCE inflation', `goal 2%, ${state.inflation.dir || 'steady'}`] : null,
     state.scores.cycle ? [`${state.scores.cycle.score}/100`, 'cycle risk', state.scores.cycle.phase.toLowerCase()] : null,
     state.recession.curveOdds != null ? [`${Math.round(state.recession.curveOdds)}%`, 'curve-model odds', '12 months ahead'] : null,
-    state.policy.realFF != null ? [`${sgn(state.policy.realFF, 1)}%`, 'real fed funds', state.policy.stance] : null,
+    state.policy.realFF != null ? [`${sgn(state.policy.realFF, 1)}%`, 'real fed funds', state.policy.stance.replace('accommodative', 'easy').replace('restrictive', 'tight')] : null,
   ].filter(Boolean);
   const quad = quadrantSvg(state.trail.map(p => ({ ym: p.ym, g: p.g, i: p.i, r: p.r })), {
-    size: 470, call: h.regime, band: 0.25, avg: state.call ? { g: state.call.g, i: state.call.i } : null, font: 'Inter', palette: { text: C.text, muted: C.muted, line: C.line, panel: C.panel },
+    size: 470, call: h.regime, band: 0.25, avg: state.call ? { g: state.call.g, i: state.call.i } : null, font: 'Inter', palette: { text: C.text, muted: C.muted, line: C.line, panel: C.panel, accent: '#4a90dc' },
   });
   const titleSize = h.title.length > 13 ? 70 : h.title.length > 11 ? 92 : 108;
   const chipW = 60 + (h.conviction.length + 11) * 11.2;
@@ -44,16 +44,16 @@ export async function cardSvg(state) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" style="font-family:Inter">
   <rect width="1200" height="630" style="fill:${C.bg}"/>
-  <rect x="0" y="0" width="1200" height="6" style="fill:${h.color || C.accent}"/>
+  <rect x="0" y="0" width="1200" height="6" style="fill:${C.accent}"/>
   <rect x="682" y="48" width="486" height="534" rx="10" style="fill:${C.panel};stroke:${C.line};stroke-width:1"/>
   <g transform="translate(690 78)">${quad}</g>
 
   <text x="64" y="92" style="font-size:30px;font-weight:800;letter-spacing:1px"><tspan style="fill:${C.text}">SIBER</tspan><tspan dx="10" style="fill:${C.red}">FORGE</tspan></text>
-  <text x="64" y="150" style="fill:${C.accent};font-size:17px;font-weight:600;letter-spacing:3px">WHERE THE US CYCLE STANDS  ·  ${esc(month.toUpperCase())}</text>
+  <text x="64" y="150" style="fill:${C.muted};font-size:20px;font-weight:600">Where the US cycle stands, ${esc(month)}</text>
 
-  <text x="60" y="${titleSize > 100 ? 268 : 258}" style="fill:${h.color || C.text};font-size:${titleSize}px;font-weight:800;letter-spacing:-3px">${esc(h.title)}</text>
+  <text x="60" y="${titleSize > 100 ? 268 : 258}" style="fill:${C.text};font-size:${titleSize}px;font-weight:800;letter-spacing:-3px">${esc(h.title)}</text>
   ${h.conviction ? `<rect x="64" y="294" width="${chipW.toFixed(0)}" height="36" rx="18" style="fill:none;stroke:${C.line};stroke-width:1.5"/>
-  <text x="${(64 + chipW / 2).toFixed(0)}" y="318" text-anchor="middle" style="fill:${C.muted};font-size:15px;font-weight:600;letter-spacing:2.2px">${esc(h.conviction.toUpperCase())} CONVICTION</text>` : ''}
+  <text x="${(64 + chipW / 2).toFixed(0)}" y="318" text-anchor="middle" style="fill:${C.muted};font-size:15px;font-weight:600">${esc(cap(h.conviction))} conviction</text>` : ''}
   <text x="64" y="380" style="fill:${C.text};font-size:25px;font-weight:400">${esc(cap(l1 || ''))}${l2 ? ',' : '.'}</text>
   ${l2 ? `<text x="64" y="414" style="fill:${C.text};font-size:25px;font-weight:400">${esc(l2)}.</text>` : ''}
 

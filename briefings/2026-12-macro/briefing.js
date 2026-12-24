@@ -6,17 +6,13 @@
 // reported comps) are constants below, each with its source in the
 // methodology block of index.html.
 import { fred, last, at, yoy, combine, recessionRanges, setStatus, snapshotTime, dayName, monthName, esc } from '/lib/sf-kit.js';
+import { NAR_ANNUAL } from '/lib/nar-annual.js';
 
 // ---------- fixed figures ----------
 const OUTSTANDING_RATE = 4.4;            // FHFA NMDB, avg rate on outstanding mortgages, Q2 2026
 const LOCK_IN = [                        // FHFA NMDB, share of outstanding loans by rate, Q2 2026
   ['Below 3%', 19.2], ['3% to 4%', 29.9], ['4% to 5%', 16.5], ['5% to 6%', 12.0], ['6% and above', 22.5],
 ];
-const NAR_ANNUAL = {                     // NAR existing-home sales, millions, calendar-year totals (2007-2010 as rebenchmarked by NAR in 2011)
-  2000: 5.17, 2001: 5.33, 2002: 5.63, 2003: 6.18, 2004: 6.78, 2005: 7.08, 2006: 6.48, 2007: 5.03,
-  2008: 4.11, 2009: 4.34, 2010: 4.19, 2011: 4.26, 2012: 4.66, 2013: 5.09, 2014: 4.94, 2015: 5.25,
-  2016: 5.45, 2017: 5.51, 2018: 5.34, 2019: 5.34, 2020: 5.64, 2021: 6.12, 2022: 5.03, 2023: 4.09, 2024: 4.06,
-};
 const HD_Q3 = { comp: 2.2, ticket: 3.0, trans: -0.5, ticketUsd: 93.09 }; // Q3 FY2026 release
 const FOMC = { date: '2026-12-09', label: 'Fed rate decision (FOMC)' };
 
@@ -261,7 +257,7 @@ async function main() {
   const last12 = ehs.slice(-12);
   const ehs12 = last12.length === 12 ? mean(last12) / 1e6 : null;
   const narYears = Object.keys(NAR_ANNUAL);
-  const narAvg = narYears.reduce((s, y) => s + NAR_ANNUAL[y], 0) / narYears.length;
+  const narNorm = narYears.filter(y => y <= '2024'), narAvg = narNorm.reduce((s, y) => s + NAR_ANNUAL[y], 0) / narNorm.length;
   const nhs = get('HSN1F'), starts = get('HOUST'), supply = get('MSACSR');
   const resc = yoy(get('PRRESCONS'));
   const nhsL = last(nhs), supL = last(supply), rescL = last(resc);
@@ -312,7 +308,7 @@ async function main() {
       { x: ffL.date, y: ffL.value, text: `Now ${f2(ffL.value)}%`, color: C.blue, side: 'left', dy: -9 },
     ].filter(Boolean),
   });
-  $('an-ff').innerHTML = `The rate is <b>${f2(ffL.value)}%</b>, below its ${f1(ffAvg)}% long-run average. Subtract inflation and it is about <b>${sg(realL.value, 1)}%</b> in real terms: ${realL.value > 1 ? 'tight enough to slow spending' : realL.value > 0 ? 'only mildly tight' : 'still loose'}. Markets expect a hike on Dec 9.`;
+  $('an-ff').innerHTML = `The rate is <b>${f2(ffL.value)}%</b>, below its ${f1(ffAvg)}% long-run average. Subtract inflation and it is about <b>${sg(realL.value, 1)}%</b> in real terms: ${realL.value > 1 ? 'tight enough to slow spending' : realL.value > 0 ? 'only mildly tight' : 'still loose'}.${lastMove ? ` The Fed last ${lastMove.d > 0 ? 'raised' : 'cut'} it in ${monthName(lastMove.date)}.` : ''}`;
   $('tk2').textContent = `Inflation is ${f1(cpiL.value)}% against a 2% goal.`;
 
   ts('ch-core', [
@@ -412,7 +408,7 @@ async function main() {
     colors: vals.map((v, i) => (i === vals.length - 1 && ehs12 ? C.red : v < narAvg ? 'rgba(247,167,0,0.55)' : C.accent)),
     lines: [{ value: narAvg, label: `2000–2024 avg ${narAvg.toFixed(1)}M`, color: C.grey }],
   });
-  $('an-ehs').innerHTML = `The last 12 months averaged <b>${ehs12 ? ehs12.toFixed(2) + 'M' : '—'}</b> sales, about <b>${ehs12 ? f1(narAvg - ehs12) : '—'} million fewer</b> moves a year than the long-run norm, and below even 2008&ndash;2011. October's ${f2(ehsL.value / 1e6)}M pace was the lowest since 2010.`;
+  $('an-ehs').innerHTML = `The last 12 months averaged <b>${ehs12 ? ehs12.toFixed(2) + 'M' : '—'}</b> sales, about <b>${ehs12 ? f1(narAvg - ehs12) : '—'} million fewer</b> moves a year than the long-run norm, and below even 2008&ndash;2011. The ${monthName(ehsL.date)} pace of ${f2(ehsL.value / 1e6)}M was the lowest since 2010.`;
   bars('ch-hd', ['US comp sales', 'Avg ticket', 'Transactions'], [HD_Q3.comp, HD_Q3.ticket, HD_Q3.trans], {
     label: 'vs year ago', values: true, fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%', tick: v => v + '%', yMin: -1.5, yMax: 4,
     colors: [C.accent, C.green, C.red], lines: [{ value: 0, label: '', color: C.grey }],
@@ -557,7 +553,7 @@ const PAGE_URL = 'https://www.siberforge.xyz/briefings/2026-12-macro/';
 let qrLib = null;
 async function qrSvg(cell) {
   try {
-    if (!qrLib) { const mod = await import('https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.mjs'); qrLib = mod.default || mod.qrcode || mod; }
+    if (!qrLib) { const mod = await import('/lib/vendor/qrcode-2.0.4.mjs'); qrLib = mod.default || mod.qrcode || mod; }
     const q = qrLib(0, 'M'); q.addData(PAGE_URL); q.make();
     return q.createSvgTag({ cellSize: cell, margin: 2, scalable: true });
   } catch (e) { return ''; }

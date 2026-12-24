@@ -1,6 +1,8 @@
 // Vercel serverless function: proxies real-time quotes + historical candles + news.
 //   /api/stocks?mode=quote      -> live prices for given symbols (Finnhub, 60s cache)
-//   /api/stocks?mode=history    -> daily closes for last N years (Yahoo, 24h cache)
+//   /api/stocks?mode=history    -> daily closes for last N years (Yahoo, 30 min cache)
+//   /api/stocks?mode=board      -> the front page's market row: a fixed list of
+//                                  indexes, futures and the 10-year yield (Yahoo, 5 min cache)
 //   /api/stocks?mode=catalog    -> ticker catalog (the curated SPY+sector list)
 //   /api/stocks?mode=news       -> recent company news (Finnhub free tier)
 //
@@ -112,6 +114,26 @@ async function yahooHistory(symbol, years) {
   return { symbol, closes: out };
 }
 
+// ---- Yahoo Finance (the market row: latest price, previous close, one year) ----
+// The list is fixed here: index and futures symbols (^GSPC, CL=F) are not
+// accepted from the query string.
+export const BOARD = ['^GSPC', '^NDX', '^RUT', '^VIX', '^TNX', 'CL=F', 'GC=F', 'DX-Y.NYB'];
+export async function yahooBoard(symbol) {
+  const res = await fetch(`${YAHOO_BASE}/${encodeURIComponent(symbol)}?range=1y&interval=1d`, { headers: { 'User-Agent': 'Mozilla/5.0 (siberforge-dashboard)' } });
+  if (!res.ok) throw new Error(`Yahoo ${symbol} ${res.status}`);
+  const r = (await res.json())?.chart?.result?.[0], m = r?.meta || {}, close = r?.indicators?.quote?.[0]?.close || [];
+  // Bars carry the exchange's own calendar day.
+  const day = t => new Date((t + (m.gmtoffset || 0)) * 1000).toISOString().slice(0, 10);
+  const closes = (r?.timestamp || []).map((t, i) => ({ date: day(t), value: close[i] })).filter(o => Number.isFinite(o.value));
+  const price = m.regularMarketPrice, time = m.regularMarketTime;
+  if (!Number.isFinite(price) || !Number.isFinite(time) || closes.length < 2) throw new Error(`Yahoo ${symbol}: no price`);
+  // The last bar can be today's unfinished one, so the previous close is the
+  // last bar from an earlier day than the price.
+  const before = closes.filter(o => o.date < day(time)), prev = before[before.length - 1];
+  const round = v => Math.round(v * 1e4) / 1e4;
+  return { symbol, price: round(price), prev: prev ? round(prev.value) : null, time: new Date(time * 1000).toISOString(),
+    closes: [...before.map(o => ({ date: o.date, value: round(o.value) })), { date: day(time), value: round(price) }] };
+}
 
 // ---- Finnhub (quarterly financials) ----
 async function finnhubFinancials(symbol, key) {
@@ -175,6 +197,14 @@ export default async function handler(req, res) {
     return res.status(200).json({ tickers: TICKERS });
   }
 
+  // One failed symbol leaves a gap; the page falls back to FRED for it.
+  if (mode === 'board') {
+    const got = (await Promise.allSettled(BOARD.map(yahooBoard))).filter(r => r.status === 'fulfilled').map(r => r.value);
+    if (!got.length) return res.status(502).json({ error: 'no market prices available' });
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=300');
+    return res.status(200).json({ board: got, ts: Date.now(), source: 'yahoo' });
+  }
+
   // For the open modes (quote/history/news), allow any well-formed symbol.
   const allowAny = mode === 'quote' || mode === 'history' || mode === 'news' || mode === 'financials';
   const requested = (req.query.symbols || '').trim();
@@ -204,7 +234,8 @@ export default async function handler(req, res) {
     if (mode === 'history') {
       const years = Math.max(1, Math.min(30, Number(req.query.years) || 10));
       const series = await Promise.all(symbols.map(s => yahooHistory(s, years)));
-      res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=172800');
+      // Short, so a page opened after the close shows the close. It was 24 hours.
+      res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=1800');
       return res.status(200).json({ series, ts: Date.now(), source: 'yahoo' });
     }
 

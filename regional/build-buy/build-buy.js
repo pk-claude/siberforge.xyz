@@ -1,100 +1,35 @@
-const state = { mspus: [], mspnhsus: [], spread: [] };
+// New vs existing homes: which one buyers are choosing, what each costs, and
+// how much of each is for sale. MSPUS and MSPNHSUS both cover NEW homes, so
+// existing prices come from Case-Shiller (repeat sales of the same homes).
+import { page, lede, releases, kpis, charts } from '/lib/desk.js';
+import { F, avg, lvl, yoyM } from '/lib/metrics.js';
+import { fred, last } from '/lib/sf-kit.js';
+import { NAR_ANNUAL } from '/lib/nar-annual.js';
 
-function el(id) { return document.getElementById(id); }
-function fmt(n, d = 2) { return Number.isFinite(n) ? n.toFixed(d) : '—'; }
-function setStatus(kind, text) {
-  el('refresh-indicator').className = `dot ${kind}`;
-  el('refresh-text').textContent = text;
-}
-async function fetchJSON(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url} -> ${res.status}`);
-  return res.json();
-}
-function latestValue(s) { return s && s.length ? s[s.length - 1] : null; }
+const EXISTING_2025 = 414400;             // NAR median price, all of 2025 (January 2026 release)
+const mean = a => a.reduce((t, o) => t + o.value, 0) / a.length;
+const year = (a, y) => a.filter(o => o.date.startsWith(y));
 
-async function loadData() {
-  setStatus('stale', 'Loading new + existing home prices…');
-  const j = await fetchJSON('/api/fred?series=MSPUS,MSPNHSUS&start=1990-01-01');
-  for (const s of j.series) {
-    if (s.id === 'MSPUS') state.mspus = s.observations;
-    if (s.id === 'MSPNHSUS') state.mspnhsus = s.observations;
-  }
-  // Compute spread by aligning quarterly dates
-  const exMap = new Map(state.mspus.map(o => [o.date, o.value]));
-  state.spread = [];
-  for (const o of state.mspnhsus) {
-    if (!exMap.has(o.date)) continue;
-    const ex = exMap.get(o.date), nw = o.value;
-    if (!ex || !nw) continue;
-    const pct = (nw / ex - 1) * 100;
-    state.spread.push({ date: o.date, value: pct });
-  }
-}
-
-function renderPrices() {
-  new Chart(el('chart-prices').getContext('2d'), {
-    type: 'line',
-    data: { datasets: [
-      { label: 'Existing-home median (MSPUS)', data: state.mspus.map(o => ({ x: o.date, y: o.value })),
-        borderColor: '#5a9cff', borderWidth: 1.6, pointRadius: 0, fill: false, tension: 0.1 },
-      { label: 'New-home median (MSPNHSUS)', data: state.mspnhsus.map(o => ({ x: o.date, y: o.value })),
-        borderColor: '#f7a700', backgroundColor: 'rgba(247, 167, 0, 0.10)', borderWidth: 1.8, pointRadius: 0, fill: true, tension: 0.1 },
-    ] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: { legend: { labels: { color: '#e5e9ee', font: { size: 11 } } },
-                 tooltip: { backgroundColor: '#13171c', borderColor: '#232b35', borderWidth: 1 } },
-      scales: {
-        x: { type: 'time', time: { unit: 'year' }, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 10 } } },
-        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 10 }, callback: v => `$${(v/1000).toFixed(0)}K` },
-             title: { display: true, text: 'Median price (USD)', color: '#8a94a3', font: { size: 11 } } },
-      },
-    },
+page(async () => {
+  const d = await fred(['HSN1F', 'EXHOSLUSM495S', 'MSACSR', 'HOSSUPUSM673N', 'MSPUS', 'CSUSHPISA', 'MORTGAGE30US', 'HOUST', 'HOUST1F'], '1990-01-01');
+  const share = (n, e) => n / (n + e) * 100, years = Object.keys(NAR_ANNUAL);
+  const cats = [...years, '12 mo'], shares = years.map(y => share(mean(year(d.HSN1F, y)) / 1000, NAR_ANNUAL[y]));
+  const now = share(mean(d.HSN1F.slice(-12)) / 1000, mean(d.EXHOSLUSM495S.slice(-12)) / 1e6); shares.push(now);
+  const typical = shares.slice(0, -1).reduce((a, b) => a + b, 0) / years.length;
+  const newYoy = last(yoy4(d.MSPUS)), oldYoy = last(yoyM(d.CSUSHPISA)), new25 = mean(year(d.MSPUS, '2025'));
+  const supN = last(d.MSACSR), supE = last(d.HOSSUPUSM673N), pct = F.pct(1), dir = v => `${v >= 0 ? 'up' : 'down'} ${pct(Math.abs(v))}`;
+  lede({
+    lede: `New homes are ${F.num(0)(now)}% of home sales${now > typical + 1 ? `, against ${F.num(0)(typical)}% on average since 2000` : now < typical - 1 ? `, below the ${F.num(0)(typical)}% average since 2000` : ', about the average since 2000'}.`,
+    body: `Owners with old, cheap mortgages are not listing, so buyers turn to builders. New homes used to cost clearly more than existing ones. In 2025 the two were level: the median new home averaged <b>${F.usd(0)(new25)}</b> and the median existing home <b>${F.usd(0)(EXISTING_2025)}</b>. Since then new-home prices are ${dir(newYoy.value)} from a year ago and existing-home prices are ${dir(oldYoy.value)}. Builders have <b>${F.num(1)(supN.value)} months</b> of homes to sell; for existing homes it is <b>${F.num(1)(supE.value)}</b>.`,
   });
-}
+  kpis('kpis', ['newhomes', 'existing', 'supply', 'starts', 'prices', 'mortgage'], d);
+  await releases('releases', ['New Home Sales', 'Existing Sales', 'Case-Shiller', 'Housing Starts']);
+  await charts('charts', [
+    { title: 'New homes as a share of home sales', unit: '% of all home sales, by year; the last bar is the past 12 months', f: pct, suf: '%', cats, refs: [{ v: typical, label: `Average ${F.num(1)(typical)}%` }], series: [{ name: 'New homes', data: shares, type: 'bar' }], note: 'New sales are counted when the contract is signed, existing sales when the deal closes.', src: 'Census Bureau, NAR' },
+    { title: 'New and existing home prices', unit: 'Start of the range = 100', f: F.num(1), rebase: true, series: [{ name: 'New homes', data: d.MSPUS }, { name: 'Existing homes', data: d.CSUSHPISA, c: 2 }], note: 'New is the median sale, so it falls when builders sell smaller homes. Existing tracks repeat sales of the same homes.', src: 'Census Bureau, S&amp;P Cotality' },
+    { title: 'Homes for sale', unit: 'Months to sell the homes on the market', f: F.num(1), refs: [{ v: 6, label: 'Balanced: about 6' }], series: [{ name: 'New homes', data: d.MSACSR }, { name: 'Existing homes', data: d.HOSSUPUSM673N, c: 2 }], note: 'FRED may publish only the last 13 months of the existing-home series.', src: 'Census Bureau, NAR' },
+    { title: 'New home sales and single-family starts', unit: 'Thousands, annual rate, 3-month average', f: F.k, suf: 'K', series: [{ name: 'Sales', data: avg(d.HSN1F, 3) }, { name: 'Starts', data: avg(d.HOUST1F, 3), c: 2 }], note: 'Starts running above sales add to builders&rsquo; unsold homes.', src: 'Census Bureau' },
+  ], { cols: 2 });
+});
 
-function renderSpread() {
-  new Chart(el('chart-spread').getContext('2d'), {
-    type: 'line',
-    data: { datasets: [{ label: 'New / Existing premium (%)',
-      data: state.spread.map(o => ({ x: o.date, y: o.value })),
-      borderColor: '#f7a700', backgroundColor: 'rgba(247, 167, 0, 0.10)', borderWidth: 1.8, pointRadius: 0, fill: true, tension: 0.1 }] },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { labels: { color: '#e5e9ee', font: { size: 11 } } },
-        tooltip: { backgroundColor: '#13171c', borderColor: '#232b35', borderWidth: 1 },
-      },
-      scales: {
-        x: { type: 'time', time: { unit: 'year' }, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 10 } } },
-        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 10 }, callback: v => `${v >= 0 ? '+' : ''}${v}%` },
-             title: { display: true, text: 'New premium over existing (%)', color: '#8a94a3', font: { size: 11 } } },
-      },
-    },
-  });
-  const ls = latestValue(state.spread);
-  if (ls) {
-    let msg;
-    if (ls.value > 25)      msg = `New-home premium at <strong>+${fmt(ls.value, 1)}%</strong> &mdash; well above norm. Existing-home affordability advantage; builders losing share.`;
-    else if (ls.value > 10) msg = `New-home premium at <strong>+${fmt(ls.value, 1)}%</strong> &mdash; within historical norm (10-25%). Equilibrium share dynamics.`;
-    else if (ls.value > 0)  msg = `New-home premium compressed to <strong>+${fmt(ls.value, 1)}%</strong> &mdash; <em>builders share-gaining</em>. New-home demand growing faster than existing turnover.`;
-    else                     msg = `New cheaper than existing by <strong>${fmt(-ls.value, 1)}%</strong> &mdash; <em>extreme builder share-gain regime</em>. This level historically only happens in builder-clearing-inventory episodes (e.g., 2009).`;
-    el('note-spread').innerHTML = `<strong>Current read:</strong> ${msg}`;
-  }
-}
-
-async function main() {
-  try {
-    await loadData();
-    renderPrices();
-    renderSpread();
-    el('last-updated').textContent = `Fetched ${new Date().toLocaleString()} \u2014 series carry their own observation dates`;
-    setStatus('live', 'Data loaded');
-  } catch (err) {
-    console.error(err);
-    setStatus('error', `Error: ${err.message}`);
-  }
-}
-main();
+function yoy4(a) { return a.slice(4).map((o, i) => ({ date: o.date, value: (o.value / a[i].value - 1) * 100 })); }

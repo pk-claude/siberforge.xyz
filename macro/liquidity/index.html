@@ -4,92 +4,44 @@
 <meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Siberforge &mdash; Liquidity &amp; Fiscal</title>
-<meta name="description" content="Net Fed liquidity, bank reserves, the federal deficit, the interest burden and federal debt." />
+<title>Siberforge &mdash; Liquidity &amp; fiscal</title>
+<meta name="description" content="The Fed balance sheet, bank reserves, the federal deficit, interest cost and federal debt." />
 <link rel="canonical" href="https://www.siberforge.xyz/macro/liquidity/" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Siberforge" />
-<meta property="og:title" content="Siberforge — Liquidity &amp; Fiscal" />
-<meta property="og:description" content="Net Fed liquidity, bank reserves, the federal deficit, the interest burden and federal debt." />
+<meta property="og:title" content="Siberforge — Liquidity &amp; fiscal" />
+<meta property="og:description" content="The Fed balance sheet, bank reserves, the federal deficit, interest cost and federal debt." />
 <meta property="og:url" content="https://www.siberforge.xyz/macro/liquidity/" />
 <meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-<link rel="stylesheet" href="/lib/dashboard.css" />
-<link rel="stylesheet" href="/macro/cycle/cycle.css" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/lib/page.css" />
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script defer src="/lib/chart-theme.js"></script>
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-section="macro" data-page="liquidity" data-chart-range="10Y" data-page-sub="Liquidity & Fiscal" data-page-status-text="Loading&hellip;">
-<main class="sf-page">
-<header class="sf-page-head">
-  <div class="sf-eyebrow">Macro &middot; Liquidity &amp; Fiscal</div>
-  <h1>Liquidity and the federal balance sheet</h1>
-  <p class="sf-dek" id="verdict">Reading the data&hellip;</p>
-  <div class="sf-meta" id="asof"></div>
-</header>
-
-<section class="cycle-section">
-  <div class="cycle-section-head">
-    <h2>1. Net Fed liquidity</h2>
-    <p class="cycle-section-sub">Fed balance sheet minus the Treasury's cash account (TGA) minus overnight reverse repo: the part of the Fed's balance sheet that sits in the banking system and markets. It is widely charted against the S&amp;P 500. The note under the chart tests that link with the data: read this as a gauge of what the Fed and Treasury are doing to cash in the system, not as a guide to stock prices.</p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-netliq"></canvas></div>
-    <div class="cycle-tiles" id="tiles-netliq"></div>
-  </div>
-  <p class="cycle-note" id="note-netliq"></p>
-</section>
-
-<section class="cycle-section">
-  <div class="cycle-section-head">
-    <h2>2. Bank reserves</h2>
-    <p class="cycle-section-sub">Reserves are the cash banks hold at the Fed, shown as a share of GDP. When they become scarce, overnight lending rates spike, as in September 2019. The Fed ended balance-sheet runoff on 1 December 2025 to keep reserves ample. The two dashed lines are both read from this series: the September 2019 low and the level on the day runoff ended.</p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-res"></canvas></div>
-    <div class="cycle-tiles" id="tiles-res"></div>
-  </div>
-</section>
-
-<section class="cycle-section">
-  <div class="cycle-section-head">
-    <h2>3. Deficit and the interest burden</h2>
-    <p class="cycle-section-sub">A running 12-month federal deficit (Monthly Treasury Statement) against nominal GDP, and gross federal interest payments as a share of federal receipts (national-accounts basis). Large deficits outside recessions add Treasury supply and can lift the term premium.</p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-fiscal"></canvas></div>
-    <div class="cycle-tiles" id="tiles-fiscal"></div>
-  </div>
-</section>
-
-<details class="sf-method-block" id="method">
-  <summary>Methodology &amp; sources</summary>
+<body data-section="macro" data-page="liquidity">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">Liquidity and federal finances</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="kpis"></section>
+<section id="charts"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
   <p>FRED: WALCL (Fed total assets, $mn, weekly), WTREGEN (TGA, $mn, weekly), RRPONTSYD (overnight reverse repo, $bn, daily; the value on each Wednesday balance-sheet date is used, and the facility is counted from 23 September 2013), WRESBAL (reserve balances, $mn), SP500, MTSDS133FMS (monthly federal surplus/deficit, $mn), GDP (nominal, SAAR), A091RC1Q027SBEA (federal gross interest payments, national accounts, SAAR), FGRECPT (federal current receipts, SAAR), GFDEGDQ188S (gross federal debt, which includes debt held in government trust funds, % of GDP), USREC (NBER recession months).</p>
   <p>Net liquidity = WALCL &minus; TGA &minus; RRP, all converted to $bn. Reserves and each 12-month deficit are divided by the nominal GDP (annualized) of the latest quarter published on or before that date, so the newest points use GDP that is one or two quarters old and read slightly high. The 12-month deficit sums the last 12 monthly statements. The deficit benchmark is the average of that series since 1990 over months that NBER does not date as recession. Interest is compared with receipts of the same quarter. The S&amp;P 500 correlations use 13-week percentage changes of both series on Wednesday dates; FRED's S&amp;P 500 series only covers the last 10 years.</p>
 </details>
-
 </main>
-<footer>
-  <span>Data: FRED (St. Louis Fed) static snapshot, refreshed on a schedule; market prices via Yahoo Finance daily closes. Not investment advice.</span>
-  <span id="last-updated"></span>
-</footer>
 <script type="module" src="/macro/liquidity/liquidity.js"></script>
-<script src="/lib/chart-range.js"></script>
-<script type="module" src="/lib/tile-tooltip.js"></script>
 </body>
 </html>

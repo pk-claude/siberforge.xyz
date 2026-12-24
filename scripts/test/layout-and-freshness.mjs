@@ -36,11 +36,12 @@ const w = await boot('data-section="macro" data-page="inflation" data-page-statu
 const d = w.document;
 
 run('header injected',       () => { if (!d.querySelector('header.sf-top')) throw new Error('no header'); });
-run('seven section tabs',    () => { const n = d.querySelectorAll('.sf-nav-tab').length; if (n !== 7) throw new Error('tabs=' + n); });
+run('Overview + one tab per section', () => { const t = [...d.querySelectorAll('.sf-nav-tab')]; if (t.length !== w.SIBERFORGE_NAV.SECTIONS.length + 1) throw new Error('tabs=' + t.length); if (t[0].getAttribute('href') !== '/') throw new Error(t[0].getAttribute('href')); });
 run('active tab is Macro',   () => { const a = d.querySelector('.sf-nav-tab.active'); if (!a || a.textContent !== 'Macro') throw new Error(a && a.textContent); });
 run('second tier rendered',  () => { if (!d.querySelector('#sf-nav-pages')) throw new Error('no pages row'); });
 run('mobile nav toggle',     () => { if (!d.querySelector('#sf-nav-more')) throw new Error('no toggle'); });
-run('breadcrumbs present',   () => { const c = d.querySelectorAll('.sf-crumb'); if (c.length < 3) throw new Error('crumbs=' + c.length); });
+run('page row marks the page', () => { const a = [...d.querySelectorAll('#sf-nav-pages [aria-current="page"]')]; if (a.length !== 1 || a[0].textContent.trim() !== 'Inflation') throw new Error(a.map(x => x.textContent).join(',') || 'none'); });
+run('no breadcrumb repeating the two rows', () => { const n = d.querySelectorAll('.sf-crumb').length; if (n) throw new Error('crumbs=' + n); });
 run('skip link is first',    () => { const f = d.body.firstElementChild; if (!f || !f.classList.contains('sf-skip')) throw new Error(f && f.className); });
 run('canvas got aria-label', () => { const c = d.getElementById('chart-a'); if (!c.getAttribute('aria-label')) throw new Error('unlabelled'); if (c.getAttribute('role') !== 'img') throw new Error('no role'); });
 run('canvas label from h2',  () => { const l = d.getElementById('chart-a').getAttribute('aria-label'); if (!/Sector returns/.test(l)) throw new Error(l); });

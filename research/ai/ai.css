@@ -10,15 +10,16 @@
 
 .overview-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
 @media (max-width: 800px) { .overview-cards { grid-template-columns: 1fr; } }
+/* A row of exactly three cards fills the width. */
+@media (min-width: 801px) { main .overview-cards:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); } }
 .ov-card {
   display: block; text-decoration: none; color: inherit;
   background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
   padding: 22px 24px; transition: transform .15s var(--ease-out), border-color .15s, box-shadow .2s;
 }
 .ov-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-md); }
-.ov-card-meta { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-.ov-card-meta .tag { background: rgba(247, 167, 0, 0.14); color: var(--accent); padding: 2px 8px; border-radius: 3px; font-weight: 700; }
-:root[data-theme="light"] .ov-card-meta .tag { background: rgba(181, 103, 0, 0.16); }
+.ov-card-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; white-space: nowrap; align-items: center; margin-bottom: 10px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.ov-card-meta .tag { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); padding: 2px 8px; border-radius: 3px; font-weight: 700; }
 .ov-count { color: var(--muted); }
 .ov-card h2 { font-size: 20px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
 .ov-card p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 0 0 12px; }
@@ -38,7 +39,7 @@
   font-family: inherit; transition: .12s;
 }
 .sb-btn:hover { color: var(--text); border-color: var(--accent); }
-.sb-btn.active { background: rgba(247, 167, 0, 0.12); border-color: var(--accent); color: var(--accent); }
+.sb-btn.active { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); color: var(--accent); }
 :root[data-theme="light"] .sb-btn.active { background: rgba(181, 103, 0, 0.12); }
 .sb-help { font-size: 11.5px; color: var(--muted); margin: 8px 0 0; font-style: italic; }
 

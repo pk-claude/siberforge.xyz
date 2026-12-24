@@ -5,102 +5,44 @@
 <script src="/lib/fred-snapshot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Siberforge &mdash; All indicators</title>
-<meta name="description" content="26 US indicators on one page: latest print, change from the previous print, five-year percentile and next release date." />
+<meta name="description" content="Every US indicator on the site in one table: latest, prior, year ago, place in its five-year range, and the next release date." />
 <link rel="canonical" href="https://www.siberforge.xyz/macro/indicators/" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Siberforge" />
 <meta property="og:title" content="Siberforge — All indicators" />
-<meta property="og:description" content="26 US indicators on one page: latest print, change from the previous print, five-year percentile and next release date." />
+<meta property="og:description" content="Every US indicator on the site in one table: latest, prior, year ago, place in its five-year range, and the next release date." />
 <meta property="og:url" content="https://www.siberforge.xyz/macro/indicators/" />
 <meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-<link rel="stylesheet" href="/macro/indicators/styles.css" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-section="macro" data-page="indicators" data-page-sub="All indicators" data-page-status-text="Ready">
+<body data-section="macro" data-page="indicators">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">All indicators</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="table"></section>
 
-<main>
-  <span class="eyebrow">Macro &middot; All indicators</span>
-  <h1 class="page-title">US Economic Indicators</h1>
-  <p class="page-sub">
-    Growth, interest rates, inflation, consumer health and housing at a glance. Each card shows
-    the latest reading, the change from the previous print, a five-year spark, and a strip showing
-    where today sits in its five-year range (one year for existing home sales). Green and red on
-    the strip mean better or worse for the economy; rates, the yield curve and wage growth are
-    left uncoloured because higher is not simply better or worse.
-  </p>
-
-  <section class="release-strip" id="release-strip"></section>
-
-  <section class="category" data-cat="growth">
-    <div class="category-header">
-      <span class="swatch" style="background:#3b82f6"></span>
-      <h2>Growth</h2>
-      <span class="count" id="count-growth"></span>
-    </div>
-    <div class="grid" id="grid-growth"></div>
-  </section>
-
-  <section class="category" data-cat="rates">
-    <div class="category-header">
-      <span class="swatch" style="background:#f59e0b"></span>
-      <h2>Rates &amp; yield curve</h2>
-      <span class="count" id="count-rates"></span>
-    </div>
-    <div class="grid" id="grid-rates"></div>
-  </section>
-
-  <section class="category" data-cat="inflation">
-    <div class="category-header">
-      <span class="swatch" style="background:#ef4444"></span>
-      <h2>Inflation</h2>
-      <span class="count" id="count-inflation"></span>
-    </div>
-    <div class="grid" id="grid-inflation"></div>
-  </section>
-
-  <section class="category" data-cat="consumer">
-    <div class="category-header">
-      <span class="swatch" style="background:#10b981"></span>
-      <h2>Consumer &amp; Labor</h2>
-      <span class="count" id="count-consumer"></span>
-    </div>
-    <div class="grid" id="grid-consumer"></div>
-  </section>
-
-  <section class="category" data-cat="housing">
-    <div class="category-header">
-      <span class="swatch" style="background:#a855f7"></span>
-      <h2>Housing</h2>
-      <span class="count" id="count-housing"></span>
-    </div>
-    <div class="grid" id="grid-housing"></div>
-  </section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p><b>How to read a row.</b> Prior is the previous print; for daily series it is the value a week earlier. Change is the difference between the two figures shown. The bar places today between the lowest and highest values of the last five years. Click a trend line for the full chart, a table and a download.</p>
+  <p><b>Freshness.</b> &ldquo;New&rdquo; marks a series that changed in the last three days. Data come from FRED and are refreshed twice each weekday. Release dates come from FRED and the agencies&rsquo; own calendars.</p>
+  <p><b>Revisions.</b> History shows today&rsquo;s revised figures. Every series on the site can be downloaded from the <a href="/tools/data/">data catalog</a>. More on <a href="/about/">sources and method</a>.</p>
+</details>
 </main>
-
-<footer>
-  Data: <a href="https://fred.stlouisfed.org" target="_blank" rel="noopener">FRED (St. Louis Fed)</a> ·
-  GDP nowcast: <a href="https://www.atlantafed.org/cqer/research/gdpnow" target="_blank" rel="noopener">Atlanta Fed GDPNow</a> ·
-  Data are a static snapshot refreshed twice each weekday. Click any card for full history,
-  methodology and revision vintages. <span id="last-updated"></span>
-</footer>
-
-<script type="module" src="/macro/indicators/dashboard.js"></script>
-<script type="module" src="/macro/indicators/regime-banner.js"></script>
-<script src="/lib/ui.js"></script>
-<script src="/macro/indicators/ui.js"></script>
-
+<script type="module" src="/macro/indicators/all.js"></script>
 </body>
 </html>

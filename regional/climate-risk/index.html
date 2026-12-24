@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="/lib/dashboard.css" />
 <link rel="stylesheet" href="/macro/cycle/cycle.css" />
 <link rel="stylesheet" href="/regional/regional.css" />
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
+<script defer src="/lib/vendor/chartjs-adapter-date-fns-3.0.0.bundle.min.js"></script>
 <script defer src="/lib/chart-theme.js"></script>
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
@@ -17,7 +17,6 @@
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
 <link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
 </head>
 <body data-section="regional" data-page="climate-risk" data-page-sub="Climate Risk" data-page-status-text="Ready">
 <section class="cycle-intro">
@@ -31,9 +30,8 @@
 </section>
 
 <div class="reg-snapshot-banner">
-  <strong>Snapshot data.</strong> FEMA NRI scores (2023 release). Insurance CPI is live from FRED
-  (CUSR0000SEHE: Tenants&rsquo; &amp; household insurance) which captures national average pricing
-  trend; state-level insurance pricing requires NAIC data which is paid.
+  <strong>2023 scores.</strong> FEMA National Risk Index scores from the 2023 release, entered by hand and mostly
+  rounded. The insurance price index is live, and covers the country as a whole.
 </div>
 
 <section class="cycle-section">
@@ -44,7 +42,7 @@
       Top exposure: coastal hurricane states + western wildfire states.
     </p>
   </div>
-  <div class="reg-chart-wrap" style="height:600px"><canvas id="chart-risk"></canvas></div>
+  <div class="reg-chart-wrap" style="height:860px"><canvas id="chart-risk"></canvas></div>
   <p class="cycle-note" id="note-risk"></p>
 </section>
 
@@ -61,7 +59,7 @@
 </section>
 
 <footer>
-  <span>Sources: FEMA National Risk Index (snapshot 2023), BLS via FRED CUSR0000SEHE Tenants&apos; & Household Insurance CPI (live).</span>
+  <span>FEMA National Risk Index, 2023 release; not refreshed. Insurance CPI: BLS via FRED (CUSR0000SEHE), live.</span>
   <span id="last-updated"></span>
 </footer>
 

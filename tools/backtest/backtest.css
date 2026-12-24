@@ -47,11 +47,11 @@
 .bt-metrics-table tbody tr:hover { background: var(--panel-2); }
 
 .bt-strat-col {
-  background: rgba(247, 167, 0, 0.04);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
 }
 th.bt-strat-col {
   color: var(--accent) !important;
-  background: rgba(247, 167, 0, 0.10);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 td.bt-strat-col {
   color: var(--text);

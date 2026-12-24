@@ -79,7 +79,7 @@ function renderChart() {
       scales: {
         x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 9 }, callback: v => `${v >= 0 ? '+' : ''}${v}%` },
              title: { display: true, text: 'Net migration (% of state population)', color: '#8a94a3', font: { size: 10 } } },
-        y: { grid: { display: false }, ticks: { color: '#e5e9ee', font: { size: 9 } } },
+        y: { grid: { display: false }, ticks: { color: '#e5e9ee', autoSkip: false, font: { size: 10 } } },
       },
     },
   });
@@ -100,7 +100,7 @@ function renderCumulativeTable() {
     </tr>`;
   }).join('');
   el('cumulative-table').innerHTML = `<table class="reg-table">
-    <thead><tr><th>State</th><th>Latest year</th><th>5-year cumulative</th></tr></thead>
+    <thead><tr><th>State</th><th>One year</th><th>5-year cumulative</th></tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
 }

@@ -107,10 +107,13 @@ export function splitSnapshot(snapshot, indicators, sparkPoints = 60) {
   for (const [id, s] of Object.entries(snapshot.series || {})) {
     const ind = byId.get(id) || {};
     history[id] = s.history || [];
+    const deltas = computeDeltas(s.history, ind.freq, ind.longTermNormYears || 10);
+    // Percent changes mean nothing for an index centered on zero.
+    if (deltas && ind.zeroBased) deltas.vsLastMonth = deltas.vsLastYear = deltas.vsMeanPct = null;
     lean.series[id] = {
       lastValue: s.lastValue,
       lastDate: s.lastDate,
-      deltas: computeDeltas(s.history, ind.freq, ind.longTermNormYears || 10),
+      deltas,
       spark: (s.history || []).slice(-sparkPoints),
       source: s.source,
       ok: s.ok,

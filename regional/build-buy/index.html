@@ -4,64 +4,45 @@
 <meta charset="utf-8" />
 <script src="/lib/fred-snapshot.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Siberforge &mdash; Build vs Buy Gap</title>
-<link rel="stylesheet" href="/lib/dashboard.css" />
-<link rel="stylesheet" href="/macro/cycle/cycle.css" />
-<link rel="stylesheet" href="/regional/regional.css" />
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script defer src="/lib/chart-theme.js"></script>
+<title>Siberforge &mdash; New vs existing homes</title>
+<meta name="description" content="New homes against existing homes: share of sales, prices, months of supply, and what builders are starting." />
+<link rel="canonical" href="https://www.siberforge.xyz/regional/build-buy/" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Siberforge" />
+<meta property="og:title" content="Siberforge — New vs existing homes" />
+<meta property="og:description" content="New homes against existing homes: share of sales, prices, months of supply, and what builders are starting." />
+<meta property="og:url" content="https://www.siberforge.xyz/regional/build-buy/" />
+<meta property="og:image" content="https://www.siberforge.xyz/share/macro.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Siberforge: where the US cycle stands, with the growth and inflation regime map" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
-<script defer src="/lib/depth.js"></script>
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-section="regional" data-page="build-buy" data-page-sub="Build vs Buy" data-page-status-text="Ready">
-<section class="cycle-intro">
-  <h1 class="cycle-title">Build vs buy &mdash; when does new construction win share?</h1>
-  <p class="cycle-subtitle">
-    The relative-price spread between a NEW home and an EXISTING home determines builder
-    competitiveness. Historically new homes carry a ~10-25% premium over existing (better quality,
-    location, amenities). When that premium compresses or inverts, builders win share &mdash; their
-    biggest single share-gain windows in the past 30 years all happened when the gap closed.
-    Currently watching the spread + the 12mo trend.
-  </p>
-</section>
-
-<section class="cycle-section">
-  <div class="cycle-section-head">
-    <h2>Median sales price &mdash; new vs existing</h2>
-    <p class="cycle-section-sub">
-      Both quarterly. Existing-home median is from NAR-licensed series; new-home median is from
-      Census Bureau directly.
-    </p>
-  </div>
-  <div class="reg-chart-wrap"><canvas id="chart-prices"></canvas></div>
-</section>
-
-<section class="cycle-section">
-  <div class="cycle-section-head">
-    <h2>The spread &mdash; new premium % over existing</h2>
-    <p class="cycle-section-sub">
-      Computed as <code>(new − existing) / existing</code>. Historical norm is +10-25%; below +10%
-      = builders are share-gaining; below 0% = builders pricing aggressively to clear inventory
-      (rare, see 2009).
-    </p>
-  </div>
-  <div class="reg-chart-wrap"><canvas id="chart-spread"></canvas></div>
-  <p class="cycle-note" id="note-spread"></p>
-</section>
-
-<footer>
-  <span>Source: FRED MSPUS (existing) + MSPNHSUS (new). Both quarterly.</span>
-  <span id="last-updated"></span>
-</footer>
-
+<body data-section="regional" data-page="build-buy">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">New vs existing homes</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="kpis"></section>
+<section id="charts"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
+  <p><b>Share of sales.</b> New single-family homes sold (Census Bureau) divided by new plus existing home sales (National Association of Realtors). Existing sales include condos and co-ops. The last bar averages the past 12 months of annual rates.</p>
+  <p><b>Prices.</b> The new-home price is the median sale (FRED MSPUS), which moves with the size and location of the homes builders sell. The existing-home line is the Case-Shiller national index, which follows repeat sales of the same homes and is published two months late. The 2025 medians compare the Census figure, averaged over four quarters, with NAR&rsquo;s first full-year figure.</p>
+  <p><b>Limits.</b> History uses today&rsquo;s revised figures. More on <a href="/about/">sources and method</a>.</p>
+</details>
+</main>
 <script type="module" src="/regional/build-buy/build-buy.js"></script>
-<script src="/lib/download-button.js"></script>
-<script src="/lib/chart-range.js"></script>
 </body>
 </html>
