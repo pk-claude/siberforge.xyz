@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-23",
+ "asOf": "2026-12-24",
  "headline": {
   "regime": null,
   "nominal": "reflation",
@@ -40,7 +40,7 @@
    "phase": "Elevated"
   },
   "credit": {
-   "score": 47,
+   "score": 48,
    "phase": "Average"
   },
   "housing": {
@@ -53,7 +53,7 @@
   }
  },
  "policy": {
-  "realFF": 0.57,
+  "realFF": 0.58,
   "neutralReal": 1.4,
   "stance": "neutral to accommodative",
   "realLo": 0.2,
