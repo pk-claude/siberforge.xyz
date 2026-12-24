@@ -38,7 +38,9 @@ export async function cardSvg(state) {
   const quad = quadrantSvg(state.trail.map(p => ({ ym: p.ym, g: p.g, i: p.i, r: p.r })), {
     size: 470, call: h.regime, band: 0.25, avg: state.call ? { g: state.call.g, i: state.call.i } : null, font: 'Inter', palette: { text: C.text, muted: C.muted, line: C.line, panel: C.panel, accent: '#4a90dc' },
   });
-  const titleSize = h.title.length > 13 ? 70 : h.title.length > 11 ? 92 : 108;
+  // A name with a comma ("Slower growth, higher inflation") is set on two lines.
+  const title = h.title.split(/(?<=,) /);
+  const titleSize = title.length > 1 ? 56 : h.title.length > 13 ? 70 : h.title.length > 11 ? 92 : 108;
   const chipW = 60 + (h.conviction.length + 11) * 11.2;
   const fx = i => 64 + i * 152;
 
@@ -51,7 +53,7 @@ export async function cardSvg(state) {
   <text x="64" y="92" style="font-size:30px;font-weight:800;letter-spacing:1px"><tspan style="fill:${C.text}">SIBER</tspan><tspan dx="10" style="fill:${C.red}">FORGE</tspan></text>
   <text x="64" y="150" style="fill:${C.muted};font-size:20px;font-weight:600">Where the US cycle stands, ${esc(month)}</text>
 
-  <text x="60" y="${titleSize > 100 ? 268 : 258}" style="fill:${C.text};font-size:${titleSize}px;font-weight:800;letter-spacing:-3px">${esc(h.title)}</text>
+  ${title.map((t, i) => `<text x="60" y="${title.length > 1 ? 218 + i * 56 : titleSize > 100 ? 268 : 258}" style="fill:${C.text};font-size:${titleSize}px;font-weight:800;letter-spacing:-3px">${esc(t)}</text>`).join('\n  ')}
   ${h.conviction ? `<rect x="64" y="294" width="${chipW.toFixed(0)}" height="36" rx="18" style="fill:none;stroke:${C.line};stroke-width:1.5"/>
   <text x="${(64 + chipW / 2).toFixed(0)}" y="318" text-anchor="middle" style="fill:${C.muted};font-size:15px;font-weight:600">${esc(cap(h.conviction))} conviction</text>` : ''}
   <text x="64" y="380" style="fill:${C.text};font-size:25px;font-weight:400">${esc(cap(l1 || ''))}${l2 ? ',' : '.'}</text>

@@ -470,7 +470,7 @@ function renderRegimeBreakdown(result) {
   // For each regime, compute annualized return of strategy + SPY conditional on
   // months that traded in that regime.
   const REGIMES = ['goldilocks', 'reflation', 'stagflation', 'disinflation'];
-  const labels = { goldilocks: 'Goldilocks', reflation: 'Reflation', stagflation: 'Stagflation', disinflation: 'Disinflation' };
+  const labels = { goldilocks: 'Goldilocks', reflation: 'Reflation', stagflation: 'Slower growth, higher inflation', disinflation: 'Disinflation' };
   const colors = { goldilocks: '#3ecf8e', reflation: '#f7a700', stagflation: '#ef4f5a', disinflation: '#5a9cff' };
 
   const stratByR = {}, spyByR = {};
@@ -494,7 +494,7 @@ function renderRegimeBreakdown(result) {
   charts.breakdown = new Chart(el('chart-regime-breakdown').getContext('2d'), {
     type: 'bar',
     data: {
-      labels: REGIMES.map(r => labels[r]),
+      labels: REGIMES.map(r => labels[r].split(/(?<=,) /)),   // long name on two lines
       datasets: [
         {
           label: 'Regime Rotation',
