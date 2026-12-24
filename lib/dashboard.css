@@ -83,13 +83,14 @@ html, body {
 
 .quotes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));   /* 12 tiles: two even rows */
   gap: 1px;
   padding: 0 24px;
   background: var(--line);
   border-bottom: 1px solid var(--line);
   box-sizing: border-box;
 }
+@media (max-width: 800px) { .quotes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .quote-tile {
   background: var(--panel);

@@ -5,7 +5,6 @@ Modules consumed by every macro/deep-dive page. Keep these dependency-free
 
 | File                    | Type         | Purpose |
 |-------------------------|--------------|---------|
-| `analytics.js`          | ES module    | Numerics: rolling correlation, regression, z-scores, log returns |
 | `chart-range.js`        | classic JS   | Auto-attaches 1Y/3Y/5Y/10Y/Max range buttons over Chart.js time-axis canvases |
 | `charts.js`             | ES module    | Chart.js helpers and shared options |
 | `calendar.js`           | ES module    | Next release per topic: FRED's calendar plus `macro/this-week/schedule.js` |
@@ -24,6 +23,7 @@ Modules consumed by every macro/deep-dive page. Keep these dependency-free
 | `nav-config.js`         | classic JS   | **Single source of truth for navigation.** Sections, pages, search words, related pages |
 | `metrics.js`            | ES module    | What each indicator is: series, transform, format, release, page. Tables, search and Compare read it |
 | `metric-context.js`     | ES module    | Curated educational content + citations for each metric (the tooltip catalog) |
+| `pair-math.js`          | ES module    | Pair Explorer numerics: rolling correlation, regression, z-scores, log returns. Never name a script `analytics.js`: ad blockers stop it |
 | `plotly-theme.js`       | ES module    | Plotly theme defaults |
 | `theme-toggle.js`       | classic JS   | Light/dark theme switcher with localStorage persistence |
 | `tokens.css`            | CSS          | Design tokens (colors, type, spacing, radii, z-layers), light + dark |
