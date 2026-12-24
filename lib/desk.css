@@ -6,9 +6,9 @@
    edges line up from the header to the foot of the page.
    ========================================================================== */
 main.desk { padding-top: 26px; padding-bottom: 8px; }
-.desk h1, .desk h2, .desk h3, .desk p { margin: 0; }
+:is(.desk, .dk-dialog) :is(h1, h2, h3, p) { margin: 0; }
 .desk a { color: var(--accent); }
-.num, .desk td, .dk-kpi, .dk-legend, .dk-tape { font-variant-numeric: tabular-nums; }
+.num, .desk td, .dk-kpi-val, .dk-kpi-meta b, .dk-legend b, .dk-tape-val, .dk-tape-chg { font-variant-numeric: tabular-nums; }
 
 /* ---- Page head: title, one serif sentence, supporting text ---- */
 .dk-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
@@ -17,9 +17,12 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 .dk-kicker { color: var(--muted); font-size: 13px; }
 .desk h1 { font-family: var(--font-serif); font-weight: 600; font-size: 34px; line-height: 1.16; letter-spacing: -0.012em; text-wrap: balance; }
 .desk h1.dk-topic { font-size: 15px; font-family: var(--font-sans); font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--muted); }
-.dk-lede { font-family: var(--font-serif); font-weight: 600; font-size: 28px; line-height: 1.24; letter-spacing: -0.008em; max-width: 44ch; margin-top: 2px !important; text-wrap: balance; }
+.dk-lede { font-family: var(--font-serif); font-weight: 600; font-size: 28px; line-height: 1.24; letter-spacing: -0.008em; max-width: 78ch; margin-top: 2px !important; text-wrap: balance; }
 .dk-body { max-width: 92ch; margin-top: 10px !important; font-size: 15px; line-height: 1.6; color: var(--text); }
 .dk-body b { font-weight: 600; }
+
+.dk-head > .dk-panel { align-self: start; padding: 10px 0 4px; }
+.dk-rel td:nth-child(3) { color: var(--text); }
 .dk-asof { margin-top: 10px !important; color: var(--muted); font-size: 12.5px; }
 .dk-asof a { color: var(--muted); }
 
@@ -65,11 +68,12 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 .dk-kpis { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); overflow: hidden; }
 .dk-kpi { padding: 13px 16px 12px; border-left: 1px solid var(--line); min-width: 0; }
 .dk-kpi:first-child { border-left: 0; }
-.dk-kpi-name { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.dk-kpi-name { display: flex; justify-content: space-between; gap: 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.dk-kpi-name span { white-space: nowrap; }
 .dk-kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 4px; }
 .dk-kpi-val { font-size: 25px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; white-space: nowrap; }
 .dk-kpi .spark { width: 84px; height: 26px; flex: 0 1 84px; min-width: 40px; }
-.dk-kpi-meta { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.dk-kpi-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 .dk-kpi-meta b { color: var(--text); font-weight: 500; }
 
 .spark { display: block; overflow: visible; }
@@ -89,13 +93,20 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 .dk-table .dk-now { font-weight: 600; font-size: 14.5px; }
 .dk-table .dk-old { color: var(--muted); }
 .dk-table .spark { width: 78px; height: 24px; margin-left: auto; }
+.dk-sparkbtn { display: block; margin-left: auto; padding: 3px 4px; background: none; border: 0; border-radius: 3px; cursor: pointer; }
+.dk-sparkbtn:hover { background: var(--accent-bg); }
 .dk-new { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 3px; background: var(--accent-bg); color: var(--accent); font-size: 11px; font-weight: 600; line-height: 16px; vertical-align: 1px; }
 .dk-table--wide th, .dk-table--wide td { padding: 8px 12px; }
 .dk-table--wide th:first-child { padding-left: 16px; }
-.dk-table tr.dk-group th { padding: 16px 16px 6px; border-top: 0; color: var(--text); font-size: 14px; font-weight: 600; background: var(--panel); }
+.dk-table tr.dk-group > * { padding-top: 18px; padding-bottom: 6px; border-top: 1px solid var(--line); font-size: 12px; }
+.dk-table tbody:first-of-type tr.dk-group > * { border-top: 0; padding-top: 12px; }
+.dk-table tr.dk-group th { color: var(--text); font-size: 14.5px; font-weight: 600; }
+.dk-table tr.dk-group:hover { background: none; }
 .dk-table--wide .spark { width: 110px; }
 .dk-scroll { overflow-x: auto; }
 /* Where today sits between the low and high of the period */
+.dk-lohi { display: inline-block; min-width: 62px; padding: 0 8px; color: var(--muted); font-size: 12px; }
+.dk-lohi:last-child { text-align: left; padding-right: 0; }
 .dk-pos { position: relative; display: inline-block; width: 96px; height: 14px; vertical-align: middle; }
 .dk-pos::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--line); }
 .dk-pos i { position: absolute; top: 2px; width: 3px; height: 10px; margin-left: -1.5px; background: var(--text); border-radius: 1px; }
@@ -104,6 +115,8 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 .dk-list { margin: 0; padding: 0 16px 10px; list-style: none; font-size: 13.5px; }
 .dk-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 6px 0; border-top: 1px solid var(--line); }
 .dk-list li > span:last-child { text-align: right; white-space: nowrap; }
+.dk-list a { color: var(--text); text-decoration: none; }
+.dk-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .dk-list .dk-sub { display: inline; margin: 0; }
 .dk-list-h { padding: 4px 16px 5px; color: var(--muted); font-size: 12px; }
 .dk-list + .dk-list-h { padding-top: 6px; }
@@ -114,7 +127,8 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 .dk-chart[data-span="3"] { grid-column: 1 / -1; }
 .dk-chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .dk-chart h3 { font-size: 14.5px; font-weight: 600; line-height: 1.35; }
-.dk-unit { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.dk-unit { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.dk-unit time { white-space: nowrap; }
 .dk-tools { display: flex; gap: 2px; margin: -3px -6px 0 0; opacity: .0; transition: opacity var(--t-fast); }
 .dk-chart:hover .dk-tools, .dk-chart:focus-within .dk-tools { opacity: 1; }
 @media (hover: none) { .dk-tools { opacity: 1; } }
@@ -126,7 +140,6 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 .dk-legend i.dash { border-top-style: dashed; border-top-width: 2px; }
 .dk-legend i.bar { height: 9px; width: 9px; border: 0; background: var(--k); vertical-align: -0.5px; border-radius: 1px; }
 .dk-legend b { margin-left: 5px; font-weight: 600; }
-.dk-legend time { margin-left: auto; color: var(--muted); white-space: nowrap; }
 .dk-plot { position: relative; height: var(--plot-h, 232px); margin: 6px -4px 0; outline-offset: 0; touch-action: pan-y; }
 .dk-plot canvas { position: absolute; inset: 0; }
 .dk-cross { position: absolute; top: 0; left: 0; width: 1px; background: var(--muted); opacity: .75; pointer-events: none; display: none; }
@@ -159,8 +172,30 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 .dk-bars-track i.neg { background: var(--c2); border-radius: 2px 0 0 2px; }
 .dk-bars-row.is-ref { font-weight: 600; }
 
+/* ---- Small helpers: stacked panels in one column, padded text, tinted cells ---- */
+.dk-stack { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.dk-pad { padding: 0 16px 14px; font-size: 13.5px; line-height: 1.6; }
+.dk-pad b { font-weight: 600; }
+.dk-table td.dk-heat { background: var(--h); }
+.dk-quad svg { display: block; width: 100%; height: auto; max-width: 440px; margin: 4px auto 0; }
+.dk-grid:has(.dk-quad) .dk-chart:not(.dk-quad) .dk-plot { flex-grow: 1; } /* charts beside the map fill its height */
+.dk-quad .dk-src { margin-top: 0 !important; }
+
+/* One chart filling the column beside a table */
+.dk-fill, .dk-fill > .dk-grid { display: flex; flex-direction: column; min-width: 0; }
+.dk-fill > .dk-grid, .dk-fill .dk-chart, .dk-fill .dk-plot { flex: 1 1 auto; }
+.dk-facts { margin: 0; padding: 0 16px 10px; font-size: 13.5px; line-height: 1.5; }
+.dk-facts > div { padding: 8px 0; border-top: 1px solid var(--line); }
+.dk-facts dt { font-weight: 600; }
+.dk-facts dd { margin: 1px 0 0; }
+.dk-facts dd::first-letter { text-transform: uppercase; }
+.dk-scorecard td:nth-child(7) { width: 15%; }
+.dk-ends { display: flex; justify-content: space-between; }
+.dk-table tr.dk-after > * { border-top: 1px solid var(--axis); }
+
 /* ---- Score: where a composite sits in its own history ---- */
 .dk-score { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dk-score .dk-plot { --plot-h: 176px; }
 .dk-score-main { padding: 14px 16px 12px; }
 .dk-score-num { margin-top: 4px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .dk-score-num small { font-size: 16px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
@@ -186,6 +221,7 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
    Widths: 3 columns, then 2, then 1
    ========================================================================== */
 @media (min-width: 2100px) { .dk-plot { --plot-h: 260px; } }
+@media (max-width: 1560px) { .dk-kpi-name { flex-direction: column; } }
 @media (max-width: 1380px) {
   .dk-grid, .dk-score, .dk-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dk-chart[data-span="3"] { grid-column: span 2; }

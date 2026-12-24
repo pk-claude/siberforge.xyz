@@ -21,132 +21,29 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="/lib/tokens.css" />
 <link rel="stylesheet" href="/lib/layout.css" />
-<link rel="stylesheet" href="/lib/page.css" />
-<link rel="stylesheet" href="/lib/dashboard.css" />
-<link rel="stylesheet" href="/macro/cycle/cycle.css" />
-<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
-<script defer src="/lib/vendor/chartjs-adapter-date-fns-3.0.0.bundle.min.js"></script>
-<script defer src="/lib/chart-theme.js"></script>
+<link rel="stylesheet" href="/lib/desk.css" />
 <script src="/lib/theme-toggle.js"></script>
 <script src="/lib/nav-config.js"></script>
 <script defer src="/lib/layout.js"></script>
-<link rel="stylesheet" href="/lib/depth.css" />
+<script defer src="/lib/vendor/chart-4.4.1.umd.js"></script>
 </head>
-<body data-section="macro" data-page="cycle" data-chart-range="10Y" data-page-sub="Cycle &amp; Recession" data-page-status-text="Initializing&hellip;" data-page-download="true">
-
-
-<main class="sf-page">
-<header class="sf-page-head">
-  <div class="sf-eyebrow">Macro &middot; Cycle &amp; Recession</div>
-  <h1>How close is the cycle to a turn?</h1>
-  <p class="sf-dek" id="verdict">Reading the data&hellip;</p>
-  <div class="sf-meta" id="asof"></div>
-</header>
-<p class="sf-intro">The <a href="/macro/regime/">regime page</a> says which growth and inflation quadrant the economy is in. This page asks how close it is to a turn. The score combines five signals (curve-based recession odds, the Sahm rule, a corporate credit spread, financial conditions and jobless claims); the four sections below show the detail behind them.</p>
-
-<!-- Composite cycle score at the top: the "so what" for the whole page -->
-<section class="cycle-score-section" id="cycle-score-section">
-  <!-- Populated by renderCycleScore() -->
-</section>
-
-<!-- Synthesis — the prose takeaway, moved up so the conclusion reads first -->
-<section class="cycle-section cycle-section-synthesis" id="cycle-synthesis">
-  <div class="cycle-section-head">
-    <h2>What the score is made of</h2>
-    <p class="cycle-section-sub">Which inputs push the score up, which hold it down, and how it moved over three months. A description of the data, not a forecast or a recommendation.</p>
-  </div>
-  <div id="synthesis-content"></div>
-</section>
-
-<!-- Section 1: Recession probability (NY Fed + Sahm Rule) -->
-<section class="cycle-section" id="cycle-recession">
-  <div class="cycle-section-head">
-    <h2>1. Recession signals: one leading, one coincident</h2>
-    <p class="cycle-section-sub">
-      Twelve-month-ahead recession odds from a term-spread probit (the NY Fed's yield-curve model, recomputed
-      here from the 10Y&ndash;3M spread), with the Chauvet-Piger coincident probability for context. The Sahm
-      Rule triggers once the 3-month average jobless rate rises 0.5pp above its low of the prior 12 months.
-      Both have a recent false alarm: the curve model read above 50% through 2023 and Sahm triggered in
-      July 2024, and no recession followed.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-recprob" data-range="Max"></canvas></div>
-    <div class="cycle-tiles" id="tiles-recession"></div>
-  </div>
-  <p class="cycle-note" id="note-recession"></p>
-</section>
-
-<!-- Section 2: Yield curve -->
-<section class="cycle-section" id="cycle-curve">
-  <div class="cycle-section-head">
-    <h2>2. Yield curve: 10Y&ndash;3M and 10Y&ndash;2Y</h2>
-    <p class="cycle-section-sub">
-      The 10Y&ndash;3M spread is the NY Fed&rsquo;s preferred recession model input; 10Y&ndash;2Y is the
-      financial-press favorite. Every US recession since 1968 was preceded by a 10Y&ndash;3M
-      inversion, with lags of roughly 6 to 18 months; the 2022&ndash;25 inversion was not followed by one.
-      Recessions have often begun after the curve had already re-steepened.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-curve" data-range="Max"></canvas></div>
-    <div class="cycle-tiles" id="tiles-curve"></div>
-  </div>
-  <p class="cycle-note" id="note-curve"></p>
-</section>
-
-<!-- Section 3: Financial conditions -->
-<section class="cycle-section" id="cycle-conditions">
-  <div class="cycle-section-head">
-    <h2>3. Financial conditions: NFCI and Adjusted NFCI</h2>
-    <p class="cycle-section-sub">
-      Chicago Fed composites of ~105 risk, credit, and leverage measures. NFCI is the raw reading
-      (z-scored by construction); ANFCI strips out the part explained by current macro. A gap between
-      the two is worth noting: when ANFCI is above NFCI, conditions are tighter than the state of the
-      economy alone would explain.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-nfci"></canvas></div>
-    <div class="cycle-tiles" id="tiles-nfci"></div>
-  </div>
-  <p class="cycle-note" id="note-nfci"></p>
-</section>
-
-<!-- Section 4: Credit stress -->
-<section class="cycle-section" id="cycle-credit">
-  <div class="cycle-section-head">
-    <h2>4. Credit spreads: HY and IG OAS</h2>
-    <p class="cycle-section-sub">
-      A market-priced gauge of default risk. FRED now carries only about three years of the ICE OAS series, so the chart adds the Moody's Baa-10Y spread for long history. HY bands used here: below 300bp tight, 300&ndash;500bp
-      normal, 500&ndash;800bp elevated, above 800bp stress. When HY widens while IG stays calm, stress is
-      concentrated in weaker borrowers; when both widen together it is broad.
-    </p>
-  </div>
-  <div class="cycle-chart-row">
-    <div class="cycle-chart-wrap"><canvas id="chart-credit"></canvas></div>
-    <div class="cycle-tiles" id="tiles-credit"></div>
-  </div>
-  <p class="cycle-note" id="note-credit"></p>
-</section>
-
-<details class="sf-method-block" id="method">
-  <summary>Methodology &amp; sources</summary>
+<body data-section="macro" data-page="cycle">
+<main class="desk">
+<header class="dk-head"><div>
+  <h1 class="dk-topic">Recession risk</h1>
+  <p class="dk-lede" id="lede">Reading the data&hellip;</p>
+  <p class="dk-body" id="body"></p>
+</div><div id="releases"></div></header>
+<section id="kpis"></section>
+<section id="charts"></section>
+<section id="score"></section>
+<details class="dk-method" id="method">
+  <summary>Method and sources</summary>
   <p><b>Score.</b> Each input is ranked against its own last 20 years, with the direction set so that 100 means the most risk; the score is their weighted average. The inputs, weights and transforms are listed under &ldquo;How this score is built&rdquo; next to the score.</p>
   <p><b>Data.</b> Data: FRED (USREC, T10Y3M, SAHMREALTIME, RECPROUSM156N, NFCI, ANFCI, BAA10Y, ICE BofA OAS). Pink bands on time-series = NBER recessions. Read from a static snapshot refreshed twice each weekday.</p>
   <p><b>Limits.</b> History uses today&rsquo;s revised figures. BLS published no October 2025 CPI or household-survey data; that month is interpolated so year-over-year rates span 12 months. Thresholds quoted in the tiles are reference points from history, not rules. More on <a href="/about/">sources and method</a>.</p>
 </details>
 </main>
-
-<footer>
-  <span>Data: FRED (USREC, T10Y3M, SAHMREALTIME, RECPROUSM156N, NFCI, ANFCI, BAA10Y, ICE BofA OAS). Pink bands on time-series = NBER recessions.</span>
-  <span id="last-updated"></span>
-</footer>
-
 <script type="module" src="/macro/cycle/cycle.js"></script>
-<script src="/lib/ui.js"></script>
-<script src="/lib/download-button.js"></script>
-<script src="/lib/chart-range.js"></script>
-<script type="module" src="/lib/tile-tooltip.js"></script>
 </body>
 </html>
