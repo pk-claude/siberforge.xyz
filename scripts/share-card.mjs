@@ -33,7 +33,7 @@ export async function cardSvg(state) {
     state.inflation ? [`${state.inflation.core12.toFixed(1)}%`, 'core PCE inflation', `goal 2%, ${state.inflation.dir || 'steady'}`] : null,
     state.scores.cycle ? [`${state.scores.cycle.score}/100`, 'cycle risk', state.scores.cycle.phase.toLowerCase()] : null,
     state.recession.curveOdds != null ? [`${Math.round(state.recession.curveOdds)}%`, 'curve-model odds', '12 months ahead'] : null,
-    state.policy.realFF != null ? [`${sgn(state.policy.realFF, 1)}%`, 'real fed funds', state.policy.stance] : null,
+    state.policy.realFF != null ? [`${sgn(state.policy.realFF, 1)}%`, 'real fed funds', state.policy.stance.replace('accommodative', 'easy').replace('restrictive', 'tight')] : null,
   ].filter(Boolean);
   const quad = quadrantSvg(state.trail.map(p => ({ ym: p.ym, g: p.g, i: p.i, r: p.r })), {
     size: 470, call: h.regime, band: 0.25, avg: state.call ? { g: state.call.g, i: state.call.i } : null, font: 'Inter', palette: { text: C.text, muted: C.muted, line: C.line, panel: C.panel, accent: '#4a90dc' },
