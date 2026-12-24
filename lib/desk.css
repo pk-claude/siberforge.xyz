@@ -69,9 +69,10 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 
 /* ---- Number strip on topic pages ---- */
 .dk-kpis { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); overflow: hidden; }
-.dk-kpi { padding: 13px 16px 12px; border-left: 1px solid var(--line); min-width: 0; }
+/* Name, value and footnote line up across the strip, however they wrap. */
+.dk-kpi { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: 13px 16px 12px; border-left: 1px solid var(--line); min-width: 0; }
 .dk-kpi:first-child { border-left: 0; }
-.dk-kpi-name { display: flex; justify-content: space-between; gap: 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.dk-kpi-name { display: flex; align-content: flex-start; justify-content: space-between; gap: 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
 .dk-kpi-name span { white-space: nowrap; }
 .dk-kpi-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 4px; }
 .dk-kpi-val { font-size: 25px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; white-space: nowrap; }
@@ -168,7 +169,7 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 
 /* ---- Horizontal bars (sector returns, score inputs) ---- */
 .dk-bars { padding: 0 16px 12px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
-.dk-bars-row { display: grid; grid-template-columns: minmax(96px, 34%) minmax(0, 1fr) 62px; align-items: center; gap: 10px; min-height: 27px; }
+.dk-bars-row { display: grid; grid-template-columns: clamp(118px, 47%, 157px) minmax(0, 1fr) 62px; align-items: center; gap: 10px; min-height: 27px; }
 .dk-bars-row > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dk-bars-row > span:last-child { text-align: right; }
 .dk-bars-track { position: relative; height: 13px; }
@@ -232,7 +233,7 @@ div.dk-span2:not(.dk-panel) { display: grid; }
 @media (max-width: 1560px) { .dk-kpi-name, .dk-head .dk-kpi-meta { flex-direction: column; } }
 @media (max-width: 1380px) {
   .dk-grid, .dk-score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dk-grid:not(:has(> .dk-quad)) > .dk-chart:last-child:nth-child(odd) { grid-column: span 2; }
+  .dk-grid:not(:has(> .dk-quad)) > .dk-panel:last-child:nth-child(odd) { grid-column: span 2; }
   .dk-chart[data-span="3"], .dk-fill { grid-column: span 2; }
   .dk-grid:has(> .dk-quad) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dk-score > :first-child { grid-column: 1 / -1; }
@@ -258,8 +259,9 @@ div.dk-span2:not(.dk-panel) { display: grid; }
   .desk h1 { font-size: 26px; }
   .dk-lede { font-size: 22px; }
   .dk-grid, .dk-grid--2, .dk-score, .dk-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .dk-chart[data-span], .dk-span2, .dk-fill, .dk-grid:not(:has(> .dk-quad)) > .dk-chart:last-child:nth-child(odd) { grid-column: auto; }
+  .dk-chart[data-span], .dk-span2, .dk-fill, .dk-grid:not(:has(> .dk-quad)) > .dk-panel:last-child:nth-child(odd) { grid-column: auto; }
   .dk-table .spark { width: 58px; }
+  .dk-table .dk-text { display: none; }
   .dk-tape .spark, .dk-scorecard .dk-sub { display: none; }
   .dk-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dk-kpi { padding: 11px 12px; }
@@ -278,3 +280,23 @@ div.dk-span2:not(.dk-panel) { display: grid; }
   .dk-dialog .dk-plot { --plot-h: 46vh; }
   .dk-range button { height: 32px; padding: 0 10px; }
 }
+
+/* ---- Sortable company table and its controls ---- */
+.dk-field { height: 28px; padding: 0 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--text); font: inherit; font-size: 13px; }
+.dk-sort, .dk-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
+.dk-sort:hover, .dk-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.dk-link { font-weight: 500; }
+.dk-table th[aria-sort] { color: var(--text); font-weight: 600; }
+.dk-table th[aria-sort="descending"] .dk-sort::after { content: " \2193"; }
+.dk-table th[aria-sort="ascending"] .dk-sort::after { content: " \2191"; }
+.dk-table .dk-text { text-align: left; }
+.dk-table td.dk-text { color: var(--muted); }
+p.dk-more { margin-top: 14px; color: var(--muted); font-size: 13px; text-align: center; }
+.dk-dialog-h { margin: 0; font-size: 18px; font-weight: 600; }
+.dk-dialog-table th.dk-dialog-g { padding-top: 14px; font-weight: 600; }
+.dk-dialog-table tr:first-child th.dk-dialog-g { padding-top: 0; border-top: 0; }
+.dk-dialog-table th[scope="row"] { white-space: normal; }
+.dk-company-chart [data-act="big"] { display: none; }
+.dk-company-chart .dk-grid { display: block; }
+.dk-company-chart .dk-plot { --plot-h: min(46vh, 440px); }
+.dk-dialog-chart > .dk-note, .dk-dialog-chart > .dk-src { max-width: 78ch; margin-top: 10px; }
