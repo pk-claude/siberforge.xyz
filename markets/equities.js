@@ -1,5 +1,5 @@
 // US equities page: trend, breadth, leadership and volatility.
-import { page, lede, kpis, charts, quotes, bars, shortDay } from '/lib/desk.js';
+import { page, lede, kpis, charts, quotes, bars, shortDay, board, withLive } from '/lib/desk.js';
 import { F, reading, avg } from '/lib/metrics.js';
 import { el, fred, prices, last, change, ytd, combine } from '/lib/sf-kit.js';
 
@@ -11,7 +11,8 @@ const ratio = (a, b) => combine(a || [], b || [], (x, y) => x / y);
 const list = a => a.slice(0, -1).join(', ') + (a.length > 1 ? ' and ' : '') + a[a.length - 1];
 
 page(async () => {
-  const [d, px] = await Promise.all([fred(['SP500', 'VIXCLS'], '2006-01-01'), prices([...INDEXES, ...SECTORS].map(s => s[0]), 10)]);
+  const [d, px, b] = await Promise.all([fred(['SP500', 'VIXCLS'], '2006-01-01'), prices([...INDEXES, ...SECTORS].map(s => s[0]), 10), board()]);
+  d.SP500 = withLive(d.SP500, b['^GSPC']); d.VIXCLS = withLive(d.VIXCLS, b['^VIX']);
   const spx = d.SP500, spy = px.SPY || [], vix = reading('vix', d), ok = spy.length > 250, pp = F.pp(1);
   const got = SECTORS.filter(([s]) => (px[s] || []).length > 250), up = got.filter(([s]) => gap200(px[s]) > 0).length;
   const lead = [...got].sort((a, b) => change(px[b[0]], 91) - change(px[a[0]], 91)), vs = s => change(px[s], 91) - change(spy, 91);

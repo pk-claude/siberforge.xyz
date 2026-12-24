@@ -1,6 +1,6 @@
 // Front page: the state of the economy and markets on one screen. Everything
 // on it is computed from the same data and definitions as the topic pages.
-import { page, lede, kpis, tape, table, charts, releases, scoreHistory, shortDay, isOut } from '/lib/desk.js';
+import { page, lede, kpis, tape, table, charts, releases, scoreHistory, shortDay, isOut, board } from '/lib/desk.js';
 import { F, seriesOf, reading, period, diff, avg, annualized, yoyM, real } from '/lib/metrics.js';
 import { el, fred, last, at, addDays, todayIso } from '/lib/sf-kit.js';
 import { upcoming } from '/lib/calendar.js';
@@ -17,7 +17,7 @@ const TABLES = [
   { title: 'Housing', href: '/macro/housing/', ids: ['mortgage', 'starts', 'permits', 'newhomes', 'prices'] },
   { title: 'Rates and credit', href: '/macro/policy/', ids: ['fedfunds', 'curve210', 'real10', 'baa', 'nfci'] },
 ];
-const board = fetch('/api/stocks?mode=board').then(r => (r.ok ? r.json() : null)).then(j => Object.fromEntries(((j && j.board) || []).map(b => [b.symbol, b]))).catch(() => ({}));
+const live = board();
 
 // ---- one cell of the market row: the live price, or FRED's last close ----
 const et = t => { const d = new Date(t), o = x => d.toLocaleString('en-US', { ...x, timeZone: 'America/New_York' }); return o({ dateStyle: 'short' }) === new Date().toLocaleString('en-US', { dateStyle: 'short', timeZone: 'America/New_York' }) ? o({ hour: 'numeric', minute: '2-digit' }) + ' ET' : o({ month: 'short', day: 'numeric' }); };
@@ -55,7 +55,7 @@ page(async () => {
     <div class="dk-list-h">Coming up</div><ul class="dk-list">${major.map(i => `<li><span><a href="${i.href}">${i.name}</a></span><span class="dk-sub">${i.date === todayIso() ? 'Today' : shortDay(i.date)}</span></li>`).join('')}</ul>`;
 
   // ---- markets ----
-  const b = await board, tnx = b['^TNX'], y10 = last(d.DGS10).value;
+  const b = await live, tnx = b['^TNX'], y10 = last(d.DGS10).value;
   // The live 10-year is used only when it is on the same scale as the official one.
   const ten = tnx && Math.abs(tnx.price - y10) < 1 ? { ...rate('10-year Treasury', '/macro/policy/', [...tnx.closes.slice(0, -1), { date: tnx.closes[tnx.closes.length - 1].date, value: tnx.price }], F.pct(2)), when: et(tnx.time) } : rate('10-year Treasury', '/macro/policy/', d.DGS10, F.pct(2));
   tape('tape', [
@@ -64,7 +64,7 @@ page(async () => {
     rate('2-year Treasury', '/macro/policy/', d.DGS2, F.pct(2)), ten, rate('30-year mortgage', '/macro/housing/', d.MORTGAGE30US, F.pct(2), 'week'),
     rate('High-yield spread', '/macro/credit/', d.BAMLH0A0HYM2, F.bp),
     b['DX-Y.NYB'] ? price('Dollar index', '/markets/global/', b['DX-Y.NYB'], null, F.num(1)) : price('Dollar, broad', '/markets/global/', null, d.DTWEXBGS, F.num(1)),
-    price('Oil (WTI)', '/markets/global/', b['CL=F'], d.DCOILWTICO, F.usd(2)), price('Gold', '/markets/global/', b['GC=F'], null, F.comma(0)),
+    price(b['CL=F'] ? 'WTI oil futures' : 'WTI oil, spot', '/markets/global/', b['CL=F'], d.DCOILWTICO, F.usd(2)), price('Gold futures', '/markets/global/', b['GC=F'], null, F.comma(0)),
   ]);
 
   // ---- scoreboard ----
