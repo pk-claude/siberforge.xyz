@@ -799,7 +799,7 @@ footer {
 .ticker-change.down { color: var(--red); }
 .ticker-change.flat { color: var(--muted); }
 .ticker-meta-block { font-size: 12px; }
-.ticker-meta-row { display: flex; justify-content: space-between; padding: 2px 0; }
+.ticker-meta-row { display: flex; justify-content: space-between; gap: 14px; padding: 2px 0; }
 .t-meta-label { color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; font-size: 9.5px; }
 .ticker-profile {
   color: var(--muted);

@@ -135,6 +135,9 @@ a:hover { color: var(--accent); }
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 8px;
 }
+.quadrant .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1560px) { .quadrant .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kpi-tile {
   background: var(--panel-2);
   border: 1px solid var(--line);
@@ -142,9 +145,8 @@ a:hover { color: var(--accent); }
   padding: 10px 12px;
   cursor: pointer;
   position: relative;
-  transition: border-color .15s, transform .15s;
 }
-.kpi-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
+.kpi-tile:hover { border-color: var(--muted); }
 .kpi-tile .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; min-height: 26px; }
 .kpi-tile .kpi-value { font-size: 22px; font-weight: 600; color: var(--text); margin: 2px 0; }
 .kpi-tile .kpi-delta { font-size: 11px; color: var(--muted); }
@@ -152,7 +154,7 @@ a:hover { color: var(--accent); }
 .kpi-tile .kpi-delta.neg { color: var(--red); }
 .kpi-tile svg.spark { width: 100%; height: 28px; margin-top: 4px; }
 .kpi-tile .stale-badge {
-  position: absolute; top: 6px; right: 6px;
+  display: inline-block; margin-top: 4px;             /* below the chart: it used to cover the name */
   background: rgba(239, 79, 90, 0.18);
   color: var(--red);
   font-size: 9px; padding: 2px 5px; border-radius: 3px;

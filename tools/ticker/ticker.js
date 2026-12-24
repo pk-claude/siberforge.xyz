@@ -1,6 +1,6 @@
 // Ticker drill-down page controller.
 //
-// URL: /tools/ticker/?sym=XLK
+// URL: /tools/ticker/?symbol=XLK
 //
 // Data shown:
 //   * Live quote (Finnhub /quote)
@@ -18,7 +18,7 @@ import { ETF_HOLDINGS } from '/markets/holdings.js';
 import { SECTOR_PROFILES } from '/macro/regime/sector-profiles.js';
 
 const params = new URLSearchParams(location.search);
-const SYM = (params.get('sym') || 'SPY').toUpperCase();
+const SYM = (params.get('symbol') || params.get('sym') || 'SPY').toUpperCase();
 
 const state = {
   symbol: SYM,

@@ -71,14 +71,6 @@
       "successCount": 0,
       "errorCount": 1
     },
-    "scrape:freightos": {
-      "seriesCount": 1,
-      "successCount": 1,
-      "errorCount": 0,
-      "lastSuccess": "2026-12-21T13:55:26.287Z",
-      "staleDays": 0,
-      "stale": false
-    },
     "scrape:bdi": {
       "seriesCount": 1,
       "successCount": 0,
@@ -468,12 +460,6 @@
       "lastFetchAt": "2026-04-26T14:44:51.798Z",
       "error": "SCFI: no values parsed"
     },
-    "FBX_GLOBAL": {
-      "ok": true,
-      "lastFetchAt": "2026-12-21T13:55:26.287Z",
-      "error": null,
-      "lastSuccess": "2026-12-21T13:55:26.287Z"
-    },
     "BDI": {
       "ok": false,
       "lastFetchAt": "2026-04-26T14:44:54.179Z",
@@ -646,12 +632,6 @@
       "lastFetchAt": "2026-12-21T13:55:27.157Z",
       "error": "PortWatch parse: zero rows for PANAMA_TRANSITS; kept last-known-good",
       "lastSuccess": "2026-12-07T18:00:55.096Z"
-    },
-    "EU_ETS_CARBON": {
-      "ok": true,
-      "lastFetchAt": "2026-12-21T13:55:24.402Z",
-      "error": null,
-      "lastSuccess": "2026-12-21T13:55:24.402Z"
     },
     "RESHORING_COUNT": {
       "ok": true,

@@ -66,12 +66,12 @@ async function fetchJSON(url) {
   if (!res.ok) throw new Error(`${url} -> ${res.status}`);
   return res.json();
 }
+// Same month a year earlier, by date: BLS published no October 2025 CPI.
 function yoyPct(series) {
-  const out = [];
-  for (let i = 12; i < series.length; i++) {
-    const cur = series[i].value, prev = series[i - 12].value;
-    if (!Number.isFinite(cur) || !Number.isFinite(prev) || prev <= 0) continue;
-    out.push({ date: series[i].date, value: (cur / prev - 1) * 100 });
+  const by = new Map(series.map(o => [o.date, o.value])), out = [];
+  for (const o of series) {
+    const prev = by.get(`${o.date.slice(0, 4) - 1}${o.date.slice(4)}`);
+    if (Number.isFinite(o.value) && prev > 0) out.push({ date: o.date, value: (o.value / prev - 1) * 100 });
   }
   return out;
 }
@@ -99,7 +99,7 @@ function renderRiskChart() {
       scales: {
         x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 9 } },
              title: { display: true, text: 'FEMA NRI score (composite)', color: '#8a94a3', font: { size: 10 } } },
-        y: { grid: { display: false }, ticks: { color: '#e5e9ee', font: { size: 9 } } },
+        y: { grid: { display: false }, ticks: { color: '#e5e9ee', autoSkip: false, font: { size: 10 } } },
       },
     },
   });

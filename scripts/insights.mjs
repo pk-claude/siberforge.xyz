@@ -44,7 +44,7 @@ export async function buildInsights({ snapshot, indicators, dryRun = false }) {
       lastDate: stats.lastDate,
       norm: stats.mean,
       z: stats.z,
-      vsMeanPct: stats.vsMeanPct,
+      vsMeanPct: ind.zeroBased ? null : stats.vsMeanPct,
       vsLastMonth: stats.mom,
       vsLastYear: stats.yoy,
       percentile: stats.percentile,
@@ -236,7 +236,7 @@ function computeScore(stats) {
 }
 
 function synthesizeRightNow(stats, ind, rule) {
-  const pctStr = stats.vsMeanPct != null && Number.isFinite(stats.vsMeanPct) ? ((stats.vsMeanPct >= 0 ? "+" : "") + stats.vsMeanPct.toFixed(1) + "%") : `${stats.z >= 0 ? "+" : ""}${stats.z.toFixed(2)}σ`;
+  const pctStr = !ind.zeroBased && stats.vsMeanPct != null && Number.isFinite(stats.vsMeanPct) ? ((stats.vsMeanPct >= 0 ? "+" : "") + stats.vsMeanPct.toFixed(1) + "%") : `${stats.z >= 0 ? "+" : ""}${stats.z.toFixed(2)}σ`;
   const moveTxt = stats.persistence >= 2
     ? `${stats.persistence} consecutive ${ind.freq === 'daily' ? 'days' : ind.freq === 'weekly' ? 'weeks' : 'months'} same direction`
     : 'recent direction mixed';
@@ -244,13 +244,13 @@ function synthesizeRightNow(stats, ind, rule) {
 
   let interp = '';
   if (rule.cls === 'risk' && ind.howToRead) {
-    interp = ind.howToRead.split('.')[0] + '.';
+    interp = 'How to read it: ' + ind.howToRead.split('.')[0] + '.';
   } else if (rule.cls === 'opportunity') {
     interp = `Falling toward favorable territory; window opening for shipper-side action.`;
   } else if (rule.cls === 'watch') {
     interp = `Direction may be turning; confirm with related metrics before acting.`;
   }
-  return `${pctStr} vs 10y avg, ${moveTxt}, ${pctTxt}. ${interp}`.trim();
+  return `${pctStr} vs ${ind.longTermNormYears || 10}y avg, ${moveTxt}, ${pctTxt}. ${interp}`.trim();
 }
 
 // CLI entry point — used when run directly via `node scripts/insights.mjs`

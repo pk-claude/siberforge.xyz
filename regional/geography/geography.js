@@ -64,7 +64,7 @@ const MSAS = [
 
 const state = {
   selectedState: 'CA',
-  selectedMsa: '12060',
+  selectedMsa: '31084',
   rankMetric: 'hpi',
   cache: {},        // id -> raw observations
   recessionRanges: [],
@@ -85,12 +85,13 @@ async function fetchJSON(url) {
   return res.json();
 }
 function latestValue(s) { return s && s.length ? s[s.length - 1] : null; }
+// Same month a year earlier, by date: the October 2025 household survey was
+// never published, so counting 12 readings back would span 13 months.
 function yoyPct(series) {
-  const out = [];
-  for (let i = 12; i < series.length; i++) {
-    const cur = series[i].value, prev = series[i - 12].value;
-    if (!Number.isFinite(cur) || !Number.isFinite(prev) || prev <= 0) continue;
-    out.push({ date: series[i].date, value: (cur / prev - 1) * 100 });
+  const by = new Map(series.map(o => [o.date, o.value])), out = [];
+  for (const o of series) {
+    const prev = by.get(`${o.date.slice(0, 4) - 1}${o.date.slice(4)}`);
+    if (Number.isFinite(o.value) && prev > 0) out.push({ date: o.date, value: (o.value / prev - 1) * 100 });
   }
   return out;
 }
@@ -241,7 +242,7 @@ async function renderStateCharts() {
 
   // Population (annual) — show YoY
   const stPopYoy = annualPctChange(stData.pop);
-  const usPopYoy = annualPctChange(usData.pop);
+  const usPopYoy = yoyPct(usData.pop);
   timeSeriesChart(el('chart-state-pop'), [
     { label: stateName, data: stPopYoy.map(o => ({ x: o.date, y: o.value })),
       borderColor: '#f7a700', backgroundColor: 'rgba(247, 167, 0, 0.10)', borderWidth: 1.7, pointRadius: 0, fill: true, tension: 0.1 },
@@ -263,7 +264,7 @@ function renderHeroScorecard(stateName, stData, usData) {
   const stEmpYoy = latestValue(yoyPct(stData.emp));
   const usEmpYoy = latestValue(yoyPct(usData.emp));
   const stPopYoy = latestValue(annualPctChange(stData.pop));
-  const usPopYoy = latestValue(annualPctChange(usData.pop));
+  const usPopYoy = latestValue(yoyPct(usData.pop));
 
   function tile(label, val, vsUs, units, lowerBetter) {
     const better = vsUs == null ? null : (lowerBetter ? vsUs < 0 : vsUs > 0);
@@ -318,8 +319,8 @@ function renderStateNote(stateName, stData, usData) {
   let note = `<strong>${stateName}:</strong> `;
   if (ur && usUr) {
     const gap = ur.value - usUr.value;
-    if (gap < -1)      note += `unemployment ${ur.value.toFixed(1)}% (${(-gap).toFixed(1)}pp <em>below</em> US) — relatively tight labor market. `;
-    else if (gap > 1)  note += `unemployment ${ur.value.toFixed(1)}% (${gap.toFixed(1)}pp <em>above</em> US) — relatively soft labor market. `;
+    if (gap <= -0.5)   note += `unemployment ${ur.value.toFixed(1)}% (${(-gap).toFixed(1)}pp <em>below</em> US) — relatively tight labor market. `;
+    else if (gap >= 0.5) note += `unemployment ${ur.value.toFixed(1)}% (${gap.toFixed(1)}pp <em>above</em> US) — relatively soft labor market. `;
     else                 note += `unemployment ${ur.value.toFixed(1)}%, in line with US. `;
   }
   if (stHpi && usHpi) {
@@ -375,6 +376,9 @@ async function renderRankedStates() {
   const colors = sorted.map(([c]) => c === state.selectedState ? '#f7a700' : 'rgba(90, 156, 255, 0.55)');
 
   if (charts.rank) charts.rank.destroy();
+  const wide = innerWidth > 900;               // 51 columns across, or rows on a phone
+  const values51 = { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 11 }, callback: v => `${v}${config.unit}` } };
+  const states51 = { grid: { display: false }, ticks: { color: '#e5e9ee', autoSkip: false, maxRotation: 0, font: { size: 11 } } };
   charts.rank = new Chart(el('chart-rank').getContext('2d'), {
     type: 'bar',
     data: {
@@ -387,19 +391,15 @@ async function renderRankedStates() {
       }],
     },
     options: {
-      indexAxis: 'y',
+      indexAxis: wide ? 'x' : 'y',
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
         tooltip: { backgroundColor: '#13171c', borderColor: '#232b35', borderWidth: 1,
-          callbacks: { label: c => `${c.label}: ${c.parsed.x.toFixed(2)}${config.unit}` } },
+          callbacks: { label: c => `${c.label}: ${c.raw.toFixed(2)}${config.unit}` } },
       },
-      scales: {
-        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8a94a3', font: { size: 9 }, callback: v => `${v}${config.unit}` },
-             title: { display: true, text: config.label, color: '#8a94a3', font: { size: 10 } } },
-        y: { grid: { display: false }, ticks: { color: '#e5e9ee', font: { size: 9 } } },
-      },
+      scales: wide ? { x: states51, y: values51 } : { x: values51, y: states51 },
     },
   });
 
@@ -434,8 +434,10 @@ async function renderMsaChart() {
   ], { yTitle: 'YoY (%)' });
 
   // Note: most-recent vs US gap
-  const msaLast = latestValue(msaYoy);
-  const usLast = latestValue(usYoy);
+  // Compare the same quarter; four metros stop at Q4 2024 on FRED.
+  const msaLast = latestValue(msaYoy), usNow = latestValue(usYoy);
+  const usLast = msaLast && (usYoy.find(o => o.date === msaLast.date) || usNow);
+  const quarter = d => `Q${Math.ceil(+d.slice(5, 7) / 3)} ${d.slice(0, 4)}`;
   let note = `<strong>${msaName}:</strong> `;
   if (msaLast && usLast) {
     const gap = msaLast.value - usLast.value;
@@ -443,6 +445,7 @@ async function renderMsaChart() {
     else if (gap < -3)  note += `HPI ${msaLast.value >= 0 ? '+' : ''}${msaLast.value.toFixed(1)}% YoY — running ${(-gap).toFixed(1)}pp <em>cold</em> vs the national index. `;
     else                 note += `HPI ${msaLast.value >= 0 ? '+' : ''}${msaLast.value.toFixed(1)}% YoY, in line with US. `;
   }
+  if (msaLast) note += msaLast.date < usNow.date ? `FRED has no figures for this metro after ${quarter(msaLast.date)}, so both numbers are for that quarter.` : `Figures are for ${quarter(msaLast.date)}.`;
   el('note-msa').innerHTML = note;
   setStatus('live', 'Data loaded');
 }

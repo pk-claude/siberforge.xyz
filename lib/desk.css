@@ -70,7 +70,7 @@ main.desk { padding-top: 26px; padding-bottom: 8px; }
 /* ---- Number strip on topic pages ---- */
 .dk-kpis { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); overflow: hidden; }
 /* Name, value and footnote line up across the strip, however they wrap. */
-.dk-kpi { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: 13px 16px 12px; border-left: 1px solid var(--line); min-width: 0; }
+.dk-kpi { display: grid; grid-row: span 3; grid-template: subgrid / minmax(0, 1fr); row-gap: 0; padding: 13px 16px 12px; border-left: 1px solid var(--line); min-width: 0; }
 .dk-kpi:first-child { border-left: 0; }
 .dk-kpi-name { display: flex; align-content: flex-start; justify-content: space-between; gap: 0 10px; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
 .dk-kpi-name span { white-space: nowrap; }
@@ -231,6 +231,7 @@ div.dk-span2:not(.dk-panel) { display: grid; }
 @media (min-width: 2100px) { .dk-plot { --plot-h: 260px; } }
 @media (max-width: 1600px) and (min-width: 1381px) { .dk-grid .dk-table .dk-hide-s { display: none; } }
 @media (max-width: 1560px) { .dk-kpi-name, .dk-head .dk-kpi-meta { flex-direction: column; } }
+@media (max-width: 1400px) { .dk-kpi-meta { flex-direction: column; } }
 @media (max-width: 1380px) {
   .dk-grid, .dk-score { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dk-grid:not(:has(> .dk-quad)) > .dk-panel:last-child:nth-child(odd) { grid-column: span 2; }
@@ -300,3 +301,22 @@ p.dk-more { margin-top: 14px; color: var(--muted); font-size: 13px; text-align: 
 .dk-company-chart .dk-grid { display: block; }
 .dk-company-chart .dk-plot { --plot-h: min(46vh, 440px); }
 .dk-dialog-chart > .dk-note, .dk-dialog-chart > .dk-src { max-width: 78ch; margin-top: 10px; }
+
+/* ---- Pickers above a page's charts, and the correlation matrix ---- */
+.dk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.dk-controls label { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.cx-box { padding: 12px 14px 14px; }
+.cx { width: 100%; min-width: 1300px; border-collapse: separate; border-spacing: 2px; table-layout: fixed; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.cx th { font-weight: 500; color: var(--text); }
+.cx thead th { font-size: 12px; padding: 0 2px 6px; vertical-align: bottom; line-height: 1.25; }
+.cx th:first-child { width: 116px; padding-right: 8px; text-align: left; white-space: nowrap; position: sticky; left: 0; background: var(--panel); }
+.cx td { height: 30px; padding: 0; text-align: center; border-radius: 3px; color: var(--muted); background: color-mix(in srgb, var(--k, transparent) var(--m, 0%), var(--panel-2)); }
+.cx td a { display: block; line-height: 30px; color: var(--text); text-decoration: none; border-radius: 3px; }
+.cx td a:hover { outline: 2px solid var(--text); outline-offset: -1px; }
+.cx .cx-self { background: none; }
+p.cx-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; color: var(--muted); font-size: 12.5px; }
+.cx-key span { display: inline-flex; align-items: center; gap: 7px; }
+.cx-key i { width: 14px; height: 10px; border-radius: 2px; background: color-mix(in srgb, var(--k) 60%, var(--panel-2)); }
+.cx-bars .dk-bars-row { grid-template-columns: 200px minmax(0, 1fr) auto; }
+.cx-bars a { color: inherit; text-decoration: none; }
+.cx-bars a:hover { color: var(--accent); text-decoration: underline; }

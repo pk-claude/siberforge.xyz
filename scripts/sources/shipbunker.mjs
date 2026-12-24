@@ -43,7 +43,7 @@ export async function fetch({ entries, dataDir }) {
       // Match port name then price within next 200 chars
       const re = new RegExp(`${cfg.name}[\\s\\S]{0,300}?(\\d{3,4}\\.\\d{2})`, 'i');
       const m = stripped.match(re);
-      if (m) value = Number(m[1]);
+      if (m && Number(m[1]) >= 100) value = Number(m[1]);   // a stray 019.50 was once stored as $19.50
     }
     const map = new Map(existing.map(o => [o.date, o.value]));
     if (Number.isFinite(value)) map.set(date, value);
