@@ -150,8 +150,8 @@ export const REGIME_NARRATIVES = {
     body: 'Growth and six-month core CPI are both above their own trailing 10-year medians. On this definition most of 2022 falls here, because growth was still above its norm while inflation ran hot.',
   },
   stagflation: {
-    title: 'Stagflation: growth below, core inflation above, their 10-year norms',
-    body: 'Growth is below and six-month core CPI is above their own trailing 10-year medians. This is much milder than the 1970s meaning of the word: on this definition most of 2019 and all of 2024 qualify, with unemployment near 4% and inflation near 3%. Read the returns in this row with that in mind.',
+    title: 'Slower growth, higher inflation: growth below, core inflation above, their 10-year norms',
+    body: 'Growth is below and six-month core CPI is above their own trailing 10-year medians. This is not a repeat of the 1970s: on this definition most of 2019 and all of 2024 qualify, with unemployment near 4% and inflation near 3%. Read the returns in this row with that in mind.',
   },
   disinflation: {
     title: 'Disinflation: growth and core inflation both below their 10-year norms',

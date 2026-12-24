@@ -63,7 +63,7 @@ page(async () => {
     const { h, vs } = view, full = vs ? { 1: 1, 3: 2.5, 6: 4 }[h] : { 1: 2, 3: 5, 6: 10 }[h];
     const rows = (vs ? SECTORS : ['SPY', ...SECTORS]).filter(s => total[s]);
     el('by-sector').innerHTML = `<div class="dk-panel-head"><h3>${vs ? 'Average return less the S&amp;P 500&rsquo;s' : 'Average return'}, next ${h === 1 ? 'month' : h + ' months'}</h3><span class="dk-hint">grey = under 24 months of history</span></div>
-      <table class="dk-table"><thead><tr><th scope="col"><span class="sr-only">Sector</span></th>${ORDER.map(r => `<th scope="col">${REGIMES[r].label}</th>`).join('')}</tr></thead><tbody>${rows.map(s => `<tr><th scope="row"${s === 'SPY' ? ' style="font-weight:600"' : ''}>${SECTOR_PROFILES[s].label} <span class="dk-old">${s}</span></th>${ORDER.map(r => {
+      <table class="dk-table"><thead><tr><th scope="col"><span class="sr-only">Sector</span></th>${ORDER.map(r => `<th scope="col">${REGIMES[r].label.replace(', ', ',<br>')}</th>`).join('')}</tr></thead><tbody>${rows.map(s => `<tr><th scope="row"${s === 'SPY' ? ' style="font-weight:600"' : ''}>${SECTOR_PROFILES[s].label} <span class="dk-old">${s}</span></th>${ORDER.map(r => {
         const c = vs ? (over[h][s] || {})[r] : total[s][r][h]; if (!c) return cell(NaN, 0);
         return cell(c.mean, c.n, full, `${c.n} months${vs ? ` since ${c.first}; t-statistic ${c.t.toFixed(1)}, corrected for overlap` : `; median ${F.spct(1)(c.median)}, worst ${F.spct(1)(c.min)}, best ${F.spct(1)(c.max)}`}`);
       }).join('')}</tr>`).join('')}</tbody></table>`;
@@ -85,7 +85,7 @@ page(async () => {
   const clear = call.regime ? SECTORS.map(s => ({ s, c: (over[6][s] || {})[call.regime] })).filter(o => o.c && o.c.n >= MIN && Math.abs(o.c.t) >= T).sort((a, b) => b.c.mean - a.c.mean) : [];
   el('tilt').innerHTML = `<div class="dk-panel-head"><h3>Is there a sector tilt to take from this?</h3></div><p class="dk-pad">${!call.regime
     ? '<b>No.</b> No quadrant is named today, so no sector record applies. This fills in once growth and inflation both move clearly away from normal.'
-    : clear.length ? `After ${named.label} months, ${clear.map(o => `<b>${SECTOR_PROFILES[o.s].label}</b> ${o.c.mean > 0 ? 'beat' : 'lagged'} the S&amp;P 500 by ${Math.abs(o.c.mean).toFixed(1)} points over six months (t = ${o.c.t.toFixed(1)}, ${o.c.n} months)`).join('; ')}. These are past averages, not forecasts.`
-      : `<b>No.</b> After ${named.label} months, no sector&rsquo;s six-month return against the S&amp;P 500 can be told apart from chance (every t-statistic is under ${T}).`}
+    : clear.length ? `After months labelled &ldquo;${named.label}&rdquo;, ${clear.map(o => `<b>${SECTOR_PROFILES[o.s].label}</b> ${o.c.mean > 0 ? 'beat' : 'lagged'} the S&amp;P 500 by ${Math.abs(o.c.mean).toFixed(1)} points over six months (t = ${o.c.t.toFixed(1)}, ${o.c.n} months)`).join('; ')}. These are past averages, not forecasts.`
+      : `<b>No.</b> After months labelled &ldquo;${named.label}&rdquo;, no sector&rsquo;s six-month return against the S&amp;P 500 can be told apart from chance (every t-statistic is under ${T}).`}
     The <a href="/tools/backtest/">backtest</a> trades this rule month by month on what was known at the time, after costs.</p>`;
 });

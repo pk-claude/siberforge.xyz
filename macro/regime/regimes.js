@@ -150,12 +150,14 @@ export function classifyRegime(growthZ, inflationZ) {
   return null;
 }
 
-// Display metadata for the four regimes. Color choices match the macro
+// Display metadata for the four regimes. The key `stagflation` stays in code and
+// data files; readers see "Slower growth, higher inflation" (renamed Dec 2026),
+// because the quadrant is far milder than the 1970s sense of the word. Color choices match the macro
 // dashboard's existing palette (--green/--accent/--red/--blue from styles.css).
 export const REGIMES = {
   goldilocks:   { label: 'Goldilocks',   color: '#3ecf8e', desc: 'Growth above trend, inflation cooling',  short: 'Growth↑ Infl↓' },
   reflation:    { label: 'Reflation',    color: '#f7a700', desc: 'Growth and inflation both above trend',  short: 'Growth↑ Infl↑' },
-  stagflation:  { label: 'Stagflation',  color: '#ef4f5a', desc: 'Growth slowing, inflation hot',          short: 'Growth↓ Infl↑' },
+  stagflation:  { label: 'Slower growth, higher inflation', color: '#ef4f5a', desc: 'Growth slowing, inflation hot',          short: 'Growth↓ Infl↑' },
   disinflation: { label: 'Disinflation', color: '#5a9cff', desc: 'Growth slowing, inflation cooling',      short: 'Growth↓ Infl↓' },
 };
 
