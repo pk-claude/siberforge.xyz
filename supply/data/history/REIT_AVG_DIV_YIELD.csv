@@ -1,4 +1,4 @@
-# Dividend yield, average of six industrial REITs  source=yahoo  generated=2026-12-24T03:08:11.930Z
+# Dividend yield, average of six industrial REITs  source=yahoo  generated=2026-12-25T17:31:47.120Z
 date,value
 2017-12-27,2.93
 2017-12-28,2.952
@@ -2259,3 +2259,5 @@ date,value
 2026-12-18,3.769
 2026-12-21,3.75
 2026-12-22,3.723
+2026-12-23,3.655
+2026-12-24,3.624

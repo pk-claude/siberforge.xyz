@@ -1,4 +1,4 @@
-# Ship fuel, Singapore  source=scrape:shipbunker  generated=2026-12-24T03:08:06.013Z
+# Ship fuel, Singapore  source=scrape:shipbunker  generated=2026-12-25T17:31:29.767Z
 date,value
 2026-04-26,755
 2026-04-27,755
@@ -35,3 +35,4 @@ date,value
 2026-12-15,780.5
 2026-12-21,772
 2026-12-24,779
+2026-12-25,776
