@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-11-28",
+  "asOf": "2026-12-26",
   "oneLiner": "A flat-revenue car and storage business with a 2-3% operating margin, valued as if it were an autonomy and robotics platform. The market is betting that unsupervised robotaxi and Optimus turn into revenue in 2027-2028, before the AI spend finishes eating the car profits.",
   "verdict": {
-    "stance": "Cautious - on fundamentals; a SpaceX deal is the swing factor",
-    "summary": "Nothing since the Q3 2026 print changes the fundamental picture: revenue is flat, operating margin is under 3% and opex is still rising ~40% a year, while the price needs earnings to compound far faster than the business has ever grown revenue. Autonomy kept moving in November, with unsupervised service in eight cities and Cybercab rides in a second metro, but fleet size is still undisclosed. What changed is event risk: Tesla and SpaceX are reported to be negotiating a combination, and the one public estimate of terms is well above our standalone values. Our base case is worth less than the stock and the bear case needs only another autonomy slip, so we stay Cautious on the business while accepting that a bid would override that view in the short run. Two things would change the standalone view: unsupervised service scaling to a four-digit fleet by mid-2027, or operating margin back above 5% while R&D keeps climbing.",
+    "stance": "Cautious - priced for robotaxi revenue that has not arrived",
+    "summary": "The event that could have overridden our view is gone: Tesla and SpaceX ended merger talks on Dec 7 because they could not agree on valuation, so the standalone numbers apply in full. Those numbers have not changed since the Q3 2026 print: flat revenue, an operating margin under 3% and rising AI spending. Autonomy did move. Texas records now show more than 2,300 Tesla vehicles registered for driverless use, which is the first outside evidence of scale, and we take five points of probability out of the bear case for it. The base case is still worth less than the stock. Two things would change the view: unsupervised customer cars joining the fleet on the Q2 2027 date with revenue Tesla discloses, or operating margin back above 5% while R&D keeps climbing.",
     "wtb": [
-      "FY2027 revenue grows at least 10% (to ~$116B+ on FY2026's ~$106B) as battery supply unlocks the backlog Tesla calls its largest in four years.",
-      "Unsupervised FSD in customer-owned cars launches on the Q2 2027 date, and the unsupervised fleet passes ~1,000 vehicles across 5+ metros by end of Q2 2027.",
+      "FY2027 revenue grows at least 10% (to ~$116B+ on FY2026's ~$106B), roughly in line with the $122B consensus, as battery supply unlocks the backlog.",
+      "Unsupervised FSD in customer-owned cars launches on the Q2 2027 date, and the robotaxi fleet reaches the ~12,000 vehicles analysts expect by the end of 2027.",
       "GAAP operating margin is back above 5% by Q4 2027 even with R&D growing faster than revenue.",
       "At end-2027 the market still pays ~140x FY2027 EPS, which requires visible autonomy and Optimus revenue in the FY2028 numbers."
     ]
@@ -16,18 +16,18 @@
     "valueDate": "2027-12-31",
     "metric": "eps",
     "bear": {
-      "p": 0.35,
+      "p": 0.3,
       "rev": 100,
       "eps": 1.39,
       "multiple": 80,
       "why": "The backlog fades once battery supply catches up, energy deployments stay flat, and BYD pricing forces another price-cut cycle. Revenue slips ~5%. Non-GAAP net margin stays near 5% as SI, Optimus and Cybercab R&D keep rising. Unsupervised customer FSD slips past Q2 2027 again, so the market starts valuing Tesla closer to a growth automaker with options. 80x is still double any auto peer."
     },
     "base": {
-      "p": 0.45,
+      "p": 0.5,
       "rev": 118,
       "eps": 2.29,
       "multiple": 140,
-      "why": "Vehicle volume grows high single digits and energy and services compound. Revenue rises ~11%. Gross margin holds near 20% and opex growth slows, so net margin recovers to ~7%. Robotaxi reaches several metros with a few thousand vehicles: real, but immaterial to revenue. The narrative holds the multiple near today's level."
+      "why": "Vehicle volume grows high single digits and energy and services compound. Revenue rises ~11%. Gross margin holds near 20% and opex growth slows, so net margin recovers to ~7%. The robotaxi fleet reaches roughly the 12,000 vehicles consensus expects: real, but at tens of thousands of dollars per car a year still under 1% of revenue. The narrative holds the multiple near today's level."
     },
     "bull": {
       "p": 0.2,
@@ -36,18 +36,18 @@
       "multiple": 180,
       "why": "Customer-car unsupervised FSD ships on time and Cybercab volume ramps in 2027, so FSD and fleet revenue start to show. Megafactory Texas lifts storage, and revenue grows ~27%. Software mix takes net margin to ~9.5%. With FY2028 autonomy revenue visible, the multiple expands."
     },
-    "note": "FY2026 revenue assumes Q1 $22.4B + Q2 $28.2B + Q3 $28.0B + ~$27B Q4 = ~$106B. EPS = revenue x non-GAAP net margin / ~3.6B diluted shares (3.54B in Q3 2026 plus CEO award dilution). Bear 100 x 5.0% / 3.6 = $1.39; base 118 x 7.0% / 3.6 = $2.29; bull 135 x 9.5% / 3.6 = $3.56. Non-GAAP (ex stock comp) is the basis consensus uses; Q3 2026 non-GAAP net margin was 6.1%. Multiples are applied to FY2027 EPS at end-2027. Scenario inputs are Siberforge estimates, not consensus."
+    "note": "FY2026 revenue assumes Q1 $22.4B + Q2 $28.2B + Q3 $28.0B + ~$27B Q4 = ~$106B. EPS = revenue x non-GAAP net margin / ~3.6B diluted shares (3.54B in Q3 2026 plus CEO award dilution). Bear 100 x 5.0% / 3.6 = $1.39; base 118 x 7.0% / 3.6 = $2.29; bull 135 x 9.5% / 3.6 = $3.56. Non-GAAP (ex stock comp) is the basis consensus uses; Q3 2026 non-GAAP net margin was 6.1%. Multiples are applied to FY2027 EPS at end-2027: about $111 / $321 / $641, weighted ~$322. Consensus for 2027 is about $2.17 of EPS on $122B of revenue (TIKR). Scenario inputs are Siberforge estimates, not consensus."
   },
   "debates": [
     {
       "q": "Does unsupervised autonomy scale in 2027, or slip again?",
-      "bull": "Cybercab rides started in Austin on Sep 3, cumulative unsupervised miles rose eightfold q/q to nearly 2M, and unsupervised service now runs beyond Texas (Miami, Orlando, Tampa per the Q2 call). Customer cars join the fleet in Q2 2027. By late November the unsupervised service ran in eight cities (San Antonio added Nov 9), Cybercab rides had reached Dallas (Nov 19) and Tesla put the Austin Cybercab fleet at more than 300 vehicles.",
-      "bear": "The Q2 2027 'unsupervised' product is narrower than promised: owners add cars to Tesla's managed fleet, in Tesla's zones. Personal unsupervised use was promised for end-2025. Fleet size is still undisclosed, and the NHTSA FSD probe is open.",
-      "view": "This debate sets the multiple, 80x versus 180x. The metro half of our threshold is met (eight cities against five); the fleet half is not, because the only count is 300+ Cybercabs in Austin. We hold the base case until a company-wide fleet number is disclosed.",
+      "bull": "Tesla vehicles registered for driverless operation in Texas reached 2,347, including 1,613 Cybercabs, by late December (Texas DMV, via press). Service runs in eight cities, the FSD v15 upgrade is out, and customer cars are due to join the fleet in Q2 2027.",
+      "bear": "Registered is not the same as carrying passengers, and Tesla still publishes no fleet or revenue figure. Eight cities is far short of the dozens Musk expected by the end of 2026. After a Cybercab hit a barrier on Dec 15, service in Round Rock and Pflugerville was suspended. California has not yet approved driverless testing.",
+      "view": "This debate sets the multiple, 80x versus 180x. The 1,000-vehicle test is met on registrations but not on disclosed service, so we give half credit: five points move from bear to base, none to bull. The limit on growth is now regulators rather than cars, which is harder to forecast.",
       "signpost": {
-        "metric": "Disclosed unsupervised robotaxi fleet size and metros; customer-car unsupervised launch",
-        "threshold": "bullish if 1,000+ vehicles in 5+ metros and the Q2 2027 launch holds; bearish if the launch slips past Q2 2027",
-        "when": "Q4 2026 report (late Jan 2027) through Q2 2027 report (late Jul 2027)"
+        "metric": "Disclosed robotaxi fleet, paid miles or revenue; customer-car unsupervised launch",
+        "threshold": "bullish if Tesla reports 2,500+ vehicles in paid service or a robotaxi revenue line and the Q2 2027 launch holds; bearish if the launch slips or the Texas pause widens",
+        "when": "Q4 2026 report (Jan 27, 2027) through Q2 2027 report (late Jul 2027)"
       }
     },
     {
@@ -58,36 +58,25 @@
       "signpost": {
         "metric": "GAAP operating margin and opex growth YoY",
         "threshold": "bullish if operating margin is above 4% with opex growth under 25%; bearish if operating margin is below 2%",
-        "when": "Q4 2026 report, late Jan 2027"
+        "when": "Q4 2026 report, Jan 27, 2027"
       }
     },
     {
       "q": "How much cash does the AI build-out consume?",
-      "bull": "$45.4B of cash and investments plus $6.3B of Q3 operating cash flow fund the plan without dilution, and FCF was positive again in Q3.",
-      "bear": "The >$25B 2026 capex guide implies ~$12B in Q4 against a record quarter of $5.8B. Either spend slips into 2027 or FCF turns sharply negative, and Q3's positive FCF came from under-spending, not earnings.",
-      "view": "The balance sheet can absorb it. The issue is that 2027 capex will probably exceed 2026's, which pushes FCF payback further out while the price already assumes it.",
+      "bull": "$45.4B of cash and investments, $30B of new undrawn credit lines and $6.3B of Q3 operating cash flow fund the plan without dilution. The 2026 capex guide was cut to 'in excess of $20 billion' from more than $25 billion.",
+      "bear": "The cut looks like timing, not thrift: it implies ~$7B in Q4, against a record quarter of $5.8B. Q3's $1.5B of free cash flow was helped by about $2.6B of working capital, and $3.7B of capex was booked but unpaid (Electrek). Analysts expect free cash flow of about negative $10B in 2027.",
+      "view": "The balance sheet can absorb it. The issue is payback: owning the fleet, as JPMorgan's robotaxi model assumes, makes autonomy a capital-heavy business, while the multiple assumes a software one.",
       "signpost": {
-        "metric": "FY2027 capex guidance vs trailing operating cash flow (~$19B)",
-        "threshold": "bearish if 2027 capex is guided above $30B with no revenue timeline attached",
-        "when": "Q4 2026 report, late Jan 2027"
-      }
-    },
-    {
-      "q": "Does a SpaceX combination pay Tesla holders more than the business is worth?",
-      "bull": "Both boards have had special committees since Oct 20, Bloomberg reported on Nov 27 that talks could produce an announcement in December, and a deal needs a majority of all outstanding Tesla shares, which pushes terms toward a premium. HSBC estimates $507 per share, 33% above the 30-day average.",
-      "bear": "No exchange ratio is agreed and Musk has called a merger 'not a certainty'. Payment would be SPCX stock, itself priced for a compute build-out that needs outside funding, and Tesla's 10-Q says any arrangement needs Musk's approval, so the committees' independence will be tested as it was with SolarCity in 2016.",
-      "view": "A bid near the HSBC figure would be above our base case and about 1.6x our probability-weighted standalone value, so the event limits how far the Cautious view can pay off in the near term. It does not change what the business earns: holders would swap one stretched valuation for another, and the paper received should be judged on the SPCX note's terms.",
-      "signpost": {
-        "metric": "Announced exchange ratio, implied premium and form of payment",
-        "threshold": "a firm all-stock offer at a 20%+ premium = value the SPCX paper instead of the standalone scenarios; talks ended = standalone scenarios apply in full",
-        "when": "Reported as possible in December 2026; annual meeting Dec 3, 2026 (date per Barclays, unverified)"
+        "metric": "FY2027 capex guidance vs the ~$24B consensus and trailing operating cash flow (~$19B)",
+        "threshold": "bearish if 2027 capex is guided above $30B with no revenue timeline attached; constructive if it is near $24B with a robotaxi revenue disclosure",
+        "when": "Q4 2026 report, Jan 27, 2027"
       }
     }
   ],
   "thesis": [
     "Software is starting to show up in the P&L. Active FSD subscriptions (including upfront purchases) reached 1.74M (+67% YoY), FSD is attached to over 75% of new North American deliveries, and services and other posted record gross profit of $734M.",
-    "Autonomy has real miles now. Cybercab entered paid service in Austin and unsupervised miles grew eightfold in a quarter, the first evidence that the camera-only stack runs without a safety driver at more than demo scale.",
-    "The balance sheet funds the bet. Cash and investments of $45.4B and positive Q3 free cash flow mean the AI and robotics program needs no equity, unlike most of the autonomy field.",
+    "Autonomy now has scale that can be checked. State registrations point to a driverless fleet of more than two thousand vehicles in Texas alone, against a consensus of about 2,080 for all of 2026, so the hardware is no longer the bottleneck.",
+    "The balance sheet funds the bet. Net cash of about $29B and undrawn credit lines mean the AI and robotics program needs no equity, unlike most of the autonomy field.",
     "Energy is a second growth engine. Megafactory Texas (50 GWh planned) began production, and storage gross margin recovered to ~33% from 20% in Q2 after warranty and tariff items rolled off."
   ],
   "latestQuarter": {
@@ -100,11 +89,11 @@
       "Deliveries 486,532 (-2% YoY), production 464,391; storage deployed 13.7 GWh (+10%); regulatory credits $113M (-73%)."
     ]
   },
-  "latestProse": "Q3 2026 (reported Oct 21). Revenue $28.05B, flat YoY, with automotive down 3% and energy down 16% (partly tariff-related customer refunds), offset by services and other up 33%. Gross margin recovered to 19.6% (16.8% in Q2), and auto gross margin ex credits rose to 18.1%. Opex grew 39% to $4.78B on Super Intelligence (SI) compute, Optimus and Cybercab R&D plus the CEO award, so GAAP operating income fell 56% to $718M (2.6% margin). Non-GAAP EPS of $0.48 beat by three cents. GAAP net income was flattered by a $288M unrealized bitcoin gain. Free cash flow was $1.53B, but only because capex ($4.73B) ran well below the full-year plan. Deliveries beat consensus (~462K) and days of supply fell to 11, but storage deployments (13.7 GWh) missed the ~15.9 GWh expected. On the product side, Cybercab rides began Sep 3 in Austin, Optimus started on high-volume lines in Fremont, and Semi volume production began in Nevada.",
-  "guidanceProse": "Tesla gave no numeric delivery, revenue or margin guidance. The letter says it is running factories at maximum utilization against its largest passenger-vehicle backlog in four years, limited by battery supply. It also plans 400 MW of SI training compute by year-end and Austin fab commissioning in 2027. The 2026 capex guide of 'over $25 billion' (set on the Q1 call) was not updated. Nine-month capex was $13.01B, which leaves an implausible ~$12B for Q4. A report that the CFO cut the guide to $20B is unverified, and some spend will probably slip into 2027. The company's autonomy date moved again: unsupervised FSD in customer-owned cars is now Q2 2027, framed as owners adding their cars to Tesla's managed robotaxi fleet within its zones (Electrek, call commentary).",
+  "latestProse": "Q3 2026 (reported Oct 21). Revenue $28.05B, flat YoY, with automotive down 3% and energy down 16% (partly tariff-related customer refunds), offset by services and other up 33%. Gross margin recovered to 19.6% (16.8% in Q2), and auto gross margin ex credits rose to 18.1%. Opex grew 39% to $4.78B on Super Intelligence (SI) compute, Optimus and Cybercab R&D plus the CEO award, so GAAP operating income fell 56% to $718M (2.6% margin). Non-GAAP EPS of $0.48 beat by three cents. GAAP net income was flattered by a $288M unrealized bitcoin gain. Free cash flow was $1.53B on capex of $4.73B. Deliveries beat consensus (~462K) and days of supply fell to 11, but storage deployments (13.7 GWh) missed the ~15.9 GWh expected. On the product side, Cybercab rides began Sep 3 in Austin, Optimus started on high-volume lines in Fremont, and Semi volume production began in Nevada. Since our last note, both companies' special committees were dissolved when the merger talks ended, and Tesla shares fell about 10% that day.",
+  "guidanceProse": "Tesla gave no numeric delivery, revenue or margin guidance. The shareholder letter says it is running factories at maximum utilization against its largest passenger-vehicle backlog in four years, limited by battery supply, and plans 400 MW of SI training compute by year-end and Austin fab commissioning in 2027. The 10-Q filed the same day cut 2026 capex to 'in excess of $20 billion' from more than $25 billion. Our earlier notes said the higher figure had not been updated and called the cut unverified; that was wrong. Nine-month capex was $13.01B. Unsupervised FSD in customer-owned cars is guided to Q2 2027, framed as owners adding their cars to Tesla's managed robotaxi fleet within its zones (Electrek, call commentary). Musk expects robotaxi revenue to be noticeable by Q2 2027. Analysts expect about 479,600 deliveries in Q4 2026.",
   "guide": {
     "label": "FY26 capex guide",
-    "val": "Over $25B (not updated)",
+    "val": "Over $20B (cut from $25B)",
     "sub": "No volume or margin guidance | 9M capex $13.0B | customer unsupervised FSD Q2 2027",
     "tone": "warn"
   },
@@ -120,21 +109,21 @@
     "GM and Ford hybrid pivots absorb post-credit US demand that would otherwise go to Tesla.",
     "AI labs, including Musk's own xAI (in which Tesla invested $2B), compete with Tesla's SI program for compute, talent and capital."
   ],
-  "moat": "Manufacturing scale, the Supercharger network and a multi-million-vehicle fleet that feeds driving data are real advantages. The FSD attach rate shows software pricing power rivals lack. The car moat is eroding on cost (BYD) and brand. The AI-era moat, robotaxi and Optimus, now has evidence (paid Cybercab rides, ~2M unsupervised miles, a high-volume Optimus line) but no disclosed scale.",
+  "moat": "Manufacturing scale, the Supercharger network and a multi-million-vehicle fleet that feeds driving data are real advantages. The FSD attach rate shows software pricing power rivals lack. The car moat is eroding on cost (BYD) and brand. The AI-era moat, robotaxi and Optimus, now has evidence (paid Cybercab rides, ~2M unsupervised miles, a high-volume Optimus line) and visible registrations, but no disclosed fleet or revenue.",
   "risks": [
-    "The bar is far above the track record. The reverse DCF needs forward earnings to compound ~39% a year for a decade, against ~5% a year revenue growth over the last three fiscal years, and the multiple leaves no room for another timeline slip.",
+    "The bar is far above the track record. The reverse DCF needs forward earnings to compound ~40% a year for a decade, against ~5% a year revenue growth over the last three fiscal years, and the multiple leaves no room for another timeline slip.",
     "Opex is outrunning gross profit. Operating margin fell from ~6% to 1.4% over four quarters to Q2 2026 and was only 2.6% in Q3, with R&D +69% YoY. That spend is committed, while the revenue it is meant to produce is not.",
-    "Capex is stepping up with no revenue attached. Capex/revenue has risen from ~9% in 2022 to ~12.5% TTM and is heading higher on the >$25B plan. 2027 capex is likely larger, and Q3 FCF was positive only because spend lagged plan.",
-    "Autonomy timelines and regulators. Unsupervised personal use has slipped from end-2025 to a narrower Q2 2027 product. NHTSA's FSD engineering analysis (~3.2M vehicles, degraded-visibility crashes) and China's 2.98M-vehicle door-handle recall show regulatory exposure in both flagship markets.",
-    "Governance is part of the valuation. The ~$1T CEO award (path to ~29% ownership, $1.17B of Q3 stock comp including it) and Tesla's $2B xAI stake tie the AI narrative to the CEO's other companies, and brand backlash still weighs on European demand. A SpaceX combination would add a related-party exchange ratio to that list (debate 4)."
+    "Capex is stepping up with no revenue attached. Capex/revenue has risen from ~9% in 2022 to ~15% TTM, the 10-Q says spending will keep expanding over the next few years, and Q3 free cash flow leaned on unpaid bills (debate 3).",
+    "Regulators now set the pace. NHTSA's FSD engineering analysis (~3.2M vehicles) is open and the agency is in contact with Tesla over the Dec 15 Cybercab crash; California needs a testing permit, an operating permit and a utilities-commission approval before paid driverless rides.",
+    "Governance is part of the valuation. The ~$1T CEO award (path to ~29% ownership, $1.17B of Q3 stock comp including it), the $2B xAI stake and sales to SpaceX tie Tesla to the CEO's other companies. Musk has left the door open to reviving the merger, so a related-party exchange ratio remains possible; sources told CNBC the failed talks covered a 10-30% premium."
   ],
   "catalysts": [
-    "Dec 2026: possible SpaceX merger announcement (reported Nov 27, no exchange ratio agreed); annual meeting Dec 3 (date unverified) (debate 4).",
-    "Early Jan 2027: Q4 2026 deliveries - whether battery supply lets volume grow off the backlog (debate 2).",
-    "Late Jan 2027: Q4 2026 report - operating margin, opex growth, and the first 2027 capex framing (debates 2 and 3).",
-    "Through 1H 2027: robotaxi metro launches and any first disclosure of fleet size; NHTSA FSD probe rulings (debate 1).",
+    "Early Jan 2027: Q4 2026 deliveries against ~479,600 expected (debate 2).",
+    "Jan 27, 2027: Q4 2026 report - operating margin, opex growth, 2027 capex guide, any robotaxi disclosure (debates 1, 2 and 3).",
+    "Through 1H 2027: Texas service restart, California testing permit, NHTSA FSD probe (debate 1).",
     "Q2 2027: guided launch of unsupervised FSD for customer-owned cars in Tesla's robotaxi zones (debate 1).",
-    "2027: Cybercab and Optimus volume ramps, Semi high-volume output in Nevada, Austin fab commissioning (debate 3)."
+    "2027: Cybercab and Optimus volume ramps, Austin fab commissioning (debate 3).",
+    "Undated: any revival of SpaceX merger talks; Wedbush still expects a deal in 2027."
   ],
   "valPresets": {
     "mode": "fcf",
@@ -151,7 +140,7 @@
     "bull": {
       "g": 0.3
     },
-    "note": "Forward-EPS basis because trailing GAAP earnings are depressed by the AI spend cycle and the market is explicitly paying for the future. The reverse DCF shows the implied growth (~39% a year for a decade), which even the bull preset does not reach."
+    "note": "Forward-EPS basis because trailing GAAP earnings are depressed by the AI spend cycle and the market is explicitly paying for the future. The reverse DCF shows the implied growth (~40% a year for a decade), which even the bull preset does not reach."
   },
   "bullCharts": {
     "2": [
@@ -172,8 +161,36 @@
   },
   "sources": [
     {
-      "label": "Wisevoter (citing Bloomberg): Tesla and SpaceX weigh a merger announcement in December; HSBC $507 estimate; committee and approval details (Nov 27, 2026)",
-      "url": "https://wisevoter.com/world/us/2026/11/27/tesla-spacex-possible-merger-december"
+      "label": "CNBC: SpaceX and Tesla terminate merger talks (Dec 7, 2026)",
+      "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"
+    },
+    {
+      "label": "Yahoo Finance: special committees dissolved (Dec 7, 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/article/tesla-and-spacex-call-off-merger-talks-121204937.html"
+    },
+    {
+      "label": "Electrek: 10-Q cuts 2026 capex to over $20B; working capital, credit lines (Oct 22, 2026)",
+      "url": "https://electrek.co/2026/10/22/tesla-cuts-2026-capex-guidance-q3-cash-flow/"
+    },
+    {
+      "label": "ad-hoc-news: Texas DMV count of 2,347, Round Rock pause, California permits, Jan 27 report date (Dec 2026)",
+      "url": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/tesla-s-robotaxi-math-12-030-vehicles-by-2027-but-permits-hold-the-key/70687345"
+    },
+    {
+      "label": "Motley Fool: robotaxi fleet, consensus, Q4 delivery estimate (Dec 18, 2026)",
+      "url": "https://www.fool.com/investing/2026/12/18/tesla-robotaxi-fleet-passed-1500-cars-how-many-needs-justify-stock-price/"
+    },
+    {
+      "label": "TIKR: JPMorgan robotaxi model, 2027 capex consensus (Dec 2026)",
+      "url": "https://www.tikr.com/blog/musk-owning-a-car-will-be-a-choice-jpmorgans-319-billion-robotaxi-case-needs-tesla-to-own-the-cars"
+    },
+    {
+      "label": "Yahoo Finance / TIKR: 2027 consensus, Musk on robotaxi revenue timing (Dec 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/musk-promises-2027-even-wilder-210311178.html"
+    },
+    {
+      "label": "24/7 Wall St: Wedbush still expects a merger in 2027 (Dec 23, 2026)",
+      "url": "https://247wallst.com/investing/2026/12/23/dan-ives-raises-his-spacex-stock-price-target-to-250-and-still-expects-a-tesla-merger-in-2027/"
     },
     {
       "label": "Tesla Oracle: unsupervised Robotaxi launches in San Antonio, eighth city (Nov 9, 2026)",
@@ -182,10 +199,6 @@
     {
       "label": "Stocktwits: Cybercab expands to Dallas; Austin Cybercab fleet above 300 (Nov 19, 2026)",
       "url": "https://stocktwits.com/news-articles/markets/equity/tesla-expands-cybercab-to-dallas-in-first-move-outside-austin/cNbik2YR90r"
-    },
-    {
-      "label": "CappNotes Closing Look: German antitrust filing on EMAG assets (Nov 27, 2026)",
-      "url": "https://cappnotes.substack.com/p/closing-look-friday-november-27-2026"
     },
     {
       "label": "Tesla Q3 2026 Update (8-K Exhibit 99.1, Oct 21, 2026)",
@@ -202,10 +215,6 @@
     {
       "label": "Drive Tesla: Q3 2026 results - FSD attach >75%, Megafactory Texas, 400 MW SI compute (Oct 2026)",
       "url": "https://driveteslacanada.ca/?p=126151"
-    },
-    {
-      "label": "Basenor: Q3 2026 recap incl. $20B capex claim (unverified)",
-      "url": "https://www.basenor.com/blogs/news/tesla-q3-2026-earnings-28-05b-revenue-486-532-deliveries-fsd-subs-up-67"
     },
     {
       "label": "Yahoo Finance: Q1 2026 call - 2026 capex 'over $25 billion' (Apr 2026)",
@@ -233,6 +242,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "change": "No new financials. Merger talks with SpaceX ended Dec 7 on valuation, so the deal debate is removed and the standalone scenarios apply in full. Texas registrations of 2,347 driverless vehicles half-meet the fleet signpost: five points of probability moved from bear to base (30/50/20). Correction: the Q3 10-Q did cut 2026 capex to over $20B; we had called that unverified. Values unchanged (bear $111 / base $321 / bull $641), weighted ~$322 (was ~$311). View unchanged: Cautious."
+    },
     {
       "date": "2026-11-28",
       "change": "No new financials. Bloomberg reports Tesla and SpaceX are negotiating a merger that could be announced in December; HSBC estimates $507 per share. Added a fourth debate on the deal. Robotaxi now in eight cities and Cybercab in Dallas: the metro half of the autonomy signpost is met, fleet size still undisclosed. A German antitrust filing reportedly shows Tesla buying assets of machine-tool maker EMAG (per market recap, unverified). Scenarios unchanged (bear $111 / base $321 / bull $641, weighted ~$311). View unchanged on fundamentals (Cautious), now qualified for the deal."

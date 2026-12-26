@@ -1,13 +1,13 @@
 {
-  "asOf": "2026-11-21",
+  "asOf": "2026-12-26",
   "oneLiner": "The database and enterprise-software incumbent that is turning itself into an AI landlord, building data centers with borrowed money against multi-year contracts, about half of them reportedly with OpenAI. The market is no longer betting on growth; it is betting on whether the funding holds and the largest customer pays before leverage forces more dilution.",
   "verdict": {
     "stance": "Neutral - a credit call, not a growth call",
-    "summary": "Operations are ahead of plan and the financing is behind it. Revenue is accelerating and management reaffirmed every target on Oct 28, but the $20B outside-capital budget meant to last through FY2030 was spent five days later at 7-8.65% coupons, and credit markets price the debt like junk. The equity is therefore skewed in both directions: our bear case loses roughly half and the bull case nearly doubles, with a probability-weighted value moderately above where the stock traded in mid-November. We would turn Positive if the Q2 report shows the backlog intact and cash burn narrowing without a new raise; we would turn Cautious on any capital raise beyond the cap, a cut to junk by S&P, or a re-termed OpenAI contract.",
+    "summary": "The December report split our tests down the middle. Delivery was better than we assumed: capacity came online early, revenue beat the top of the guide and no new capital was raised. Funding quality was worse: free cash flow missed our bearish line, the backlog shrank for the first time in this build, credit default swaps traded above 400bp, and the customer behind about half the backlog has struggled to fill a round that was already cut. We therefore keep the base case and shift five points of probability from bull to bear. The weighted value is only modestly above the price, which is not enough for this much balance-sheet risk. We would turn Positive if second-half free cash flow lands near the guided negative $5B and OpenAI closes its funding; we would turn Cautious on any new raise, a cut to junk, or a re-termed OpenAI contract.",
     "wtb": [
-      "FY2027 revenue reaches at least $90B and non-GAAP EPS at least $8.10 (reported June 2027), with Q2 revenue growth inside the 30-34% guide.",
-      "Oracle raises no equity or new-money debt beyond the $20B already used through May 2028, and neither S&P nor Moody's cuts it below investment grade.",
-      "OpenAI keeps taking and paying for capacity: RPO holds at or above $664B at the Q2 report with no re-terming, and OpenAI closes its next round (about $30B under discussion) or lists in 2027.",
+      "Free cash flow for 2H FY2027 (Dec 2026-May 2027) is no worse than about negative $5B, which needs customer prepayments to resume after almost none in Q2.",
+      "Oracle raises no equity or new-money debt before free cash flow turns, and neither S&P nor Moody's cuts it below investment grade.",
+      "RPO is back above $650B at the Q3 report as the contracts signed in early December are booked, with no change to OpenAI's terms.",
       "Free cash flow turns positive in 2H FY2028 (Dec 2027-May 2028) as guided, with FY2028 non-GAAP EPS near $9.70 or better."
     ]
   },
@@ -16,92 +16,92 @@
     "valueDate": "2027-12-31",
     "metric": "eps",
     "bear": {
-      "p": 0.3,
+      "p": 0.35,
       "rev": 104,
       "eps": 6.5,
       "multiple": 10,
-      "why": "OpenAI's funding slows and part of its contract is stretched or re-termed while power and permit delays push sites out; revenue grows only ~16% on FY2027's ~$90B. Depreciation and interest on capacity already built cut the non-GAAP net margin to ~21%, prepayments dry up, and Oracle breaks its cap with ~$15B of new equity (diluted shares ~3.38B). One agency moves to junk, and the market pays a distressed-cyclical 10x on earnings it no longer trusts."
+      "why": "OpenAI's funding stays short and part of its contract is stretched or re-termed while power and permit delays push sites out; revenue grows only ~14% on FY2027's ~$91B. Depreciation and interest on capacity already built cut the non-GAAP net margin to ~21%, prepayments dry up, and Oracle breaks its cap with ~$15B of new equity (diluted shares ~3.38B). One agency moves to junk, and the market pays a distressed-cyclical 10x on earnings it no longer trusts."
     },
     "base": {
       "p": 0.5,
-      "rev": 116,
+      "rev": 118,
       "eps": 9.7,
       "multiple": 15,
-      "why": "The backlog converts a little slower than the ~35% a year the FY2030 plan needs (+29%), and margin slips to ~27% as low-margin GPU rental, depreciation and 7-8% debt weigh, leaving EPS below the vendor consensus near $11. The cap holds apart from refinancing and positive free cash flow is in sight for 2H FY2028, so the multiple recovers to 15x: still below the S&P 500 and the large cloud peers because leverage and the single-customer exposure remain."
+      "why": "Backlog keeps converting as sites are handed over (+29%), but margin slips to ~26.5% as low-margin GPU rental, the Shackelford ramp, depreciation and 7-8% debt weigh. The cap holds apart from refinancing and positive free cash flow is in sight for 2H FY2028, so the multiple recovers to 15x: still below the large cloud peers because leverage and the single-customer exposure remain."
     },
     "bull": {
-      "p": 0.2,
-      "rev": 124,
-      "eps": 11.4,
+      "p": 0.15,
+      "rev": 126,
+      "eps": 11.5,
       "multiple": 20,
-      "why": "Sites energize on schedule, OpenAI funds itself through a new round and a 2027 listing, and non-OpenAI contracts dilute concentration; revenue grows ~38% and renewals at premium prices hold net margin near 29.5%. No further equity is issued, credit spreads normalize toward BBB levels and the market pays 20x for a visible path to the FY2029 free cash flow target, still under the mega-cap cloud multiples."
+      "why": "Sites keep arriving ahead of plan, OpenAI fills its round and lists in 2027, and contracts with Google, Meta and others dilute the concentration; revenue grows ~38% and resale at premium prices holds net margin near 29.5%. No further equity is issued, credit spreads normalize and the market pays 20x for a visible path to the FY2029 free cash flow target."
     },
-    "note": "EPS basis is non-GAAP (the basis of Oracle's guidance), not the GAAP trailing figure on the KPI card. EPS = revenue x non-GAAP net margin / diluted shares: bear 104 x 21% / 3.38B = $6.46; base 116 x 27% / 3.22B = $9.73; bull 124 x 29.5% / 3.20B = $11.43. Reference points: the FY2027 guide of $90B and $8.10 implies ~28% margin on ~3.13B average shares; Q1 FY27 was ~30% on ~3.05B (net income / EPS). The base share count adds the 86.2M shares sold on Nov 2, 2026, the full-year effect of the Q1 ATM and ~1% a year of stock compensation. Multiples are applied to FY2028 EPS at end-2027, giving about $65 / $146 / $228 per share. Inputs are Siberforge estimates, not consensus."
+    "note": "EPS basis is non-GAAP (the basis of Oracle's guidance), not the GAAP trailing figure on the KPI card. EPS = revenue x non-GAAP net margin / diluted shares: bear 104 x 21% / 3.38B = $6.46; base 118 x 26.5% / 3.22B = $9.71; bull 126 x 29.5% / 3.22B = $11.54. FY2027 is taken at ~$91B: $41.4B in the first half, ~$23.7B at the Q3 guide midpoint and ~$26B in Q4. The share count starts from the 3.15B guided for Q3 FY2027 and adds ~2% for stock compensation. Multiples are applied to FY2028 EPS at end-2027, giving about $65 / $146 / $230 per share, weighted ~$130. Inputs are Siberforge estimates, not consensus."
   },
   "debates": [
     {
       "q": "Does the $20B funding cap hold, or is more dilution coming?",
-      "bull": "Management says the build is funded: vendor financing (an illustrative 70% of hardware cost over five years halves upfront capital), customer prepayments and customer-supplied chips cover the rest, and investment-grade ratings are the first capital-allocation priority. On Nov 20 Oracle said it has secured all the funding needed for the OpenAI contract.",
-      "bear": "A budget meant to last four fiscal years was used in one day. The quality check is red on share count (+3.1% YoY before the November shares) and amber on net debt of $118.9B at Aug 31, 2026. Five-year CDS near 305bp (IFR, Nov 7-13) is at single-B levels, S&P is one notch above junk with leverage in the mid-4x range against a 4.5x trigger, and Moody's outlook is negative.",
-      "view": "We read the cap as intent, not a constraint: it holds only while prepayments keep arriving. The base case assumes no new raise; the bear case, which includes one, gets 30%. A raise above the cap before free cash flow turns would end the benefit of the doubt.",
+      "bull": "Management says it is fully funded through FY2030 excluding refinancing. It put numbers on the bridge: about $110B of upfront cash deferred through 2H FY2028, made up of ~$40B of contracted prepayments, ~$45B of customer-supplied hardware and ~$25B of vendor financing, with all contracts signed. One supplier facility alone is $15.7B at a fixed 5.5%.",
+      "bear": "Vendor financing is debt under another name, on top of $134.9B of borrowings at Nov 30. The quality check is red on share count (+5.8% YoY), and credit markets do not believe the cap: five-year default swaps passed 400bp in early December, the level we had set as bearish.",
+      "view": "No raise and no rating change is the part that matters for shareholders, and both held. But the bridge rests on customers paying on time, and default swaps at that level say lenders doubt it. We still treat the cap as intent; the bear case, which breaks it, goes to 35% from 30%.",
       "signpost": {
-        "metric": "New-money equity or debt beyond the $20B used on Nov 2; S&P and Moody's actions; five-year CDS",
-        "threshold": "constructive: no raise, ratings unchanged, CDS below 250bp; bearish: any raise above the cap, a cut to junk, or CDS above 400bp",
-        "when": "Q2 FY27 report, Dec 10-14, 2026 (date not confirmed); agency reviews through June 2027"
+        "metric": "New-money equity or debt; S&P and Moody's actions; five-year default swaps",
+        "threshold": "constructive: no raise, ratings unchanged, swaps below 300bp; bearish: any raise, a cut to junk, or swaps still above 400bp after the Q3 report",
+        "when": "Q3 FY27 report, Mar 11, 2027 (expected); agency reviews through June 2027"
       }
     },
     {
       "q": "Is OpenAI good for roughly half the backlog?",
-      "bull": "OpenAI closed a $122B round in March 2026, is in early talks on about $30B more, has filed confidentially for an IPO with a 2027 debut signalled, and grew its run-rate 77% in its third quarter (CNBC, Oct 8). GPU renewals in Q1 priced at 20% premiums.",
-      "bear": "Its annualized revenue was about $50B at end-September, not the $68B first reported, against a reported $300B five-year Oracle commitment. Oracle does not disclose the customer split (the roughly-half figure is from press reports, unverified). Other counterparties are shrinking: Microsoft is letting a 2023 rental lapse (Bloomberg, Nov 6) and a ~$7B Tencent lease was reportedly cancelled after US objections (FT, Nov 4).",
-      "view": "OpenAI can pay for 2027 from capital already raised; the risk is 2028 and later, when the contract steps up faster than its revenue. A re-terming is the most likely path into the bear case, and it is what separates 10x from 20x.",
+      "bull": "Demand from others is replacing what falls away: Oracle signed $42B of new cloud contracts in Q2 with Google, Meta and others, resold a cluster Microsoft gave back at a 12% higher price, and reports 98% GPU utilization. The CFO said it is confident in what it provides to OpenAI.",
+      "bear": "OpenAI cut its round to $20B and had closed about $11B of it by mid-December (Fortune); revenue is running near $50B a year, close to a fifth below plan (WSJ), against a reported ~$300B Oracle commitment. Oracle gives no customer split; the roughly-half share is from S&P and press reports.",
+      "view": "Our signpost tripped on both legs: the round was cut and RPO fell. The RPO part is mostly regulation, not OpenAI, so we do not read it as a re-terming. The funding part is a real warning about 2028, when the contract steps up. This is the main reason probability moves toward the bear case.",
       "signpost": {
-        "metric": "RPO at the Q2 FY27 report and any change in contract duration; OpenAI's next funding round or IPO filing",
-        "threshold": "constructive: RPO at or above $664B and OpenAI raises about $30B or more; bearish: RPO falls, a contract is stretched, or the round is cut or delayed past mid-2027",
-        "when": "Q2 FY27 report, Dec 10-14, 2026; OpenAI round or listing news through 1H 2027"
+        "metric": "OpenAI's round or IPO filing; RPO and contract duration at the Q3 report",
+        "threshold": "constructive: the $20B round closes in full and RPO is above $650B; bearish: a contract is stretched, or the round is still open at the Q3 report",
+        "when": "through Mar 11, 2027; OpenAI listing news through 2027"
       }
     },
     {
       "q": "Is the cash flow real, and does it turn on schedule?",
-      "bull": "Capex peaks in FY2027-28 and steps down in FY2029; management targets $30B or more of free cash flow in FY2029 and net debt below 3.5x adjusted EBITDA. Q1 added 850MW at utilization near 98%, so spending becomes billed revenue within weeks of handover.",
-      "bear": "The quality check shows capex at 105% of trailing revenue (17% in 2023) and trailing free cash flow of negative $28.7B. Operating cash flow at 248% of net income is strong only because customers prepay, a liability that reverses if deliveries slip. Capex per gigawatt rose from about $10B to $16B in a year, partly on memory prices.",
-      "view": "Stripped of prepayments, Q1 operating cash flow was about $11.7B against $28.5B of capex. We believe the direction but not yet the date: the turn needs prepayments and vendor financing to keep covering a build that costs more per gigawatt. Two more quarters decide between base and bear.",
+      "bull": "Early delivery pulled capex forward from Q3, so the FY2027 budget is unchanged at $90-95B and only about $31-36B is left for the second half. Management guides second-half free cash flow to about negative $5B and still targets a positive second half of FY2028.",
+      "bear": "Q2 free cash flow was negative $24.4B, twice our bearish line and about $10B worse than consensus, because prepayments fell to $0.5B from $11.4B. The trailing deficit is $43.2B and capex is 121% of trailing revenue. A 289% cash conversion ratio looks strong only because customers prepay and depreciation is rising.",
+      "view": "Timing explains most of the miss, and the test is now simple because there is a number to hold management to. If the second half comes in near negative $5B the turn is credible; if prepayments slip again the gap has to be borrowed.",
       "signpost": {
-        "metric": "Quarterly free cash flow, the prepayment share of operating cash flow, and any FY2027 capex update",
-        "threshold": "constructive: free cash flow better than negative $8B with prepayments under half of operating cash flow; bearish: worse than negative $12B or a higher capex guide without matching prepayments",
-        "when": "Q2 FY27 report, Dec 10-14, 2026, then Q3 FY27, mid-March 2027"
+        "metric": "Quarterly free cash flow and customer prepayments; FY2027 capex guide",
+        "threshold": "constructive: Q3 free cash flow better than negative $5B with capex still $90-95B; bearish: worse than negative $10B or a higher capex guide",
+        "when": "Q3 FY27 report, Mar 11, 2027 (expected)"
       }
     }
   ],
   "thesis": [
-    "The backlog is contracted and converting. Revenue growth has stepped up from 14% to 30% YoY over four quarters as capacity is handed over, more than 90% of RPO is infrastructure, and the newest contracts are mostly prepaid or run on customer-supplied hardware, which management says need no Oracle capital.",
-    "The legacy franchise carries the debt. Database, support and applications earn the bulk of a GAAP operating margin that rose from 29% to 35% over the past year, and non-GAAP operating margin was 43% in FY2026; that cash stream is why lenders still treat Oracle as investment grade and neoclouds as high yield.",
-    "Management has put dated targets on the turn. FY2030 goals are $225B or more of revenue, a 40% or better non-GAAP operating margin and $21 or more of EPS, with free cash flow positive in 2H FY2028; an illustrative 1GW project earns about $16B of annual revenue at a ~35% gross margin on ~$37B of capex.",
-    "The valuation discounts failure, not slower growth. The quality check's reverse DCF needs forward earnings to shrink for a decade to justify the price, so merely delivering the FY2027 guide without another raise would be better than what is priced."
+    "The backlog is converting faster than guided. Revenue growth has stepped up from 21% to 38% over three quarters as capacity is handed over, the Abilene campus is fully delivered, and 70% of Q2 capacity came from sites outside the largest projects, which spreads the execution risk.",
+    "The legacy franchise carries the debt. Database, support and applications earn most of an operating margin that has held near 34% GAAP and 42% non-GAAP through the shift to GPU rental; that cash stream is why the rating agencies still call Oracle investment grade.",
+    "Management has put dated targets on the turn. FY2030 goals of $225B or more of revenue and $21 or more of EPS were reaffirmed on Dec 14, along with free cash flow of $30B or more in FY2029.",
+    "The valuation asks for little growth. The quality check's reverse DCF needs forward earnings to shrink slightly each year for a decade, so delivering the FY2027 guide without another raise would be better than what is priced."
   ],
   "latestQuarter": {
-    "label": "Q1 FY2027 (ended Aug 31, 2026; reported Sep 10, 2026)",
+    "label": "Q2 FY2027 (ended Nov 30, 2026; reported Dec 14, 2026)",
     "points": [
-      "Revenue $19.35B, +30% YoY; non-GAAP EPS $1.92 (+30%); GAAP EPS $1.56 (+55%); GAAP net income $4.76B.",
-      "Total cloud revenue $11.6B (+62%); OCI $7.4B (+121%); cloud applications $4.2B (+10%).",
-      "RPO $664B, +$209B YoY and +$26B QoQ, including more than $30B of new AI contracts.",
-      "GAAP operating income $6.7B (+57%); non-GAAP operating income $8.2B, 42% margin.",
-      "Operating cash flow $23.1B, of which $11.4B customer prepayments; capex $28.5B; free cash flow negative $5.4B.",
-      "$20B of stock sold through the ATM program in the quarter; notes and borrowings about $125.3B at Aug 31, 2026."
+      "Revenue $22.09B, +38% YoY (guide +30-34%; consensus ~$21.3B); non-GAAP EPS $2.04 vs $1.89 consensus, +33% excluding a year-ago $2.7B Ampere gain.",
+      "Total cloud revenue $14.3B (+80%); cloud infrastructure $10.0B (+146%); cloud applications $4.3B (+10%).",
+      "RPO $638B, +$115B YoY but -$26B QoQ after contracts were removed under a new Commerce Department rule.",
+      "GAAP operating income $7.4B (+57%); GAAP EPS $1.58; non-GAAP operating income $9.3B, 42% margin; interest expense $1.5B (+45%).",
+      "Operating cash flow $6.4B, of which $0.5B prepayments; capex $30.8B; free cash flow negative $24.4B.",
+      "Borrowings $134.9B, cash and securities $34.7B at Nov 30, 2026; diluted shares 3.09B."
     ]
   },
-  "latestProse": "Q1 FY2027 was the first quarter in which the backlog turned into revenue at scale, and non-GAAP margin held despite the shift toward GPU rental. What changed since is the financing. The Oct 28 investor day capped new capital-markets funding for FY2027-30 at $20B; on Nov 2 Oracle used all of it: 86.2M shares at $116 (about $9.9B net) and $10B of notes in five tranches due 2029-2046 at coupons of 7.000% to 8.650%. Moody's affirmed Baa2 with a negative outlook and Fitch held BBB stable that week; S&P has been at BBB- since July 2026. The shares gained about 11% on the investor day, then fell to their lowest level since early 2024 by Nov 20. Q2 FY2027 (quarter ending Nov 30) has not been reported.",
-  "guidanceProse": "Q2 FY2027 guide (given Sep 10): total revenue growth of 30-34%, cloud revenue growth of 65-71% and non-GAAP EPS of $1.85-1.93, up 21-25% excluding the Ampere gain a year earlier, so earnings are guided to grow about nine points slower than revenue. FY2027: revenue of at least $90B (about +34%) and non-GAAP EPS of $8.10, reaffirmed Oct 28. No dollar capex figure was given at the investor day; the last one was a $70B FY2027 net capex outlay in June 2026 (secondary source), and the plan is roughly 7GW of added capacity for about 10GW by the end of FY2028. Growth is described as reasonably consistent through FY2028-29, with some margin pressure at the capex peak, and self-funded from FY2029.",
+  "latestProse": "Q2 FY2027 (ended Nov 30; reported Dec 14) was the strongest growth quarter of the build and the weakest cash quarter. Most capacity arrived at least six weeks early, which lifted revenue and pulled capex forward together. The backlog fell because Oracle removed contracts caught by a November Commerce rule on remote access to advanced chips; it gave no dollar figure, and simple arithmetic ($664B plus $42B signed, less $22B recognized) points to roughly $46B. The CFO said a majority was replaced within the quarter and the rest in early December, after the period closed. The offering announced in early November (86.2M shares at $116 and $10B of notes at 7.000% to 8.650%) is complete and is the last raise in the plan. We found no rating action since: S&P is at BBB- and Moody's at Baa2 with a negative outlook.",
+  "guidanceProse": "Q3 FY2027 guide: total revenue growth of 36-40%, cloud revenue growth of 75-81% and non-GAAP EPS of $2.03-2.11 on about 3.15B diluted shares. FY2027: revenue above $90B and non-GAAP EPS above $8.10 (previously $8.10), capex of $90-95B and a net cash outlay of about $70B, of which $43.5B was spent in the first half. Operating margin is expected to be somewhat lower in Q3 and Q4 as the Shackelford, Texas site ramps. About 15% of RPO should convert within twelve months and another 39% in months 13 to 36. Large contracts carry no penalties for late delivery, according to the CFO.",
   "guide": {
-    "label": "FY27 outlook (reaffirmed Oct 28, 2026)",
-    "val": "$90B+ revenue, non-GAAP EPS $8.10",
-    "sub": "Q2 FY27: revenue +30-34%, cloud +65-71%, EPS $1.85-1.93 | FCF positive 2H FY28",
+    "label": "FY27 outlook (updated Dec 14, 2026)",
+    "val": "$90B+ revenue, non-GAAP EPS above $8.10",
+    "sub": "Q3 FY27: revenue +36-40%, cloud +75-81%, EPS $2.03-2.11 | 2H FCF ~-$5B",
     "tone": "warn"
   },
   "segments": [
-    "Cloud infrastructure (OCI): the growth engine and the capital sink; GPU and CPU compute was $6.5B of Q1 FY27 OCI revenue (+151% YoY) and database services $0.9B (+26%).",
-    "Cloud applications (Fusion, NetSuite, industry suites including Oracle Health): the steady, high-margin SaaS base, about 7,000 Fusion and 44,000 NetSuite customers.",
-    "License, support, hardware and services: software revenue $5.55B in Q1 FY27 (-3% YoY); slowly shrinking and still the cash source behind the transition."
+    "Cloud infrastructure (OCI): the growth engine and the capital sink, now 45% of revenue ($10.0B in Q2 FY27, +146% YoY); multicloud database revenue grew 208%.",
+    "Cloud applications (Fusion, NetSuite, industry suites including Oracle Health): the steady, high-margin SaaS base, $4.3B in Q2 FY27 (+10%).",
+    "License, support, hardware and services: software license and support was $5.6B in Q2 FY27 (support -2%, license -16% YoY); slowly shrinking and still the cash source behind the transition."
   ],
   "competitive": [
     "MSFT/Azure, AMZN/AWS, GOOGL/GCP: far larger and funded from internal cash flow; Oracle is the only builder at hyperscale paying for capex with debt, equity, vendor financing and customer prepayments.",
@@ -110,18 +110,19 @@
   ],
   "moat": "The database franchise and the enterprise install base are a real moat with decades of switching costs, and they fund everything else. OCI's edge, price-performance on very large GPU clusters and a willingness to build to one customer's specification, is execution rather than structure: commodity GPUs plus outside capital can be copied. The backlog is contractual protection only as good as the counterparties behind it and Oracle's ability to energize sites on time.",
   "risks": [
-    "Half the backlog rests on one unprofitable customer. Press reports put OpenAI at about $300B of contracted revenue over five years (not company-confirmed); a slower funding round or a delayed listing would turn contracted growth into stranded capacity that Oracle has already financed (debate 2).",
-    "Leverage and dilution are already here. Oracle has issued $53B of investment-grade bonds since September 2025 and about $30B of equity in FY2027 to date; a cut to junk would force investment-grade-only holders to sell, and a Polymarket contract priced that at about 36% by June 30, 2027 (Protos, Nov 12) (debate 1).",
-    "Free cash flow is deeply negative and flattered by prepayments. It was negative $23.7B in FY2026, and reported operating cash flow leans on customer advances that unwind if deliveries slip (debate 3).",
-    "Power, permits and politics can strand capex. The New Mexico campus (Project Jupiter) faces an open-ended air-permit delay with built halls lacking power (Protos, Nov 12), and export-control pressure reportedly cost the Tencent lease; every slipped site adds interest before it adds revenue.",
-    "Margin mix dilutes earnings growth. Depreciation more than doubled to $3.2B in Q1 FY27 and interest expense rose 55%, so EPS is guided to grow slower than revenue; chips bought at today's prices may be obsolete before five-year contracts finish paying for them."
+    "Half the backlog rests on one unprofitable customer. A slower funding round or a delayed listing at OpenAI would turn contracted growth into stranded capacity that Oracle has already financed (debate 2).",
+    "Leverage and dilution are already here. Oracle has issued about $30B of equity in FY2027 to date, the diluted count is up 5.8% YoY and another step to 3.15B is guided; a cut to junk would force investment-grade-only holders to sell (debate 1).",
+    "Free cash flow depends on when customers prepay. One quarter without collections took it from negative $5.4B to negative $24.4B; the advances are also a liability that unwinds if deliveries slip (debate 3).",
+    "Regulation can delete backlog. A single rule removed contracts worth tens of billions of dollars, and an excerpt of the 10-Q says Oracle is still reviewing contracts during a 90-day grace period (not checked against the full filing), while the CFO expects no other material adjustment.",
+    "Permits can strand capex. New Mexico still lacks its major air permit and management called it the harder of its two open sites; Wisconsin awaits final grid approval. Every slipped site adds interest before it adds revenue."
   ],
   "catalysts": [
-    "Dec 10-14, 2026 (calendars differ; not confirmed by Oracle): Q2 FY2027 report - RPO, free cash flow and the prepayment share, any capex update (debates 1, 2, 3).",
-    "Through 1H 2027: OpenAI's next funding round (about $30B in early talks) and IPO progress toward a 2027 debut (debate 2).",
+    "Jan 2027: first Vera Rubin capacity at Shackelford, Texas; its ramp sets the Q3 and Q4 margin (debate 3).",
+    "Early 2027: whether OpenAI fills its $20B round (debate 2).",
+    "Mar 11, 2027 (expected): Q3 FY2027 report - free cash flow and prepayments, RPO, capex guide (debates 1, 2, 3).",
     "Through June 2027: Moody's resolution of its negative outlook and S&P's leverage test at BBB- (debate 1).",
-    "Mid-March 2027: Q3 FY2027 report; mid-June 2027: Q4 FY2027 report with the first FY2028 revenue, EPS and capex guide (debate 3).",
-    "Timing open: New Mexico air-permit decision for Project Jupiter and other site energization milestones (debate 3)."
+    "Mid-June 2027: Q4 FY2027 report with the first FY2028 revenue, EPS and capex guide (debate 3).",
+    "Timing open: New Mexico air permit and Wisconsin grid approval (debate 3)."
   ],
   "valPresets": {
     "mode": "fcf",
@@ -165,6 +166,10 @@
   },
   "changelog": [
     {
+      "date": "2026-12-26",
+      "change": "Q2 FY2027: revenue +38% and EPS $2.04 beat the guide on early delivery, but free cash flow was -$24.4B, RPO fell $26B to $638B after a Commerce rule removed contracts, default swaps passed 400bp, and OpenAI's round was cut to $20B and left unfilled. Two bearish signposts tripped on funding, none on dilution or ratings. Base revenue raised, margin trimmed; five points of probability moved from bull to bear: $65 / $146 / $230, weighted ~$130 (was ~$138). View unchanged: Neutral."
+    },
+    {
       "date": "2026-11-21",
       "change": "Rebuilt as a decision note: verdict, scenario values on FY2028 non-GAAP EPS (bear ~$65 / base ~$146 / bull ~$228), three debates with signposts. New since October: investor day (FY2030 targets reaffirmed, $20B funding cap), the cap spent on Nov 2 ($9.9B equity, $10B notes at 7-8.65%), CDS near 305bp, OpenAI run-rate clarified to ~$50B, Microsoft wind-down and Tencent cancellation. View moved down: the base value is below the $170-185 range of the prior note because of more shares, costlier debt and a lower multiple; stance Neutral."
     },
@@ -175,20 +180,40 @@
   ],
   "sources": [
     {
+      "label": "Oracle Q2 FY27 earnings release (Dec 14, 2026)",
+      "url": "https://www.stocktitan.net/news/ORCL/oracle-announces-strong-q2-results-beating-revenue-guidance-by-6g7trb5eb9z1.html"
+    },
+    {
+      "label": "Oracle Q2 FY27 earnings call transcript (Motley Fool via Yahoo Finance)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-q2-2027-earnings-151552801.html"
+    },
+    {
+      "label": "Oracle Form 10-Q for the quarter ended Nov 30, 2026 (filed Dec 15, 2026): borrowings; RPO review",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526497485/orcl-20261130.htm"
+    },
+    {
+      "label": "Money365.Market: Q2 FY27 analysis - cash flow by quarter, RPO bridge, funding table (Dec 15, 2026)",
+      "url": "https://www.money365.market/articles/oracle-q2-fy2027-earnings-analysis"
+    },
+    {
+      "label": "CNBC: Oracle Q2 FY27 report, consensus and guidance (Dec 14, 2026)",
+      "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+    },
+    {
+      "label": "PrimeXBT: Oracle default swaps past 400bp; ratings BBB-/Baa2 (Dec 2026)",
+      "url": "https://primexbt.com/news/oracles-credit-default-swap-spread-doubles-to-400-basis-points-in-three-months/"
+    },
+    {
+      "label": "Fortune: OpenAI's latest round remains unfilled; WSJ revenue figures (Dec 16, 2026)",
+      "url": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/"
+    },
+    {
       "label": "Oracle Q1 FY27 earnings release (Sep 10, 2026)",
       "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx"
     },
     {
-      "label": "Oracle Q1 FY27 earnings slides",
-      "url": "https://s23.q4cdn.com/440135859/files/content_files/Q1-FY27-Oracle-Earnings-Slides.pdf"
-    },
-    {
       "label": "Oracle Investor Day 2026 release (Oct 28, 2026)",
       "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Investor-Day-2026-Accelerating-Value-Creation/default.aspx"
-    },
-    {
-      "label": "Oracle Investor Day 2026 transcript (stockanalysis.com)",
-      "url": "https://stockanalysis.com/stocks/orcl/transcripts/780561-investor-day-2026/"
     },
     {
       "label": "Oracle prices $20B of stock and notes (Nov 2, 2026)",
@@ -197,38 +222,6 @@
     {
       "label": "Oracle 8-K: offerings closed Nov 4, 2026",
       "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526447507/d131790d8k.htm"
-    },
-    {
-      "label": "IFR: CDS ~305bp, issuance, ratings (Nov 7-13, 2026)",
-      "url": "https://www.ifre.com/topic-codes/2509450/cds-market-flashes-warning-on-ai-ratings-downgrades"
-    },
-    {
-      "label": "Protos: S&P triggers, junk odds, Project Jupiter (Nov 12, 2026)",
-      "url": "https://protos.com/?p=140432"
-    },
-    {
-      "label": "CNBC: OpenAI run-rate ~$50B, funding, IPO (Oct 8, 2026)",
-      "url": "https://www.cnbc.com/2026/10/08/open-ai-revenue-nvidia-oracle-coreweave.html"
-    },
-    {
-      "label": "The Next Web: Microsoft winds down Oracle deal (Nov 6, 2026)",
-      "url": "https://thenextweb.com/news/microsoft-winds-down-oracle-ai-cloud-capacity-deal"
-    },
-    {
-      "label": "Network World: Tencent lease cancelled (Nov 4, 2026)",
-      "url": "https://www.networkworld.com/article/4246940/oracle-cancels-7-billion-tencent-ai-chip-deal.html"
-    },
-    {
-      "label": "Motley Fool: depreciation, interest, Q2 guide (Nov 20, 2026)",
-      "url": "https://www.fool.com/investing/2026/11/20/oracle-stock-just-closed-at-its-lowest-price-since-april-2024-is-it-a-buy-now/"
-    },
-    {
-      "label": "ad-hoc-news: OpenAI contract funded; Q2 date Dec 14 (Nov 21, 2026)",
-      "url": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/oracle-refutes-openai-funding-doubts-after-shares-slide-to-52-week-low/70541319"
-    },
-    {
-      "label": "TIKR: Q4 FY26 call, $70B FY27 capex guide (Jun 12, 2026)",
-      "url": "https://www.tikr.com/blog/oracle-stock-fell-8-after-a-record-quarter-heres-why-the-selloff-may-be-overblown"
     }
   ]
 }

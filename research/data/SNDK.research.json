@@ -1,30 +1,30 @@
 {
-  "asOf": "2026-11-14",
-  "oneLiner": "A pure-play NAND flash maker earning record margins on AI storage demand, priced as if those earnings are about to collapse. The market is betting this is an ordinary memory peak; management is betting multi-year contracts have changed the cycle. The stock works if earnings merely plateau.",
+  "asOf": "2026-12-26",
+  "oneLiner": "A pure-play NAND flash maker earning record margins on AI storage demand, priced as if those earnings are about to collapse. The market is betting this is an ordinary memory peak; management is betting multi-year contracts have changed the cycle, and the first price cuts of 2027 will show who is right.",
   "thesis": [
-    "Data center is now the engine. Datacenter was ~44% of Q1 FY27 revenue against 12% a year earlier, and management expects data center bit demand to grow about 40% in calendar 2027, so the mix keeps moving toward the least price-sensitive buyer.",
-    "Contracts cover a rising share of bits. About half of FY2027 bits and two-thirds of FY2028 bits are committed under multi-year agreements with price floors, 95% of them with investment-grade customers; two more were signed in the quarter.",
-    "The price already assumes a bust. The reverse DCF needs forward earnings to fall about 21% a year for seven years, so the stock does not need growth, only a decline slower than that.",
-    "Cash return is large against the share count. Management plans to return 100% of excess cash; one quarter of adjusted free cash flow retired about 2% of the shares even at prices far above today's."
+    "Data center is now the engine. Datacenter was ~44% of Q1 FY27 revenue against 12% a year earlier, and the mix keeps moving toward the buyers who value supply certainty over the lowest price.",
+    "Contracts cover a rising share of bits. No previous NAND downturn began with half of a supplier's volume under price floors and financial guarantees; if they hold, trough earnings will be several times higher than in past cycles (debate 1).",
+    "The price already assumes a bust. The reverse DCF needs forward earnings to fall about 25% a year for seven years, a steeper decline than analysts, TrendForce's price path or our base case imply.",
+    "Buybacks now work harder. $10.5B is still authorized after the $5.0B spent in Q1, there is no debt, and management plans to return 100% of excess cash; at the lower share price the same dollars retire far more of the company."
   ],
   "latestQuarter": {
     "label": "Q1 FY2027 (ended Oct 2, 2026; reported Oct 29, 2026)",
     "points": [
       "Revenue $11.03B, +23% QoQ and +378% YoY (consensus ~$10.7B); sequential growth about 60% volume, 40% pricing.",
       "Gross margin 85.0% GAAP, 85.1% non-GAAP; non-GAAP operating margin 80.4% on $513M of operating expenses.",
-      "GAAP diluted EPS $52.60 (net income $8.10B); non-GAAP EPS $49.51 vs consensus $46.67. Per-share figures are pre-split.",
+      "GAAP diluted EPS $6.58 (net income $8.10B); non-GAAP EPS $6.19 vs consensus $5.83, all adjusted for the 8-for-1 split.",
       "End markets: Datacenter $4,802M (+61% QoQ), Edge $5,832M (+7% QoQ, below the ~$6.1B expected), Consumer $397M (-29% QoQ).",
-      "Operating cash flow $6.36B, adjusted free cash flow $5.70B; $5.0B of buybacks (~3.2M shares); cash $5.1B, no debt.",
-      "8-for-1 stock split: shares distributed after the close on Nov 19, 2026; split-adjusted trading from Nov 20."
+      "Operating cash flow $6.36B, adjusted free cash flow $5.70B; $5.0B of buybacks (~26M split-adjusted shares); cash $5.1B, no debt.",
+      "Remaining performance obligations $88.9B at Oct 2, 2026, about a fifth due within twelve months."
     ]
   },
-  "latestProse": "Q1 FY2027 (ended Oct 2, 2026; reported Oct 29) beat on every headline: revenue $11.03B (+23% QoQ, +378% YoY) against ~$10.7B expected, non-GAAP gross margin 85.1% and non-GAAP EPS $49.51 against $46.67. Datacenter grew 61% sequentially to $4.80B. The stock still fell more than 13% in the days after, for three reasons. First, the mix of growth changed: about 60% of the sequential gain was volume and 40% price, where the prior quarter was two-thirds price. Second, everything outside the data center slowed: Edge rose only 7% to $5.83B, short of the ~$6.1B expected, and Consumer fell 29% as buyers balked at higher prices. Third, JV partner Kioxia said on Oct 30 that its price gains slowed to the mid-20% range from about 70%. A sector rout followed on Nov 5 (the stock fell 22% in a day) after Qualcomm blamed weak handset sales on memory costs and the Nov 3 midterm results raised fears of tighter data-center permitting; on Nov 10 Counterpoint data showed Sandisk's NAND share slipping to 11% in Q2 2026 from 13%.",
-  "guidanceProse": "Q2 FY2027 guide: revenue $12.2-12.6B (+11% to +14% QoQ, after quarters of +51% and +23%), non-GAAP gross margin 84.5-85.5%, non-GAAP operating expenses $540-560M, tax rate 14.3% and non-GAAP EPS $55-57 on ~151M diluted shares (pre-split; $6.88-7.13 on the post-split count). So margins are guided flat at the peak while growth decelerates - the guide neither confirms nor refutes the cycle call. On the call management kept its bit-growth plan at mid-to-high teens, said the contract pipeline exceeds available supply through the end of the decade, and guided FY2027 capex up to a mid-single-digit percentage of revenue. The CEO said the company is 'executing on the strategy that we outlined at Investor Day' (Aug 13: mid-to-high-teens revenue growth at ~80% gross margin for 2028-2030).",
+  "latestProse": "Q1 FY2027 (ended Oct 2; reported Oct 29) remains the latest print, and it beat on every headline. Datacenter grew 61% sequentially while Edge rose only 7%, short of the ~$6.1B expected, and Consumer fell 29% as buyers balked at higher prices. What has changed since our last note is the market around it. On Nov 19 TrendForce cut its Q4 2026 contract price forecast to +8-13% from +15-20% and called for declines through 2027; the shares lost about 16% on Nov 20, the first day of split-adjusted trading. A 512Gb wafer that sold for $16.88 on the spot market in late October fetched $9.38 in mid-December, although the weekly decline had slowed to about 7%. On Dec 17 Micron reported NAND prices up in the low-20s percent for its quarter but said demand drags fall mostly on NAND, and Wells Fargo, Cantor and Susquehanna cut price targets that week.",
+  "guidanceProse": "Q2 FY2027 guide (given Oct 29, unchanged): revenue $12.2-12.6B (+11% to +14% QoQ, after +23%), non-GAAP gross margin 84.5-85.5%, non-GAAP operating expenses $540-560M, tax rate 14.3% and non-GAAP EPS of $6.88-7.13 on ~1.21B diluted shares after the split. The CFO described the March quarter as normally the weakest sequentially and asked analysts to be conservative, yet FY2027 consensus needs about $7.50 a share in each of the March and June quarters. FY2027 capex is guided up to a mid-single-digit percentage of revenue and bit growth to the mid-to-high teens. The long-term plan (Aug 13 investor day) is mid-to-high-teens revenue growth at ~80% gross margin for 2028-2030.",
   "guide": {
     "label": "Q2 FY27 rev guide",
     "val": "$12.2-12.6B",
-    "sub": "non-GAAP GM 84.5-85.5% | EPS $55-57 pre-split",
-    "tone": "accent"
+    "sub": "non-GAAP GM 84.5-85.5% | EPS $6.88-7.13 (post-split)",
+    "tone": "warn"
   },
   "segments": [
     "Datacenter (enterprise SSD / AI storage): $4,802M in Q1 FY27, ~44% of revenue, +61% QoQ; was $269M a year earlier.",
@@ -35,21 +35,21 @@
     "Counterpoint Q2 CY2026 NAND share: Samsung 25%, SK Hynix 22%, YMTC 14% (top three for the first time); Sandisk slipped to 11% from 13% in Q1, sixth by volume.",
     "Kioxia is both JV partner (shared fabs at Yokkaichi and Kitakami, common BiCS roadmap, JV extended to 2034) and a direct rival in enterprise SSD.",
     "Samsung and SK Hynix have prioritised HBM and DRAM capex, a key reason NAND supply stayed tight; their appetite to add NAND capacity is the biggest swing factor.",
-    "YMTC's volume gains are the wildcard supply threat, limited for now by a low enterprise SSD share and export controls."
+    "YMTC's volume gains are the wildcard supply threat: it reportedly plans four new Wuhan fabs, some starting in 2027 (Jiji Press, via TIKR; unverified), limited for now by a low enterprise SSD share and export controls."
   ],
   "moat": "NAND is a commodity: no supplier has held pricing power through a full cycle, and an 85% gross margin is cycle rent, not moat. The durable edges are cost and scale through the Kioxia JV and the BiCS8 / BiCS10 node roadmap, plus - if they hold in a downturn - multi-year contracts that turn spot exposure into committed volume at floor prices. Those contracts have never been through a falling-price market.",
   "risks": [
-    "Peak margins. No NAND maker has sustained 80%+ gross margin through a cycle, and price is already contributing less of the growth; the base case assumes margin slips to the high 70s, the bear case to the high 50s.",
-    "Demand destruction outside the data center. Edge and Consumer are still 56% of revenue; Edge missed expectations, Consumer is shrinking, and TrendForce reports wafer prices at highs that retail channels cannot absorb.",
-    "Capex is understated in the filings. Purchases of property were only $54M (0.5% of revenue) because fab spending runs through the Kioxia JV: management's gross capex was $378M, loans to and investments in the JV rose to $827M from $678M, and the partners plan over $31B in Japan through 2032.",
-    "Buybacks near the top and a rising diluted count. The $5.0B spent in Q1 bought ~3.2M shares at roughly $1,560 each, well above where the stock trades now; average diluted shares are still up 3.4% YoY (149M to 154M) on stock compensation, though shares outstanding fell to 144M from 146M in the quarter.",
-    "Earnings quality and receivables. GAAP net income ($8.10B) exceeded non-GAAP ($7.62B) on roughly $0.5B of non-operating gains, the tax rate is only ~14%, and receivables rose 40% QoQ to $6.6B against 23% revenue growth."
+    "Peak margins. No NAND maker has sustained 80%+ gross margin through a cycle, and contract prices are forecast to be flat to down in the first quarter of 2027 and lower after that; the base case assumes margin slips to the mid 70s, the bear case to the low 50s.",
+    "Consensus has not caught up. FY2028 EPS estimates have slipped only ~3% in a month, to about $35, while the price forecast behind them went from rising to falling; our base case is about a third lower.",
+    "Capex is understated in the filings. Purchases of property were only $54M in Q1 because fab spending runs through the Kioxia JV: management's gross capex was $378M, loans to and investments in the JV rose to $827M, and Sandisk owes half of the JV's fixed costs whether or not it takes the output.",
+    "Buybacks near the top and a rising diluted count. The $5.0B spent in Q1 was at roughly $195 a share after the split, far above later prices; average diluted shares are still up 3.4% YoY on stock compensation.",
+    "Export controls reach the customer list. Shipments billed to China and Hong Kong were nearly half of FY2026 revenue, and the bill sent to the president on Dec 21, or a Chinese response, could cut orders or redirect them to YMTC."
   ],
   "catalysts": [
-    "Nov 19-20, 2026: 8-for-1 split takes effect; per-share figures in this note need dividing by 8 once the price feed is split-adjusted.",
-    "Mid-Dec 2026: Micron fiscal Q1 report - NAND pricing and 2027 supply commentary (debate 2); date unverified.",
-    "Late Dec 2026: TrendForce 1Q27 NAND contract price forecast (debates 1 and 2).",
-    "Late Jan 2027: Q2 FY2027 report - gross margin, Edge trend, contract coverage (debates 1 and 3); Samsung and SK Hynix Q4 calls with 2027 NAND capex (debate 2)."
+    "Early Jan 2027: the president's decision on the chip-export bill (debate 3).",
+    "Late Jan 2027 (date unconfirmed): Q2 FY2027 report - March-quarter margin guide, Edge trend, obligations (debates 1 and 3).",
+    "Late Jan to mid-Feb 2027: Samsung, SK Hynix and Kioxia calls with 2027 NAND bit growth and capex (debate 2).",
+    "Late Mar 2027: TrendForce 2Q27 NAND contract forecast; Micron Q2 FY2027 report (Mar 30 tentative) (debates 1 and 2)."
   ],
   "valPresets": {
     "mode": "fcf",
@@ -58,7 +58,7 @@
     "gT": 0.02,
     "years": 7,
     "bear": {
-      "g": -0.30
+      "g": -0.3
     },
     "base": {
       "g": -0.12
@@ -91,13 +91,13 @@
     ]
   },
   "verdict": {
-    "stance": "Positive - sized for a cycle",
-    "summary": "The business has kept improving since August while the stock has roughly halved, so the question is no longer whether results are good but how fast they fade. The price discounts an earnings decline of about a fifth a year for seven years; our base case, in which FY2028 earnings merely hold near the FY2027 run-rate, is worth about a third more, and the bear case - contract floors bend and earnings halve - loses about 40%. That skew is favourable but the bear case is a normal memory outcome, not a tail, so size it accordingly. Two things would change the view: gross margin guided below 80% while contracts are supposedly holding it there, and evidence that Samsung, SK Hynix or YMTC are adding NAND supply faster than demand in 2027.",
+    "stance": "Neutral - cheap, but the supply signpost tripped",
+    "summary": "In November we said we would stay positive while NAND supply growth looked likely to stay below about 20% and contract prices were still forecast to rise. Neither holds now: TrendForce expects supply to grow 25-30% in 2027, contract prices to be flat to down 5% in the first quarter and every category to fall from the second. We follow the rule and step back to Neutral. The shares already discount a severe decline, so the weighted value is still above the price, but the bear case is now the single most likely outcome and would cost over 40%. A March-quarter gross margin guide at or above 82%, with contracted volume still rising, would bring us back to Positive; a guide below 78% would mean the price floors are lower than claimed and move us to Cautious.",
     "wtb": [
-      "FY2028 non-GAAP EPS stays above ~$200 pre-split (~$25 post-split), within about 12% of the ~$228 FY2027 run-rate, rather than halving.",
-      "Non-GAAP gross margin holds above 75% through calendar 2027 as contract price floors are tested by falling spot prices.",
-      "Datacenter passes 50% of revenue by Q4 FY2027 (June 2027 quarter) and grows fast enough to offset flat-to-down Edge and Consumer.",
-      "Industry NAND bit supply grows no faster than demand in calendar 2027 (roughly low-20s percent)."
+      "FY2028 non-GAAP EPS (year ending about June 2028) stays above ~$18, half of the ~$35 consensus.",
+      "Non-GAAP gross margin holds above 75% through calendar 2027 as contract price floors, which management puts at about 80%, are tested for the first time.",
+      "NAND contract prices fall no more than the 20-25% TrendForce expects by Q4 2027 from a year earlier.",
+      "Contracted volume keeps growing: remaining performance obligations stay above $88.9B and no large customer reopens terms."
     ]
   },
   "scenarioModel": {
@@ -105,56 +105,56 @@
     "valueDate": "2027-12-31",
     "metric": "eps",
     "bear": {
-      "p": 0.35,
-      "rev": 34,
-      "eps": 106,
+      "p": 0.45,
+      "rev": 28,
+      "eps": 9.9,
       "multiple": 5,
-      "why": "Supply responds and phone, PC and retail buyers keep cutting; spot prices fall hard in 2027 and contract floors are renegotiated rather than enforced. Revenue drops about a third from FY2027's ~$50B, gross margin falls to the high 50s and EPS more than halves. The market pays 5x falling earnings. A full historical bust (30-40% gross margin) sits below this case."
+      "why": "Supply growth near 30% meets weak phones, PCs and Chinese cloud orders; prices fall well beyond the 20-25% forecast and floors are renegotiated rather than enforced. Revenue drops about 40% from FY2027's ~$46B, gross margin falls to the low 50s and net margin to 37%. The market pays 5x falling earnings. A full historical bust (30-40% gross margin) sits below this case."
     },
     "base": {
-      "p": 0.45,
-      "rev": 52,
-      "eps": 235,
+      "p": 0.4,
+      "rev": 43,
+      "eps": 23.8,
       "multiple": 5,
-      "why": "Bits grow mid-to-high teens, prices ease low-teens from the peak and contract floors mostly hold; revenue is roughly flat on the FY2027 exit rate with gross margin ~78% and net margin ~61%. Buybacks offset the lower margin, so EPS holds near the FY2027 level. Earnings that plateau instead of collapsing still earn only a deep-cyclical 5x."
+      "why": "Contract prices fall about as TrendForce forecasts while bits grow in the mid-to-high teens and floors mostly hold on two-thirds of volume. Revenue slips ~7%, gross margin settles near 74% and net margin near 58%. Buybacks at low prices soften the fall in EPS. Earnings that are still declining earn a deep-cyclical 5x."
     },
     "bull": {
-      "p": 0.2,
-      "rev": 62,
-      "eps": 308,
-      "multiple": 7,
-      "why": "AI storage keeps NAND undersupplied into 2028; revenue grows ~23%, ahead of the investor-day mid-to-high-teens target, at an ~84% gross margin and ~67% net margin. With two-thirds of bits contracted and FY2029 visibly up, the market starts to treat the earnings as durable and pays 7x."
+      "p": 0.15,
+      "rev": 56,
+      "eps": 35.2,
+      "multiple": 6.5,
+      "why": "US cloud demand absorbs the new supply, floors hold near 80% and prices turn up again by early 2028. Revenue grows ~22% at a ~66% net margin, which matches current consensus. With the contracts proven in a soft market, investors pay 6.5x."
     },
-    "note": "All per-share figures are PRE-SPLIT, matching the price in the data feed as of Nov 14, 2026. The 8-for-1 split trades from Nov 20, 2026: when the feed switches to split-adjusted prices, divide every scenario EPS by 8 (bear ~$13.3, base ~$29.4, bull ~$38.5) and use ~1,080M shares. FY2027 base year: Q1 $11.0B + Q2 guide $12.4B + ~$13.2B + ~$13.8B = ~$50B revenue and ~$228 non-GAAP EPS. EPS = revenue x net margin / ~135M average diluted shares in FY2028 (151M guided for Q2 FY27, less continued buybacks): bear $34B x 42%, base $52B x 61%, bull $62B x 67%. EPS is non-GAAP (excludes stock compensation and non-operating gains). Multiples are applied to FY2028 EPS at end-2027. Scenario inputs are Siberforge estimates, not consensus."
+    "note": "All per-share figures are after the 8-for-1 split that took effect Nov 19-20, 2026. FY2027 base year: Q1 $11.0B + Q2 guide $12.4B + ~$11.8B + ~$11.3B = ~$46B of revenue, below consensus because we let prices slip from the March quarter. EPS = revenue x net margin / ~1.05B average diluted shares in FY2028 (~1.21B guided for Q2 FY2027, less buybacks): bear $28B x 37% = $10.4B; base $43B x 58% = $24.9B; bull $56B x 66% = $37.0B. EPS is non-GAAP. Multiples are applied to FY2028 EPS at end-2027: about $50 / $119 / $229, weighted ~$104. Consensus is ~$28.30 for FY2027 and ~$35.21 for FY2028 (TIKR, mid-Dec 2026). Scenario inputs are Siberforge estimates, not consensus."
   },
   "debates": [
     {
-      "q": "Do the contract price floors hold when spot prices fall?",
-      "bull": "Half of FY2027 bits and two-thirds of FY2028 bits are committed, 95% with investment-grade buyers that together generate ~$130B of operating cash flow; management says the floors keep gross margin near 80% and the pipeline exceeds supply through 2030. Minimum contract value is roughly $90B (sources range $88.9-93.9B; current figure unverified).",
-      "bear": "Floors and ceilings are undisclosed, the contracts were signed at shortage prices, and in every prior downturn large buyers reopened terms. Customer prepayments received fell to $465M in Q1 from $1.94B in Q4, so new commitments carry less cash up front.",
-      "view": "This is the debate that separates base from bear. We assume the floors bend but do not break: margin in the high 70s, not the mid 80s and not the 50s. A guide below 80% while spot prices are still rising would mean the floors are lower than claimed, and we would move weight to the bear case.",
+      "q": "Do the contract price floors hold when prices fall?",
+      "bull": "Agreements with eight customers, three of them US hyperscalers, cover about half of FY2027 bits and two-thirds of FY2028 bits. Obligations stood at $88.9B on Oct 2, backed by $12.8B of collateral held at third parties, and the CFO says the floors give about 80% gross margin.",
+      "bear": "The oldest contract dates only from January 2026 and none has seen a downturn. Only about a fifth of the obligations convert within twelve months, half of this year's bits have no floor, and spot wafer prices fell about 44% in the seven weeks to mid-December.",
+      "view": "This is now a live test rather than a theory. We assume the floors bend but do not break: margin in the mid 70s, lower than the high 70s we used in November. Spot matters less than contract prices for a company that sells 96% of its output to data-center and device makers, but it leads them.",
       "signpost": {
-        "metric": "Non-GAAP gross margin guide for Q3 FY2027 and share of FY2028 bits contracted",
-        "threshold": "bearish if margin guided below 82% or FY2028 coverage stalls at two-thirds; bullish if coverage reaches 75%+",
+        "metric": "Non-GAAP gross margin guide for Q3 FY2027 and remaining performance obligations",
+        "threshold": "bullish if margin is guided at or above 82% with obligations above $88.9B; bearish if margin is guided below 78% or obligations fall",
         "when": "Q2 FY2027 report, late Jan 2027"
       }
     },
     {
       "q": "Is the supply response coming in 2027?",
-      "bull": "Sandisk is holding bit growth to mid-to-high teens, new fab capacity (Kitakami Fab3) is not due before fiscal 2029, and Citi reportedly expects 2027 memory production up 22% against demand up 26% (press summary, unverified). SK Hynix said on Oct 28 it sees demand ahead of supply through 2030.",
-      "bear": "An 85% gross margin is the strongest possible invitation to add wafers. Kioxia's price gains have already slowed to the mid-20% range, YMTC holds 14% share, and Sandisk's own spending is larger than its filings show because it runs through the JV.",
-      "view": "Supply is the slower of the two risks: fab lead times protect calendar 2027, less so 2028. That is why the scenarios are struck on FY2028. We stay positive while announced industry bit growth stays below ~20%.",
+      "bull": "Industry capital spending is rising to only about $30B in 2027 (+27%), Sandisk holds its own bit growth to the mid-to-high teens, and Micron still expects NAND to be as tight in 2027 as in 2026, with industry shipments up in the low-to-mid 20s percent.",
+      "bear": "Supply does not need new fabs: TrendForce gets to 25-30% from higher layer counts and denser cells alone. China's YMTC reportedly plans four more fabs in Wuhan, and Micron expects to grow bits more slowly than the industry, which leaves share to others.",
+      "view": "The November signpost tripped on price and on supply, and that is why the stance changes. The spread between TrendForce and Micron is the difference between our bear and base cases. The Korean suppliers' January guidance decides which is closer.",
       "signpost": {
-        "metric": "Calendar 2027 NAND bit supply growth guided by Samsung, SK Hynix, Kioxia and Micron; TrendForce 1Q27 contract price forecast",
-        "threshold": "bearish if any of the top three guides NAND bit growth above 25% or 1Q27 contract prices are forecast flat or down",
-        "when": "Late Dec 2026 (TrendForce); late Jan 2027 (Q4 calls)"
+        "metric": "Calendar 2027 NAND bit growth and capex guided by Samsung, SK Hynix and Kioxia; TrendForce 2Q27 contract forecast",
+        "threshold": "bearish if any guides bit growth above 25% or 2Q27 contracts are forecast down more than 10%; bullish if 2Q27 is forecast down less than 5%",
+        "when": "Q4 calls, late Jan to mid-Feb 2027; TrendForce, late Mar 2027"
       }
     },
     {
       "q": "Can the data center carry the company while Edge and Consumer stall?",
-      "bull": "Datacenter added $1.8B of revenue in one quarter and is on track to be the majority of sales within a few quarters; data center is roughly half of industry NAND bits, up from about 20% early in the decade.",
-      "bear": "High prices are destroying demand at the low end: Qualcomm's handset chip revenue fell 26% and it blamed memory costs, and the midterm results raised the risk of data-center permitting delays (UBS: ~30% of 2028 capacity at risk) just as Sandisk becomes dependent on that one buyer group.",
-      "view": "Mix shift is real and in the base case; what is not in it is a sequential decline in Edge. One flat Edge quarter is noise, a falling one means price increases have hit their ceiling.",
+      "bull": "US cloud companies raised their 2027 storage forecasts again, management expects data centers to reach 60% of the NAND market within one to two years, and Micron's data-center drive revenue rose about 30% in its latest quarter.",
+      "bear": "Chinese cloud companies cut orders by more than US buyers added (TrendForce), Micron expects PC and phone units to fall again in 2027, and 47.6% of FY2026 revenue was billed to China and Hong Kong just as Congress tightens chip exports.",
+      "view": "Data center growth is real but is no longer enough on its own to offset Edge, which is still over half of revenue. A sequential fall in Edge would confirm that price increases have hit their ceiling.",
       "signpost": {
         "metric": "Edge revenue QoQ and Datacenter share of revenue in Q2 FY2027",
         "threshold": "bearish if Edge falls QoQ below ~$5.8B; bullish if Datacenter exceeds 48% of revenue",
@@ -163,6 +163,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "change": "No new print. All per-share figures restated for the 8-for-1 split; until today the scenario values on this page were pre-split and overstated the upside eightfold. TrendForce now has contract prices flat to down 5% in 1Q27 and falling through 2027 with supply up 25-30%, so the November supply signpost tripped. Scenarios cut and weight moved to the bear case (45/40/15): $50 / $119 / $229, weighted ~$104 (was ~$143 post-split). View moves from Positive to Neutral."
+    },
     {
       "date": "2026-11-14",
       "change": "Rebuilt as a v3 decision note after Q1 FY2027 (revenue $11.0B, non-GAAP GM 85.1%, Q2 guide $12.2-12.6B, 8-for-1 split). Scenario values on FY2028 EPS, pre-split: bear $530 / base $1,175 / bull $2,156. View moved from balanced-to-sceptical to Positive - sized for a cycle: results improved while the stock roughly halved from the post-investor-day level."
@@ -174,6 +178,38 @@
   ],
   "sources": [
     {
+      "label": "BigGo Finance (Nov 20, 2026): TrendForce 2027 NAND price, supply and capex forecast; split-day fall",
+      "url": "https://finance.biggo.com/news/44012b98-5415-47e8-a820-99756a8fd15e"
+    },
+    {
+      "label": "Motley Fool (Dec 23, 2026): spot wafer prices, contract forecast cuts, CFO on the March quarter",
+      "url": "https://www.fool.com/investing/2026/12/23/is-sandisk-stock-a-buy-at-about-70-below-its-june-peak/"
+    },
+    {
+      "label": "Chip Dispatch (Dec 24, 2026): obligations, collateral, buyback capacity, China billing, JV fixed costs",
+      "url": "https://chipdispatch.com/articles/70-off-its-june-peak-sandisk-faces-a-82-test"
+    },
+    {
+      "label": "TIKR (Dec 2026): Wells Fargo target cut; FY2027 and FY2028 consensus EPS",
+      "url": "https://www.tikr.com/blog/wells-fargo-just-cut-its-sandisk-target-from-163-to-100"
+    },
+    {
+      "label": "Yahoo Finance / TIKR: contract price forecast to Q4 2027; ~80% floor margin",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-ceo-calls-entering-nand-121623490.html"
+    },
+    {
+      "label": "Yahoo Finance / TIKR: eight contract customers, YMTC plans (Dec 2026)",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nand-just-commodity-not-anymore-153753595.html"
+    },
+    {
+      "label": "Micron Q1 FY2027 prepared remarks (Dec 17, 2026): NAND outlook",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf"
+    },
+    {
+      "label": "CNBC (Dec 21, 2026): House passes AI chip export control package",
+      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html"
+    },
+    {
       "label": "Sandisk Q1 FY2027 press release (8-K EX-99.1, Oct 29, 2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm"
     },
@@ -182,24 +218,8 @@
       "url": "https://www.marketbeat.com/instant-alerts/transcript-sandisk-q1-earnings-call-highlights-2026-10-29/"
     },
     {
-      "label": "StorageNewsletter: Sandisk fiscal 1Q27 results (volume/price split, split dates)",
-      "url": "https://www.storagenewsletter.com/?p=306769"
-    },
-    {
       "label": "Motley Fool: why Sandisk stock plunged (Oct 30, 2026; consensus figures)",
       "url": "https://www.fool.com/investing/2026/10/30/why-sandisk-stock-plunged-today/"
-    },
-    {
-      "label": "Motley Fool via Webull: post-earnings decline, Edge vs ~$6.1B expected (Nov 3, 2026)",
-      "url": "https://www.webull.com/news/15861447617700865"
-    },
-    {
-      "label": "INDmoney: Nov 5, 2026 memory sell-off (Qualcomm, midterms, Kioxia pricing)",
-      "url": "https://www.indmoney.com/blog/us-stocks/inside-sandisk-sndk-micron-mu-stock-crash"
-    },
-    {
-      "label": "TIKR: Sandisk down 24% in a week (Nov 11, 2026; contract value, consensus FY2027 EPS, UBS)",
-      "url": "https://www.tikr.com/blog/sandisk-sinks-24-in-a-week-on-industry-wide-memory-dynamics-time-to-sell-or-load-up"
     },
     {
       "label": "Motley Fool: Counterpoint Q2 2026 NAND share, Sandisk 11% (Nov 10, 2026)",
@@ -212,10 +232,6 @@
     {
       "label": "Sandisk / Kioxia: over $31B investment in Japan through 2032 (Aug 27, 2026)",
       "url": "https://www.sandisk.com/company/newsroom/press-releases/2026/2026-08-27-kioxia-and-sandisk-to-invest-over-31-billion-in-japan-extending-leadership-in-memory-industry"
-    },
-    {
-      "label": "TrendForce: 4Q26 memory contract price forecast (Sep 30, 2026)",
-      "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html"
     },
     {
       "label": "Sandisk IR - Q4 FY2026 results",

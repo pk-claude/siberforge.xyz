@@ -1,46 +1,46 @@
 {
-  "asOf": "2026-11-21",
-  "oneLiner": "Custom AI accelerators and Ethernet switching for six frontier-model builders, with VMware software funding the build. The market is betting that the two-year doubling outlook is a peak financed by Broadcom's own guarantees rather than a contracted ramp; the stock works if FY2027 simply lands near the guide.",
+  "asOf": "2026-12-26",
+  "oneLiner": "Custom AI accelerators and Ethernet switching for the frontier-model builders, with VMware software funding the build. The market has gone back to paying for the FY2027 outlook and is now betting that FY2028 roughly doubles it, with two AI labs, and Broadcom's own guarantees, carrying much of the order book.",
   "thesis": [
-    "Contracted demand, not a forecast. Remaining performance obligations were $179.2B in the Q3 FY2026 10-Q (about 25% due within 12 months), and Anthropic's amended S-1 lists Broadcom as its largest compute counterparty at $161B (both via TIKR); the gigawatt schedule behind the outlook is named customer by customer.",
-    "The largest 2027 customer just funded itself. Anthropic priced its IPO on Nov 18, 2026 at $83, above the $70-78 range, selling about 980M shares for roughly $81.3B alongside a $26B private placement - the counterparty the market worried about most now holds the cash for its 2027 lease payments.",
-    "Networking is paid whoever wins the socket. AI networking grew 2.5x YoY in Q3 FY2026 and was 27% of AI revenue; Tomahawk 6 is described as nearly sold out and Tomahawk 7 (200 Tbps) has taped out, so a share shift between accelerator designers does not remove Broadcom from the rack.",
-    "Software and cash conversion carry the balance sheet. Infrastructure software runs at 94% gross margin, trailing-twelve-month operating cash flow is $49.4B on capex of 1.5% of revenue, and $5.6B of debt was repaid in Q3 FY2026 plus $1.5B after quarter-end."
+    "The outlook is going up, not down. FY2027 AI revenue guidance rose to $125B from $115B, and the Q1 guide of $26B already covers about a fifth of it; management says the data-center sites for FY2027 are well under way.",
+    "The largest 2027 customer is funded. Anthropic raised about $81B in its November IPO alongside a $26B private placement, so the counterparty the market worried about most holds cash for its 2027 lease payments.",
+    "Networking is paid whoever wins the socket. It was about a quarter of Q4 AI revenue, Tomahawk 6 is described as the fastest ramp of any generation, and Ethernet inside the rack starts to contribute in the second half of 2027.",
+    "Software and cash conversion carry the balance sheet. Infrastructure software runs at 94% gross margin and grew 28%, FY2026 free cash flow was $45.3B on capex of under 2% of revenue, and about $34B is planned for shareholders in FY2027 through dividends and a new $20B buyback."
   ],
   "latestQuarter": {
-    "label": "Q3 FY2026 (ended Aug 2, 2026; reported Sep 2, 2026)",
+    "label": "Q4 FY2026 (ended Nov 1, 2026; reported Dec 9, 2026)",
     "points": [
-      "Revenue $29.59B, +86% YoY: semiconductors $20.84B (+127%), infrastructure software $8.75B (+29%).",
-      "AI semiconductor revenue $16.7B, +221% YoY and +54% QoQ, 56% of revenue; XPUs 73% of AI revenue.",
-      "Non-GAAP gross margin 75.0% (GAAP 69.1%); non-GAAP operating margin 67.9% (GAAP 53.9%).",
-      "Non-GAAP EPS $3.32 (+96%) on 4.94B diluted shares; GAAP EPS $2.68.",
-      "Free cash flow $13.67B, 46% of revenue; capex $532M; no buybacks in the quarter ($8.45B in the nine months).",
-      "Balance sheet at Aug 2, 2026: cash $24.0B, total debt $59.4B (4% weighted coupon, 7.4-year average maturity)."
+      "Revenue $35.44B, +97% YoY (guide ~$34.8B; consensus $34.88B): semiconductors $26.53B (+140%), infrastructure software $8.91B (+28%).",
+      "AI semiconductor revenue $22.3B, +245% YoY and +34% QoQ, 63% of revenue; custom accelerators ~75% of AI revenue (+270% YoY).",
+      "Non-GAAP gross margin 73%; non-GAAP operating margin 66.4% (GAAP 54.8%).",
+      "Non-GAAP EPS $3.91 (+100%) vs $3.81 consensus; GAAP EPS $3.22.",
+      "Free cash flow $13.34B, 38% of revenue; capex $945M; $1.8B of buybacks and $3.1B of dividends.",
+      "Balance sheet at Nov 1, 2026: cash $28.6B, fixed-rate debt $58.8B (4% average coupon), inventory $5.7B (+$1.2B QoQ)."
     ]
   },
   "segments": [
-    "Semiconductor solutions 70% of Q3 FY2026 revenue (57% a year earlier): custom XPUs, Tomahawk AI networking, PCIe switching, optical DSPs and lasers, wireless, broadband, storage. Non-AI semiconductors were $4.2B, +5% YoY and flat QoQ.",
-    "Infrastructure software 30%: VMware, mainframe, security. ARR +15%; VMware Private AI Cloud is the enterprise-AI attach and the workload-repatriation pitch."
+    "Semiconductor solutions 75% of Q4 FY2026 revenue: custom accelerators, Tomahawk AI networking, PCIe switching, optical DSPs and lasers, wireless, broadband, storage. Gross margin ~65%, operating margin 61%. Non-AI semiconductors were $4.3B, +3% QoQ.",
+    "Infrastructure software 25%: VMware, mainframe, security, at an 83% operating margin. VMware Cloud Foundation is the enterprise-AI attach and the workload-repatriation pitch."
   ],
   "competitive": [
-    "NVIDIA remains the pricing umbrella: its Q3 FY2027 (reported Nov 17, 2026) revenue was $115.8B with a $130B Q4 guide. Broadcom claims an XPU co-designed to one lab's workload matches Rubin-class GPUs at less than half the cost (management claim, unverified).",
+    "NVIDIA remains the pricing umbrella: its Q3 FY2027 (reported Nov 17, 2026) revenue was $115.8B with a $130B Q4 guide. Broadcom says frontier labs are moving workloads from merchant GPUs to custom accelerators (management claim).",
     "MediaTek is the live threat inside Google: it designs the TPU 8t series, and a Nov 20, 2026 supply-chain report says Google is moving 2027 volume toward it. Marvell competes for other co-design sockets.",
     "Physical constraints bind before commercial ones: substrates, leading-edge wafers, HBM and customer land, power and shells. Broadcom plans its own Singapore substrate fab in FY2027.",
     "VMware alternatives (Nutanix, Proxmox, hyperscaler-native) still circle the installed base, but software growth says the repricing is holding."
   ],
-  "moat": "Multi-generation co-design contracts lock in customers years ahead of revenue. Per the Sep 2, 2026 call: Google at multiple tens of billions of dollars of TPUs annually; Anthropic 1GW in 2026, another 5GW of TPU v8i in 2027 and line of sight to an incremental 10GW in 2028; OpenAI 1.3GW in 2027 and over 5GW in 2028; Meta 3GW through 2028 - about 30GW across six customers, not all of it inside the period. Underneath sit SerDes, packaging and memory-integration IP and Ethernet switching leadership.",
+  "moat": "Multi-generation co-design contracts lock in customers years ahead of revenue. Broadcom works with all five leading US frontier-model builders, shipped three accelerators in volume in FY2026 and expects four in FY2027 and at least five in FY2028. Per the Sep 2, 2026 call, Anthropic plans 5GW in 2027 and OpenAI 1.3GW in 2027 and over 5GW in 2028. Underneath sit SerDes, packaging and memory-integration IP and Ethernet switching leadership.",
   "risks": [
-    "Two pre-profit labs carry the outlook. Management expects Anthropic to be the largest XPU customer in 2027 and OpenAI the second largest in 2028; Rothschild and Co Redburn downgraded to Neutral on Nov 13, 2026, arguing both must become self-financing 'in short order', and Anthropic's amended S-1 showed Q3 compute costs growing faster than revenue (via TIKR).",
-    "Broadcom is underwriting its own demand. The $35B AI XPV tranche (June 2026) carries a backstop of up to about $29B, and the $63B Anthropic SPV (8-K dated Oct 26, 2026) adds residual value support equal to the first-lien portion, reported at about $43.5B (Reuters via Finimize; unverified against the filing). Together that would exceed the company's total debt, and it is off balance sheet.",
-    "Google can re-source a generation. TF International's Ming-Chi Kuo reported on Nov 20, 2026 that Google cut planned 2027 TPU 8i shipments by about 1M units, roughly 20%, mostly the higher-priced 8i Max, in favour of MediaTek-designed TPU 8t; neither company has confirmed it.",
-    "Gross margin is diluting as systems and memory content rise. Non-GAAP gross margin went from 78% in Q4 FY2025 to a ~73% guide for Q4 FY2026; the GAAP operating margin expansion the filings show (49% to 54%) rests on opex leverage that ends when revenue growth slows.",
-    "The price needs a decade, not two years. The page's reverse DCF requires about +14.8% a year of free-cash-flow growth for 10 years against +7.4% a year of revenue growth over the last three fiscal years; the current run rate clears it easily, a post-FY2028 digestion does not, and customer land, power and permitting decide which (see debate 4)."
+    "Two pre-profit labs carry the outlook. Management expected Anthropic to be the largest accelerator customer in 2027 and OpenAI the second largest in 2028; OpenAI's stalled round and revenue shortfall make the 2028 leg the weaker one (debate 1).",
+    "Broadcom is underwriting its own demand. Guarantees are off balance sheet and planned to grow more than thirtyfold in a year, on top of direct loans and leases it does not size; they would be called in the same downturn that cuts its orders.",
+    "Google can re-source a generation. The November report of a roughly 20% cut to 2027 TPU 8i shipments in favour of MediaTek has been neither confirmed nor denied (debate 2).",
+    "Gross margin is diluting as systems and memory content rise. Non-GAAP gross margin has gone from about 79% in mid-2025 to a 71% guide, and operating leverage stops covering it when revenue growth slows (debate 3).",
+    "Sites, power and permits set the pace. Management expects only about 60% of the roughly 40 sites it tracks for 2028 to be deployed that year, so a further slip moves revenue the market already counts (debate 4)."
   ],
   "catalysts": [
-    "Dec 9, 2026: Q4 FY2026 and full-year results after the close - FY2027 AI outlook, Google's 2027 plans, Q1 gross margin, total backstop exposure (debates 1, 2, 3).",
-    "Late Jan to early Feb 2027: Alphabet, Microsoft, Meta, Amazon Q4 calls with 2027 capex figures; Alphabet said on Oct 28, 2026 that 2027 capex 'will increase significantly' without a number (debates 2, 4).",
-    "Q1 2027 (date unconfirmed): Anthropic's first quarterly report as a public company - revenue growth vs compute cost (debate 1).",
-    "Early Mar 2027 (date unconfirmed): Q1 FY2027 results - first quarter of deliveries under the $63B Anthropic SPV and the gross-margin floor test (debates 1, 3).",
+    "Late Jan to early Feb 2027: Alphabet, Microsoft, Meta, Amazon Q4 calls with 2027 capex figures (debates 2, 4).",
+    "Early 2027: whether OpenAI fills its $20B round (debate 1).",
+    "Q1 2027 (date unconfirmed): Anthropic's first annual results as a public company - revenue growth vs compute cost (debate 1).",
+    "Early Mar 2027 (date unconfirmed): Q1 FY2027 report - $26B AI guide, guarantee balance, Q2 margins (debates 1, 3, 4).",
     "Jan to Mar 2027: state legislative sessions where data-center construction moratoriums were campaigned on (debate 4)."
   ],
   "valPresets": {
@@ -57,9 +57,45 @@
     "bull": {
       "g": 0.6
     },
-    "note": "Growth presets are year-1 rates that fade to terminal. The bear preset (15%) is roughly the constant rate the reverse DCF says is priced in; the base preset (40% fading) is consistent with FY2027 AI revenue landing a little below the ~$115B outlook."
+    "note": "Growth presets are year-1 rates that fade to terminal. The bear preset (15%) is a little below the constant rate the reverse DCF says is priced in; the base preset (40% fading) is consistent with FY2027 AI revenue landing a little below the $125B outlook."
   },
   "sources": [
+    {
+      "label": "Broadcom Q4 FY2026 press release (8-K exhibit, Dec 9, 2026)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm"
+    },
+    {
+      "label": "Broadcom Q4 FY2026 earnings call transcript (Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/12/10/broadcom-avgo-q4-2026-earnings-call-transcript/"
+    },
+    {
+      "label": "Converge Digest: Q4 FY2026 results against consensus, segment and cash-flow detail",
+      "url": "https://convergedigest.com/broadcom-q4-fy2026-ai-semiconductor-ethernet-optics/"
+    },
+    {
+      "label": "BigGo Finance: Q4 FY2026 call - $125B outlook, guarantees, 2028 sites, $230B question",
+      "url": "https://finance.biggo.com/news/US_AVGO_2026-12-09"
+    },
+    {
+      "label": "TechFlow: Bernstein on the $125B outlook, EPS up and target multiple down (Dec 2026)",
+      "url": "https://www.techflowpost.com/en-US/article/36123/bernstein-broadcom-q4-ai-revenue-guidance-up-to-125b-target-down-to-475"
+    },
+    {
+      "label": "MarketBeat: Erste raises FY2027 EPS; consensus $18.19 (Dec 24, 2026)",
+      "url": "https://www.marketbeat.com/instant-alerts/estimates-erste-group-bank-expects-higher-earnings-for-broadcom-2026-12-24/"
+    },
+    {
+      "label": "Long Term Pick: Broadcom analysis, FY2027 consensus $19.76",
+      "url": "https://longtermpick.com/p/broadcom-analysis"
+    },
+    {
+      "label": "Fortune: OpenAI's unfilled round; Anthropic revenue pace and cash burn (Dec 16, 2026)",
+      "url": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/"
+    },
+    {
+      "label": "CNBC: House passes AI chip export control package (Dec 21, 2026)",
+      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html"
+    },
     {
       "label": "Broadcom Q3 FY2026 press release (8-K exhibit, Sep 2, 2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm"
@@ -69,32 +105,8 @@
       "url": "https://www.webull.com/news/15511095937917952"
     },
     {
-      "label": "Broadcom: Q4 FY2026 results date, Dec 9, 2026",
-      "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
-    },
-    {
-      "label": "TIKR: Nov 5 selloff, RPO $179.2B (Nov 2026)",
-      "url": "https://www.tikr.com/blog/broadcom-and-qualcomm-each-lost-at-least-9-thursday-only-one-is-guiding-for-93-growth"
-    },
-    {
-      "label": "Trefis: what happened to Broadcom stock on Nov 5, 2026",
-      "url": "https://www.trefis.com/stock/avgo/articles/623354/what-just-happened-to-broadcom-stock/2026-11-06"
-    },
-    {
-      "label": "TIKR: Redburn downgrade, Anthropic S-1 exposure (Nov 13, 2026)",
-      "url": "https://www.tikr.com/blog/broadcom-sinks-7-as-rothschild-redburn-downgrade-slashes-target-to-398-unlikely-to-occur-quickly"
-    },
-    {
-      "label": "24/7 Wall St: consensus FY2027 EPS $19.47, ratings (Nov 13, 2026)",
-      "url": "https://247wallst.com/investing/2026/11/13/not-one-analyst-rates-broadcom-a-sell-what-are-they-missing/"
-    },
-    {
       "label": "Stock Analysis: Kuo report on Google TPU 8i cuts (Nov 20, 2026)",
       "url": "https://stockanalysis.com/news/broadcom-falls-google-tpu-cut-mediatek/"
-    },
-    {
-      "label": "24/7 Wall St: Nov 20 drop, Goldman multiple cut, Anthropic share purchase",
-      "url": "https://247wallst.com/investing/2026/11/20/broadcom-stock-plunges-12-and-loses-191-billion-after-a-report-that-google-cut-its-plans-for-broadcom-ai-chips/"
     },
     {
       "label": "Constellation Research: $63B Anthropic SPV financing (Oct 27, 2026)",
@@ -103,10 +115,6 @@
     {
       "label": "Broadcom 8-K dated Oct 26, 2026 (residual value support), via StreetInsider",
       "url": "https://www.streetinsider.com/SEC+Filings/Form+8-K+Broadcom+Inc.+For%3A+Oct+26/27241705.html"
-    },
-    {
-      "label": "Finimize: $43.5B senior loans in the Anthropic financing",
-      "url": "https://finimize.com/content/banks-and-blackstone-line-up-63-billion-for-anthropics-broadcom-gear"
     },
     {
       "label": "Apollo: $35B AI XPV platform (June 2026)",
@@ -119,24 +127,16 @@
     {
       "label": "NVIDIA Q3 FY2027 press release (Nov 17, 2026)",
       "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/"
-    },
-    {
-      "label": "Fox Business: Nvidia CEO resignation (Nov 12, 2026)",
-      "url": "https://www.foxbusiness.com/markets/nvidia-shares-plunge-more-7-premarket-trading-ceo-uncertainty-rattles-ai-stocks.amp"
-    },
-    {
-      "label": "RBN Energy: Q3 2026 hyperscaler capex calls",
-      "url": "https://rbnenergy.com/daily-posts/analyst-insight/q3-2026-earnings-calls-alphabet-microsoft-report-record-capex-data"
     }
   ],
   "guide": {
-    "label": "Q4 FY26 rev guide",
-    "val": "~$34.8B",
-    "sub": "AI semis $21.7B | GM ~73% | op margin ~66%",
+    "label": "Q1 FY27 rev guide",
+    "val": "~$38.7B",
+    "sub": "AI semis $26.0B | GM ~71% | op margin ~66% | FY27 AI $125B",
     "tone": "accent"
   },
-  "latestProse": "Q3 FY2026 (ended Aug 2; reported Sep 2) remains the latest print; Q4 is not out until Dec 9, 2026. Revenue of $29.59B beat the $29.4B guide, with AI semiconductors $16.7B and XPU shipments up 3.5x YoY. The disclosure that matters: non-GAAP gross margin fell 210bp sequentially to 75.0% while non-GAAP operating margin hit a record 67.9% - memory and system content dilute cost of goods as warned, and operating leverage offsets it for now. Net debt is about $35B against quarterly free cash flow of $13.67B, so the reported balance sheet is not the issue; the contingent guarantees are (risk 2).",
-  "guidanceProse": "Q4 FY2026 guide: revenue about $34.8B (+93% YoY), AI semiconductors $21.7B (+236%), software about $8.7B (+25%), non-AI semiconductors about $4.3B, gross margin about 73%, operating margin about 66%, non-GAAP tax rate about 16%, 4.94B diluted shares. FY2026 AI revenue lands near $58B. The outlook, as worded on the call: 'secured the supply to again double AI revenue to approximately $115 billion' in FY2027, demand 'exceeds this outlook', 'line of sight' to $230B in FY2028 with supply secured, and 'very much on target to exceed $30 in earnings per share in fiscal 2028' (non-GAAP basis implied, not stated). What moved the stock since: the in-line guide (Sep 3); the $63B Anthropic SPV with a Broadcom backstop (Oct 26), which revived vendor-financing worries; a 10.4% drop on Nov 5 in a post-midterm chip selloff on reported data-center moratorium pledges, with no company news; a relief rally after Nvidia's CEO resigned on Nov 12; the Redburn downgrade (Nov 13, -7%); and an 11-12% drop on Nov 20 on the unconfirmed Google report, on a day the semiconductor index fell 8%. Nvidia's Nov 17 print, which raised its FY2028 growth framework to ~75% from ~70%, says end demand is intact; the selling is about who pays and who supplies.",
+  "latestProse": "Q4 FY2026 (ended Nov 1; reported Dec 9) beat the guide by about $640M, nearly all of it in AI semiconductors. Growth accelerated again while gross margin fell another two points on the memory content of custom accelerators; operating leverage absorbed it. FY2026 closed at $106.5B of revenue (+67%), $58B of AI revenue (+188%) and non-GAAP EPS of $11.72 (+72%). The new disclosure is financing: guarantees on two customers' lease deals stood at $1.5B at year-end and are planned to reach about $50B by the end of FY2027. Broadcom also has limited direct loans and leases to customers, and will prepay suppliers for 2027-28 wafers and memory, largely offset by customer deposits. Several brokers cut price targets after the print; Bernstein did so while raising its EPS estimate, on a lower multiple.",
+  "guidanceProse": "Q1 FY2027 guide: revenue ~$38.7B (+100% YoY, against $37.2B consensus), AI semiconductors $26.0B (+209%), software ~$8.6B (+27%), non-AI semiconductors ~$4.1B (flat), gross margin ~71%, operating margin ~66%, tax rate 16%, ~4.93B diluted shares and capex of $1.4B. FY2027 AI revenue is guided to $125B, which leaves an average of about $33B a quarter after Q1. For FY2028 the prepared remarks said momentum should continue 'in line with what we had provided'; the $230B figure itself was not repeated. The quarterly dividend rises 11% to $0.72, and a $20B buyback runs through the end of 2027.",
   "bullCharts": {
     "0": [
       "revQ"
@@ -157,13 +157,13 @@
     ]
   },
   "verdict": {
-    "stance": "Positive - sized for financing risk",
-    "summary": "The stock has been marked down as if the FY2027 outlook were already cut, while the only hard data since the print - Nvidia's raised growth framework and Anthropic's IPO proceeds - points the other way. Our base case sits about 9% below the $115B AI outlook and about 12% below consensus FY2027 EPS and still supports a higher value; the bear case needs both a funding failure at the labs and a Google share loss. The asymmetry is positive but the bear case is deep, because Broadcom has guaranteed the leases that buy its own chips. Two things would change the view: a cut to the FY2027 AI outlook on Dec 9, or backstop exposure growing faster than AI revenue.",
+    "stance": "Neutral - the outlook held, and the price now says so",
+    "summary": "Every test we set for December was passed: the FY2027 AI outlook went up rather than down, the backstop was finally quantified below our limit, and margins were guided inside our range. The shares have since risen by more than our value estimate has. Our probability-weighted value goes up about 9%, the stock is up about twice that since our last note, and the gap that made this Positive has closed. What is left is a roughly even trade between a bear case that needs a funding failure at the labs and a bull case that needs FY2028 to double. We would return to Positive on a pullback of 15% or more with the outlook intact, or on a restated FY2028 figure with named financing; we would turn Cautious if backstop exposure runs ahead of the $50B plan.",
     "wtb": [
-      "FY2027 (year ending about Oct 31, 2027) AI semiconductor revenue reaches at least $105B against the ~$115B outlook, starting with a Q1 FY2027 AI guide at or above about $24B on Dec 9, 2026.",
-      "Non-GAAP gross margin settles at or above 70% in FY2027 and operating margin stays at or above 65%, so net margin holds near 54%.",
-      "Anthropic and OpenAI fund 2027 deployments without Broadcom's residual-value support rising above about $75B in total by the Q1 FY2027 report (early Mar 2027).",
-      "At end-2027 the market pays about 21x FY2027 non-GAAP EPS, which only requires FY2028 to grow about 40%, not double."
+      "FY2027 (year ending about Oct 31, 2027) AI semiconductor revenue reaches at least $120B against the $125B outlook, with Q2 FY2027 guided to about $29B or more in early March.",
+      "Non-GAAP operating margin holds at 65% or better through FY2027 even as gross margin slips below the 71% guided for Q1.",
+      "Residual-value guarantees end FY2027 near the guided $50B, and neither supported customer needs new terms.",
+      "At end-2027 the market pays about 21x FY2027 non-GAAP EPS, which requires FY2028 AI revenue to be visibly on the way to at least $170B."
     ]
   },
   "scenarioModel": {
@@ -172,74 +172,78 @@
     "metric": "eps",
     "bear": {
       "p": 0.25,
-      "rev": 137,
-      "eps": 14.1,
+      "rev": 150,
+      "eps": 15.5,
       "multiple": 15,
-      "why": "AI revenue reaches only ~$85B: Google moves a generation toward MediaTek, lab deployments slip a year on power, permitting and funding, and SPV tranches stop clearing without larger guarantees. Operating margin falls to ~62% as mix dilutes and leverage fades (net margin 51%). FY2028 looks flat, so the market pays a peak-cycle multiple and discounts the contingent liabilities."
+      "why": "AI revenue reaches only ~$100B: the second half slips on site delays and lab funding, and Google moves volume toward MediaTek. Operating margin falls to ~62% as memory content dilutes and leverage fades (net margin 51%). FY2028 looks flat, so the market pays a peak-cycle multiple and discounts the contingent guarantees."
     },
     "base": {
       "p": 0.5,
-      "rev": 158,
-      "eps": 17.2,
+      "rev": 172,
+      "eps": 18.9,
       "multiple": 21,
-      "why": "AI revenue ~$105B (a Google trim and site delays cost ~$10B of the outlook), software ~$36B, non-AI semiconductors ~$17B; operating margin ~65.5%, net margin 54%. FY2028 is seen growing ~40% rather than doubling, so 21x FY2027 is about 15x FY2028 EPS - below the five-year average forward multiple of 24x (TIKR), reflecting customer concentration."
+      "why": "AI revenue ~$120B (about 4% below the outlook for site slippage), software ~$35B, non-AI semiconductors ~$17B; operating margin ~65.5%, net margin 54%. FY2028 is seen growing ~40% rather than doubling, so 21x FY2027 is about 15x FY2028 EPS, below the five-year average forward multiple of 24x (TIKR) because of customer concentration."
     },
     "bull": {
       "p": 0.25,
-      "rev": 174,
-      "eps": 19.9,
+      "rev": 188,
+      "eps": 21.5,
       "multiple": 26,
-      "why": "The outlook is beaten: AI revenue ~$120B as demand above supply converts, the Google report proves wrong or small, and operating margin holds ~68% (net margin 56.5%). The $230B FY2028 outlook and EPS above $30 stay credible, so 26x FY2027 is only about 16-17x FY2028 EPS, and public-market funding at Anthropic removes the counterparty discount."
+      "why": "AI revenue ~$135B as demand above supply converts, a fourth accelerator reaches volume on time and operating margin edges up to ~68% (net margin 56%). FY2028 near $230B of AI revenue and EPS above $30 stay credible, so 26x FY2027 is only about 17-18x FY2028 EPS, and public funding at Anthropic removes part of the counterparty discount."
     },
-    "note": "EPS basis is non-GAAP diluted (the basis of management's FY2028 target and of consensus, which was $19.47 for FY2027 from 48 analysts on Nov 13, 2026); GAAP EPS runs about 20% lower (Q3 FY2026: $2.68 vs $3.32) because of acquisition amortization and stock compensation. EPS = revenue x non-GAAP net margin / 4.95B diluted shares: bear 137 x 51% = $69.9B = $14.1; base 158 x 54% = $85.3B = $17.2; bull 174 x 56.5% = $98.3B = $19.9. Net margin = (operating margin less ~1.2-1.5 points of net interest) x (1 - 16% tax). FY2026 base is ~$105.9B (Q1 $19.31B + Q2 $22.19B + Q3 $29.59B + Q4 guide $34.8B). Multiples are applied to FY2027 EPS at end-2027. Inputs are Siberforge estimates, not consensus."
+    "note": "EPS basis is non-GAAP diluted (the basis of consensus, which sources put at $18.1-19.8 for FY2027 in December 2026); GAAP EPS runs about 18% lower (Q4 FY2026: $3.22 vs $3.91) because of acquisition amortization and stock compensation. EPS = revenue x non-GAAP net margin / diluted shares: bear 150 x 51% / 4.93B = $15.5; base 172 x 54% / 4.91B = $18.9; bull 188 x 56% / 4.90B = $21.5. Net margin = (operating margin less ~1-1.5 points of net interest) x (1 - 16% tax). FY2026 base is $106.5B of revenue and $11.72 of EPS. Multiples are applied to FY2027 EPS at end-2027: about $233 / $397 / $559, weighted ~$396. Inputs are Siberforge estimates, not consensus."
   },
   "debates": [
     {
       "q": "Can Anthropic and OpenAI pay for the gigawatts they have ordered?",
-      "bull": "Anthropic has just raised about $81.3B in its IPO plus a $26B placement, the leases are financed by banks, Apollo and Blackstone rather than by Broadcom, and the guarantees are dual-trigger: a default and a shortfall in chip resale value.",
-      "bear": "Neither lab is self-financing; the WSJ reported the $63B deal needed the CEO's intervention to close (via Constellation Research), and Broadcom reportedly bought $1B of Anthropic IPO shares (24/7 Wall St; unverified) - a supplier guaranteeing and funding its customer.",
-      "view": "Funded for FY2027, open for FY2028. The IPO moves Anthropic's 5GW from hope to cash, so we underwrite the FY2027 outlook at a ~9% haircut but give the $230B figure little credit in the base multiple.",
+      "bull": "Only two customers have guarantees, the exposure is contingent and shrinks over each five-year lease, and management expects payouts to be minimal. Anthropic is public and was running at about $81B of annual revenue at the end of October (its IPO filing, via Fortune).",
+      "bear": "The guarantee balance is planned to go from $1.5B to about $50B in a year, close to the company's $58.8B of debt. OpenAI had closed only about $11B of a $20B round by mid-December, and Anthropic's own cash burn is forecast near $60B next year (Fortune).",
+      "view": "The disclosure passed our test: a number, below $75B. It also shows how much of the FY2027 ramp Broadcom is helping to finance. We accept the FY2027 outlook at a ~4% haircut, down from ~9%, and still give the FY2028 figure little credit in the base multiple.",
       "signpost": {
-        "metric": "FY2027 AI revenue outlook and disclosed maximum residual-value exposure",
-        "threshold": "positive if ~$115B is reiterated with exposure quantified below ~$75B; negative if the outlook is cut below $105B or exposure is not disclosed",
-        "when": "Q4 FY2026 report, Dec 9, 2026"
+        "metric": "Residual-value exposure against the ~$50B year-end plan; any new supported customer",
+        "threshold": "positive if exposure tracks at or below $15B after Q1 with no third customer; negative if the year-end plan rises above $65B",
+        "when": "Q1 FY2027 report, early Mar 2027 (date unconfirmed)"
       }
     },
     {
       "q": "Is Google dual-sourcing away from Broadcom?",
-      "bull": "On Sep 2 management said the Google engagement 'has never been stronger' and that it shipped TPU v8i ahead of MediaTek's part; Kuo himself attributes the cut to tight supply and data-center power, not a design loss, and Anthropic's TPU volume runs through Broadcom.",
-      "bear": "A ~20% cut concentrated in the highest-priced part is exactly how share loss starts, and Google has every reason to cultivate a cheaper second designer for inference.",
-      "view": "Treat the report as roughly right until denied: it is in our base case as part of the ~$10B shortfall to the outlook. One trimmed generation does not break the thesis; a second supplier taking the next generation's lead part would.",
+      "bull": "The FY2027 outlook was raised by $10B nineteen days after the report that Google had cut its 2027 orders, so any trim has been absorbed. Broadcom expects four accelerators in volume in FY2027, up from three.",
+      "bear": "Neither Google nor MediaTek was mentioned on the December call, and nobody asked. A raise driven by the labs swaps a customer that pays cash for two that need guarantees.",
+      "view": "The number matters more than the silence, and the number went up. We take the ~$10B Google haircut out of the base case but not the risk: the mix is shifting toward weaker credits.",
       "signpost": {
-        "metric": "Management comment on Google 2027 TPU volume; Alphabet 2027 capex guide",
-        "threshold": "positive if Google TPU revenue is guided up YoY in FY2027 and Alphabet capex rises 30%+; negative if Broadcom concedes share on the next generation",
-        "when": "Dec 9, 2026 call; Alphabet Q4 call, early Feb 2027"
+        "metric": "Management comment on Google volume; Alphabet 2027 capex guide",
+        "threshold": "positive if Alphabet guides 2027 capex up 30%+ and Broadcom confirms the next TPU generation; negative if the lead part goes to a second supplier",
+        "when": "Alphabet Q4 call, early Feb 2027; Broadcom report, early Mar 2027"
       }
     },
     {
       "q": "Does operating margin hold while gross margin falls?",
-      "bull": "Opex is about 6% of semiconductor revenue; in Q3 FY2026 operating margin rose 240bp YoY while gross margin fell, and management asks investors to judge operating margin.",
-      "bear": "Rack-scale sales with pass-through memory can take gross margin below 70%, the Q4 guide already steps operating margin down to ~66%, and leverage disappears the quarter growth slows.",
-      "view": "Margin dilution is real but priced: every point of operating margin is about $0.27 of base-case EPS, small next to the revenue debate. It becomes a thesis issue only if operating margin breaks 63%.",
+      "bull": "It has so far: gross margin is down about six points from the 2025 peak while operating margin rose, reaching 66.4% in Q4. Semiconductor operating expenses grew 13% against 140% revenue growth, and the CEO said he feels good about maintaining the margin.",
+      "bear": "Gross margin is guided to 71%, down two points in a quarter, and management would not guide past Q1. Semiconductor gross margin is already ~65%. Operating leverage hides dilution only while revenue doubles.",
+      "view": "The Q1 guide sits exactly on our base-case line (71% and 65%+). Each point of operating margin is about $0.29 of base-case EPS, small next to the revenue debate, so this stays secondary unless operating margin breaks 63%.",
       "signpost": {
-        "metric": "Q1 FY2027 guide: non-GAAP gross margin and operating margin",
-        "threshold": "gross margin at or above 71% and operating margin at or above 65% holds the base case; below 70% and 63% moves toward the bear case",
-        "when": "Dec 9, 2026 guide; confirmed in the Q1 FY2027 report, early Mar 2027"
+        "metric": "Q2 FY2027 guide: non-GAAP gross margin and operating margin",
+        "threshold": "gross margin at or above 69% with operating margin at or above 65% holds the base case; operating margin below 63% moves toward the bear case",
+        "when": "Q1 FY2027 report, early Mar 2027"
       }
     },
     {
-      "q": "Is FY2028 the peak the reverse DCF cannot afford?",
-      "bull": "The outlook is supply-limited with demand above it, about 30GW is contracted across six customers, and Nvidia has just raised its own next-year growth framework.",
-      "bear": "The +14.8% a year of free-cash-flow growth priced in for a decade is double the trailing three-year revenue growth rate; newly elected governors in Texas, Ohio and Georgia reportedly campaigned on data-center moratoriums (Motley Fool via Trefis; unverified), and management itself says FY2028 depends on customer sites being ready.",
-      "view": "The amber flag is fair but backward-looking: trailing free cash flow of $47.9B roughly doubles by FY2027 in our base case, which covers most of the decade's required growth early. We do not pay for $230B; we need FY2028 to be up, not double.",
+      "q": "Does FY2028 double, or does it plateau?",
+      "bull": "Management says 2028 momentum is in line with what it had provided, which was $230B of AI revenue and EPS above $30. It tracks about 40 customer sites for 2028 and assumes only about 60% are deployed that year.",
+      "bear": "Asked twice whether $230B stands, the CEO declined to repeat the figure. About 40% of sites are expected to slip by management's own estimate, and the export bill sent to the president on Dec 21 adds a new unknown for customers abroad.",
+      "view": "A target that is affirmed by reference but not by number deserves partial credit. Our base case needs about $170B, not $230B. The reverse DCF now asks for about 17% a year of cash-flow growth for a decade, well below recent growth but far beyond what is contracted.",
       "signpost": {
-        "metric": "FY2028 AI outlook and combined 2027 hyperscaler capex guidance",
-        "threshold": "positive if $230B is reiterated and 2027 capex is guided up 25%+; negative if FY2028 is reframed as dependent on sites not yet permitted",
-        "when": "Dec 9, 2026; hyperscaler Q4 calls, late Jan to early Feb 2027"
+        "metric": "FY2028 AI revenue figure and combined 2027 hyperscaler capex guidance",
+        "threshold": "positive if $230B is restated as a number and 2027 capex is guided up 25%+; negative if management reframes FY2028 around site readiness",
+        "when": "hyperscaler Q4 calls, late Jan to early Feb 2027; Broadcom report, early Mar 2027"
       }
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-26",
+      "change": "Q4 FY2026 beat; FY2027 AI outlook raised to $125B from $115B; guarantees quantified at $1.5B now and ~$50B by the end of FY2027; Q1 gross margin guided to 71%. All dated December signposts passed except a restated FY2028 number. Base AI revenue to ~$120B from ~$105B, multiples and probabilities unchanged: bear $233 / base $397 / bull $559, weighted ~$396 (was ~$363). The shares rose by about twice as much as our value, so the view moves from Positive to Neutral."
+    },
     {
       "date": "2026-11-21",
       "change": "Rebuilt as a v3 decision note: verdict, scenario values on FY2027 non-GAAP EPS (bear $212 / base $361 / bull $517, probability-weighted about $363), four debates with signposts. No new filing since the Sep 2 Q3 FY2026 report. Added the $63B Anthropic SPV backstop, the Redburn downgrade, Anthropic's IPO and the unconfirmed Nov 20 report of Google TPU cuts. View moved from an implicit bull case to Positive with a 25% bear weight; base-case AI revenue set below the outlook."
