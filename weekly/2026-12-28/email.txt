@@ -1,0 +1,70 @@
+Siberforge Weekly No. 1 | December 28, 2026
+https://www.siberforge.xyz/weekly/2026-12-28/
+
+GROWTH HELD UP. HOUSING DID NOT.
+
+The economy grew at a 4.3% pace over the summer, and unemployment is 4.0%. Borrowing is the problem. Inflation is too high and the Fed is raising rates again. With mortgages at 7.21%, home sales have dropped to the slowest pace since 2010.
+
+If your work depends on people moving house or fixing one, start with the last two numbers below.
+
+------------------------------------------------------------
+LAST WEEK IN THREE POINTS
+
+1. Growth was strong, then slowed. The economy grew at a 4.3% yearly pace from July to September. The Atlanta Fed’s running estimate for October to December is 0.8%. Households turned gloomier: the Conference Board’s confidence index fell to 92.2 this month from 102.4.
+2. Prices are moving the wrong way. The Fed’s preferred inflation gauge rose to 3.4% in November. Its goal is 2%, so it raised its rate this month, as it did in September.
+3. Buyers stepped back from new homes. Sales fell to a yearly pace of 562,000, the slowest since September 2022. Builders have 10.1 months of homes to sell. The average since 1970 is 6.3.
+
+------------------------------------------------------------
+EIGHT NUMBERS TO KNOW
+
+Economic growth: 4.3%, up from 2.2% in Q2 [Watch]
+  A strong summer. The label is Watch because the estimate for the current quarter is only 0.8%.
+Unemployment: 4.0%, down from 4.1% in Oct [Normal]
+  Few people are losing jobs, but few are being hired: 47,000 new jobs a month over the past three.
+Inflation: 3.4%, up from 3.3% in Oct [Watch]
+  Well above the goal and rising. This is the number that decides what the Fed does next.
+10-year Treasury: 5.02%, up from 4.84% a week earlier [Risk]
+  Before this autumn it was last this high in 2007. It steers the price of mortgages and company loans.
+Store sales: 2.4%, down from 2.5% in Oct [Normal]
+  Shoppers buy a little more than a year ago, after inflation. Cheaper gas helps: $3.32 a gallon, from $4.32 in mid-September.
+S&P 500: 7,378, up 5.8% in a week [Changed]
+  More than half of the rise came on one day, when makers of AI chips jumped. Still 5.6% below the October high.
+Mortgage rate: 7.21%, up from 7.15% a week earlier [Risk]
+  A year ago it was 6.18%. On a $400,000 loan, the difference is $273 a month.
+Existing home sales: 3.49M, down from 3.72M in Oct [Risk]
+  The bars are full years since 2000, the blue one is the November pace. Owners with an older, cheaper loan are staying put.
+
+------------------------------------------------------------
+WHAT SLOW HOME SALES MEAN FOR HOME IMPROVEMENT
+
+1. A move starts projects. People repair before they sell and paint, floor and replace after they buy. Sales now run at 3.49 million a year. In the 2010s it was about 5.0 million.
+2. People who stay still spend, on smaller jobs. Home Depot told investors in November that customers were taking on smaller repair and maintenance projects. Comparable sales, which leave out newly opened stores, rose 2.2%, with 3.0% more spent per purchase and 0.5% fewer purchases.
+3. What would change it. Bigger projects usually need borrowed money or a new address. Both wait on lower mortgage rates, which is the subject below.
+
+------------------------------------------------------------
+DEEPER LOOK: THE FED CUT RATES SIX TIMES. MORTGAGES DID NOT FOLLOW.
+
+From September 2024 to December 2025 the Fed lowered its rate from 5.50% to 3.75%. Over the same time the average 30-year mortgage went from 6.09% to 6.22%.
+The Fed sets the price of borrowing overnight. A mortgage lasts for years, so lenders price it from the 10-year Treasury, the yield investors ask to lend to the government for ten years. That yield reflects what they expect from inflation, growth and government borrowing over all of that time.
+Lenders then add a margin for cost and risk. It is about 2.2 points today, against 1.7 in the 2010s. So a cheaper mortgage needs a lower Treasury yield, a thinner margin, or both.
+The takeaway: to judge where mortgage rates go next, watch the 10-year Treasury yield, not the Fed meeting.
+
+------------------------------------------------------------
+THE WEEK AHEAD
+
+Tue Dec 29: Home prices. The Case-Shiller index for October. Prices were up 2.1% in September, less than inflation.
+Wed Dec 30: Fed meeting minutes. Look for how many officials already want another increase.
+Thu Dec 31: Jobless claims and mortgage rates. Claims are the quickest sign of layoffs. The recent average is 184,500 a week.
+
+------------------------------------------------------------
+FURTHER OUT
+
+Fri Jan 8: Jobs report. November showed a small loss. A second one would be a warning.
+Wed Jan 13: Consumer prices. The last reading before the Fed meets.
+Wed Jan 27: Fed decision. Another increase, or a pause.
+Thu Jan 28: Economic growth. The first official count for October to December.
+
+------------------------------------------------------------
+Siberforge is a personal project. It is not affiliated with, or endorsed by, any employer or company named here. It uses public data only and is not investment advice.
+
+Unsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}

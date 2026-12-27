@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "no": 1,
+    "date": "2026-12-28",
+    "title": "Growth held up. Housing did not.",
+    "topic": "mortgage-vs-fed",
+    "deeper": "The Fed cut rates six times. Mortgages did not follow.",
+    "words": 710,
+    "grade": 4.5,
+    "labels": {
+      "gdp": "Watch",
+      "unrate": "Normal",
+      "corepce": "Watch",
+      "y10": "Risk",
+      "retail": "Normal",
+      "spx": "Changed",
+      "mortgage": "Risk",
+      "existing": "Risk"
+    }
+  }
+]

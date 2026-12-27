@@ -3,6 +3,7 @@ import { NAR_ANNUAL } from '../../../lib/nar-annual.js';
 
 const HD = ['https://www.sec.gov/Archives/edgar/data/0000354950/000035495026000184/hd_exhibit991x11012026.htm', 'Home Depot third-quarter results'];
 const NAR = ['https://www.nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november', 'NAR, existing home sales for November'];
+const CONF = ['https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html', 'Conference Board, consumer confidence for December'];
 
 export default f => {
   const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
@@ -10,6 +11,8 @@ export default f => {
   const nar2010s = avg(Object.entries(NAR_ANNUAL).filter(([y]) => y >= '2010' && y < '2020').map(([, v]) => v));
   const margin2010s = avg(f.d.MORTGAGE30US.filter(o => o.date >= '2010' && o.date < '2020' && t10.has(o.date)).map(o => o.value - t10.get(o.date)));
   const margin = f.raw('mortgage') - f.get('y10').series.filter(o => o.date <= f.get('mortgage').last.date).pop().value;
+  // December 17, 2026: the S&P 500 rose 3.2%, led by Nvidia and other chip makers.
+  const px = d => f.series('spx').find(o => o.date === d).value, chipDay = (px('2026-12-17') - px('2026-12-16')) / (f.raw('spx') - f.get('spx').prior.value);
   const spxHigh = Math.max(...f.series('spx').map(o => o.value));
   const loan = 400000, more = f.payment(loan, f.raw('mortgage')) - f.payment(loan, f.get('mortgage').yearAgo.value);
   const newLow = f.series('newhomes').filter(o => o.date >= '2022-10-01').every(o => o.value >= f.raw('newhomes'));
@@ -26,7 +29,7 @@ export default f => {
     ],
 
     week: [
-      { head: 'Growth was strong, then slowed.', text: `The economy grew at a ${f.now('gdp')} yearly pace from July to September. The Atlanta Fed\u2019s running estimate for October to December is ${f.now('gdpnow')}.` },
+      { head: 'Growth was strong, then slowed.', text: `The economy grew at a ${f.now('gdp')} yearly pace from July to September. The Atlanta Fed\u2019s running estimate for October to December is ${f.now('gdpnow')}. Households turned gloomier: the Conference Board\u2019s confidence index fell to ${f.cite('92.2', ...CONF)} this month from ${f.cite('102.4', ...CONF)}.` },
       { head: 'Prices are moving the wrong way.', text: `The Fed\u2019s preferred inflation gauge rose to ${f.now('corepce')} in November. Its goal is 2%, so it raised its rate this month, as it did in September.` },
       { head: 'Buyers stepped back from new homes.', text: `Sales fell to a yearly pace of ${f.num(f.raw('newhomes') * 1000, 'num0')}, ${f.claim('the slowest since September 2022', newLow)}. Builders have ${f.num(f.raw('supply'), 'num1')} months of homes to sell. The average since 1970 is ${f.num(avg(supply), 'num1')}.` },
     ],
@@ -37,7 +40,7 @@ export default f => {
       corepce: 'Well above the goal and rising. This is the number that decides what the Fed does next.',
       y10: `Before this autumn it was ${f.claim('last this high in 2007', before2026.startsWith('2007'))}. It steers the price of mortgages and company loans.`,
       retail: `Shoppers buy a little more than a year ago, after inflation. Cheaper gas helps: ${f.now('gas')} a gallon, from ${f.at('gas', '2026-09-15')} in mid-September.`,
-      spx: `Up after the US and China extended their trade truce. Still ${f.num((1 - f.raw('spx') / spxHigh) * 100, 'pct1')} below the October high.`,
+      spx: `${f.claim('More than half of the rise came on one day', chipDay > 0.5)}, when makers of AI chips jumped. Still ${f.num((1 - f.raw('spx') / spxHigh) * 100, 'pct1')} below the October high.`,
       mortgage: `A year ago it was ${f.ago('mortgage')}. On a ${f.num(loan, 'usd0')} loan, the difference is ${f.num(more, 'usd0')} a month.`,
       existing: 'The bars are full years since 2000, the blue one is the November pace. Owners with an older, cheaper loan are staying put.',
     },
@@ -73,13 +76,12 @@ export default f => {
 
     ahead: [
       { date: '2026-12-29', what: 'Home prices', why: `The Case-Shiller index for October. Prices were up ${f.at('prices', '2026-09-01')} in September, ${f.claim('less than inflation', f.get('prices').last.value < f.get('cpi').series.find(o => o.date === f.get('prices').last.date).value)}.` },
-      { date: '2026-12-29', what: 'Consumer confidence', why: 'How households felt about jobs and prices in December.' },
       { date: '2026-12-30', what: 'Fed meeting minutes', why: 'Look for how many officials already want another increase.' },
       { date: '2026-12-31', what: 'Jobless claims and mortgage rates', why: `Claims are the quickest sign of layoffs. The recent average is ${f.num(f.raw('claims') * 1000, 'num0')} a week.` },
     ],
     later: [
       { date: '2027-01-08', what: 'Jobs report', why: 'November showed a small loss. A second one would be a warning.' },
-      { date: '2027-01-13', what: 'Consumer prices', why: 'The last inflation reading before the Fed meets.' },
+      { date: '2027-01-13', what: 'Consumer prices', why: 'The last reading before the Fed meets.' },
       { date: '2027-01-27', what: 'Fed decision', why: 'Another increase, or a pause.' },
       { date: '2027-01-28', what: 'Economic growth', why: 'The first official count for October to December.' },
     ],
