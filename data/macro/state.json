@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-27",
+ "asOf": "2026-12-28",
  "headline": {
   "regime": null,
   "nominal": "reflation",
@@ -53,11 +53,11 @@
   }
  },
  "policy": {
-  "realFF": 0.58,
+  "realFF": 0.61,
   "neutralReal": 1.4,
   "stance": "neutral to accommodative",
-  "realLo": 0.2,
-  "realHi": 1.8
+  "realLo": 0.3,
+  "realHi": 1.9
  },
  "nfci": -0.44,
  "recession": {
