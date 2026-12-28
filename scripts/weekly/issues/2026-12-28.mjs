@@ -4,6 +4,8 @@ import { NAR_ANNUAL } from '../../../lib/nar-annual.js';
 const HD = ['https://www.sec.gov/Archives/edgar/data/0000354950/000035495026000184/hd_exhibit991x11012026.htm', 'Home Depot third-quarter results'];
 const NAR = ['https://www.nar.realtor/newsroom/existing-home-sales-decreased-6-2-percent-in-november', 'NAR, existing home sales for November'];
 const CONF = ['https://www.prnewswire.com/news-releases/us-consumer-confidence-retreated-in-december-302973651.html', 'Conference Board, consumer confidence for December'];
+const CUBA = ['https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710', 'NBC News, US strike on Cuba'];
+const EARLY = ['https://www.ksat.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/', 'AP, markets early on December 28'];
 
 export default f => {
   const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
@@ -75,6 +77,7 @@ export default f => {
     },
 
     ahead: [
+      { date: '2026-12-28', what: 'Markets after the Cuba strike', why: `${f.cite('The US struck', ...CUBA)} a military site in Havana overnight. ${f.cite('Early today', ...EARLY)} oil was little changed and stock futures slightly lower. Watch oil: gas prices follow it.` },
       { date: '2026-12-29', what: 'Home prices', why: `The Case-Shiller index for October. Prices were up ${f.at('prices', '2026-09-01')} in September, ${f.claim('less than inflation', f.get('prices').last.value < f.get('cpi').series.find(o => o.date === f.get('prices').last.date).value)}.` },
       { date: '2026-12-30', what: 'Fed meeting minutes', why: 'Look for how many officials already want another increase.' },
       { date: '2026-12-31', what: 'Jobless claims and mortgage rates', why: `Claims are the quickest sign of layoffs. The recent average is ${f.num(f.raw('claims') * 1000, 'num0')} a week.` },
