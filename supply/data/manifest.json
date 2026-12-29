@@ -5,7 +5,7 @@
       "seriesCount": 43,
       "successCount": 43,
       "errorCount": 0,
-      "lastSuccess": "2026-12-25T17:31:28.952Z",
+      "lastSuccess": "2026-12-29T18:38:43.506Z",
       "staleDays": 0,
       "stale": false
     },
@@ -13,7 +13,7 @@
       "seriesCount": 3,
       "successCount": 3,
       "errorCount": 0,
-      "lastSuccess": "2026-12-25T17:31:26.857Z",
+      "lastSuccess": "2026-12-29T18:38:40.472Z",
       "staleDays": 0,
       "stale": false
     },
@@ -21,7 +21,7 @@
       "seriesCount": 13,
       "successCount": 13,
       "errorCount": 0,
-      "lastSuccess": "2026-12-25T17:31:47.130Z",
+      "lastSuccess": "2026-12-29T18:38:52.253Z",
       "staleDays": 0,
       "stale": false
     },
@@ -29,7 +29,7 @@
       "seriesCount": 3,
       "successCount": 3,
       "errorCount": 0,
-      "lastSuccess": "2026-12-25T17:31:27.142Z",
+      "lastSuccess": "2026-12-29T18:38:40.794Z",
       "staleDays": 0,
       "stale": false
     },
@@ -37,7 +37,7 @@
       "seriesCount": 1,
       "successCount": 1,
       "errorCount": 0,
-      "lastSuccess": "2026-12-25T17:31:29.472Z",
+      "lastSuccess": "2026-12-29T18:38:43.895Z",
       "staleDays": 0,
       "stale": false
     },
@@ -45,7 +45,7 @@
       "seriesCount": 2,
       "successCount": 2,
       "errorCount": 0,
-      "lastSuccess": "2026-12-25T17:31:29.767Z",
+      "lastSuccess": "2026-12-29T18:38:44.206Z",
       "staleDays": 0,
       "stale": false
     },
@@ -53,7 +53,7 @@
       "seriesCount": 1,
       "successCount": 1,
       "errorCount": 0,
-      "lastSuccess": "2026-12-25T17:31:45.553Z",
+      "lastSuccess": "2026-12-29T18:38:50.484Z",
       "staleDays": 0,
       "stale": false
     },
@@ -61,464 +61,464 @@
       "seriesCount": 1,
       "successCount": 1,
       "errorCount": 0,
-      "lastSuccess": "2026-12-25T17:31:45.554Z",
+      "lastSuccess": "2026-12-29T18:38:50.486Z",
       "staleDays": 0,
       "stale": false
     },
     "scrape:imf-portwatch": {
       "seriesCount": 5,
-      "successCount": 5,
-      "errorCount": 0,
+      "successCount": 0,
+      "errorCount": 5,
       "lastSuccess": "2026-12-25T17:31:41.300Z",
-      "staleDays": 0,
+      "staleDays": 4,
       "stale": false
     }
   },
   "series": {
     "WAREHOUSE_AHE": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.942Z",
+      "lastFetchAt": "2026-12-29T18:38:43.489Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.942Z"
+      "lastSuccess": "2026-12-29T18:38:43.489Z"
     },
     "WAREHOUSE_EMP": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.942Z",
+      "lastFetchAt": "2026-12-29T18:38:43.489Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.942Z"
+      "lastSuccess": "2026-12-29T18:38:43.489Z"
     },
     "JOLTS_TWU_OPENINGS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.943Z",
+      "lastFetchAt": "2026-12-29T18:38:43.490Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.943Z"
+      "lastSuccess": "2026-12-29T18:38:43.490Z"
     },
     "JOLTS_TWU_QUITS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.943Z",
+      "lastFetchAt": "2026-12-29T18:38:43.490Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.943Z"
+      "lastSuccess": "2026-12-29T18:38:43.490Z"
     },
     "JOLTS_TWU_LAYOFFS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.943Z",
+      "lastFetchAt": "2026-12-29T18:38:43.491Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.943Z"
+      "lastSuccess": "2026-12-29T18:38:43.491Z"
     },
     "PPI_CORRUGATED": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.943Z",
+      "lastFetchAt": "2026-12-29T18:38:43.491Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.943Z"
+      "lastSuccess": "2026-12-29T18:38:43.491Z"
     },
     "PPI_PALLETS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.944Z",
+      "lastFetchAt": "2026-12-29T18:38:43.491Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.944Z"
+      "lastSuccess": "2026-12-29T18:38:43.491Z"
     },
     "PPI_MAT_HANDLING": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.944Z",
+      "lastFetchAt": "2026-12-29T18:38:43.492Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.944Z"
+      "lastSuccess": "2026-12-29T18:38:43.492Z"
     },
     "PPI_WAREHOUSE_SVCS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.944Z",
+      "lastFetchAt": "2026-12-29T18:38:43.492Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.944Z"
+      "lastSuccess": "2026-12-29T18:38:43.492Z"
     },
     "INVENTORIES_TO_SALES": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.944Z",
+      "lastFetchAt": "2026-12-29T18:38:43.493Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.944Z"
+      "lastSuccess": "2026-12-29T18:38:43.493Z"
     },
     "INV_MFG": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.944Z",
+      "lastFetchAt": "2026-12-29T18:38:43.493Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.944Z"
+      "lastSuccess": "2026-12-29T18:38:43.493Z"
     },
     "INV_RETAIL": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.945Z",
+      "lastFetchAt": "2026-12-29T18:38:43.494Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.945Z"
+      "lastSuccess": "2026-12-29T18:38:43.494Z"
     },
     "INV_WHOLESALE": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.945Z",
+      "lastFetchAt": "2026-12-29T18:38:43.494Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.945Z"
+      "lastSuccess": "2026-12-29T18:38:43.494Z"
     },
     "CONSTR_PRIVATE": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.950Z",
+      "lastFetchAt": "2026-12-29T18:38:43.503Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.950Z"
+      "lastSuccess": "2026-12-29T18:38:43.503Z"
     },
     "CONSTR_MANUF": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.950Z",
+      "lastFetchAt": "2026-12-29T18:38:43.503Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.950Z"
+      "lastSuccess": "2026-12-29T18:38:43.503Z"
     },
     "CRE_DELINQ": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.951Z",
+      "lastFetchAt": "2026-12-29T18:38:43.504Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.951Z"
+      "lastSuccess": "2026-12-29T18:38:43.504Z"
     },
     "CRE_PRICES": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.951Z",
+      "lastFetchAt": "2026-12-29T18:38:43.504Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.951Z"
+      "lastSuccess": "2026-12-29T18:38:43.504Z"
     },
     "MFG_CAPACITY_UTIL": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.951Z",
+      "lastFetchAt": "2026-12-29T18:38:43.504Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.951Z"
+      "lastSuccess": "2026-12-29T18:38:43.504Z"
     },
     "ATA_TONNAGE": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.940Z",
+      "lastFetchAt": "2026-12-29T18:38:43.485Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.940Z"
+      "lastSuccess": "2026-12-29T18:38:43.485Z"
     },
     "TRUCKING_EMP": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.940Z",
+      "lastFetchAt": "2026-12-29T18:38:43.486Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.940Z"
+      "lastSuccess": "2026-12-29T18:38:43.486Z"
     },
     "TSI_FREIGHT": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.941Z",
+      "lastFetchAt": "2026-12-29T18:38:43.488Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.941Z"
+      "lastSuccess": "2026-12-29T18:38:43.488Z"
     },
     "HEAVY_TRUCK_SAAR": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.942Z",
+      "lastFetchAt": "2026-12-29T18:38:43.488Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.942Z"
+      "lastSuccess": "2026-12-29T18:38:43.488Z"
     },
     "PPI_LONGHAUL_TL": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.942Z",
+      "lastFetchAt": "2026-12-29T18:38:43.489Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.942Z"
+      "lastSuccess": "2026-12-29T18:38:43.489Z"
     },
     "COURIER_EMP": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.945Z",
+      "lastFetchAt": "2026-12-29T18:38:43.495Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.945Z"
+      "lastSuccess": "2026-12-29T18:38:43.495Z"
     },
     "ECOM_SHARE": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.946Z",
+      "lastFetchAt": "2026-12-29T18:38:43.496Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.946Z"
+      "lastSuccess": "2026-12-29T18:38:43.496Z"
     },
     "ECOM_SALES": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.946Z",
+      "lastFetchAt": "2026-12-29T18:38:43.496Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.946Z"
+      "lastSuccess": "2026-12-29T18:38:43.496Z"
     },
     "RETAIL_EMP": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.946Z",
+      "lastFetchAt": "2026-12-29T18:38:43.496Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.946Z"
+      "lastSuccess": "2026-12-29T18:38:43.496Z"
     },
     "LIGHT_TRUCK_SAAR": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.947Z",
+      "lastFetchAt": "2026-12-29T18:38:43.497Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.947Z"
+      "lastSuccess": "2026-12-29T18:38:43.497Z"
     },
     "GASREG": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.947Z",
+      "lastFetchAt": "2026-12-29T18:38:43.497Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.947Z"
+      "lastSuccess": "2026-12-29T18:38:43.497Z"
     },
     "PPI_COURIERS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.947Z",
+      "lastFetchAt": "2026-12-29T18:38:43.498Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.947Z"
+      "lastSuccess": "2026-12-29T18:38:43.498Z"
     },
     "PPI_LOCAL_TRUCKING": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.947Z",
+      "lastFetchAt": "2026-12-29T18:38:43.498Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.947Z"
+      "lastSuccess": "2026-12-29T18:38:43.498Z"
     },
     "US_IMPORTS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.948Z",
+      "lastFetchAt": "2026-12-29T18:38:43.499Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.948Z"
+      "lastSuccess": "2026-12-29T18:38:43.499Z"
     },
     "US_EXPORTS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.948Z",
+      "lastFetchAt": "2026-12-29T18:38:43.499Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.948Z"
+      "lastSuccess": "2026-12-29T18:38:43.499Z"
     },
     "TWD_BROAD": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.949Z",
+      "lastFetchAt": "2026-12-29T18:38:43.501Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.949Z"
+      "lastSuccess": "2026-12-29T18:38:43.501Z"
     },
     "ELEC_INDUSTRIAL": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:26.856Z",
+      "lastFetchAt": "2026-12-29T18:38:40.472Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:26.856Z"
+      "lastSuccess": "2026-12-29T18:38:40.472Z"
     },
     "DIESEL_RETAIL": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:26.855Z",
+      "lastFetchAt": "2026-12-29T18:38:40.469Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:26.855Z"
+      "lastSuccess": "2026-12-29T18:38:40.469Z"
     },
     "GASOLINE_RETAIL": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:26.856Z",
+      "lastFetchAt": "2026-12-29T18:38:40.471Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:26.856Z"
+      "lastSuccess": "2026-12-29T18:38:40.471Z"
     },
     "REIT_INDUSTRIAL_BASKET": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.120Z",
+      "lastFetchAt": "2026-12-29T18:38:52.243Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.120Z"
+      "lastSuccess": "2026-12-29T18:38:52.243Z"
     },
     "REIT_AVG_DIV_YIELD": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.121Z",
+      "lastFetchAt": "2026-12-29T18:38:52.243Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.121Z"
+      "lastSuccess": "2026-12-29T18:38:52.243Z"
     },
     "CASS_SHIPMENTS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:27.141Z",
+      "lastFetchAt": "2026-12-29T18:38:40.793Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:27.141Z"
+      "lastSuccess": "2026-12-29T18:38:40.793Z"
     },
     "CASS_EXPENDITURES": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:27.142Z",
+      "lastFetchAt": "2026-12-29T18:38:40.793Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:27.142Z"
+      "lastSuccess": "2026-12-29T18:38:40.793Z"
     },
     "CASS_LINEHAUL": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:27.142Z",
+      "lastFetchAt": "2026-12-29T18:38:40.794Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:27.142Z"
+      "lastSuccess": "2026-12-29T18:38:40.794Z"
     },
     "AAR_CARLOADS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.941Z",
+      "lastFetchAt": "2026-12-29T18:38:43.487Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.941Z"
+      "lastSuccess": "2026-12-29T18:38:43.487Z"
     },
     "AAR_INTERMODAL": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.941Z",
+      "lastFetchAt": "2026-12-29T18:38:43.487Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.941Z"
+      "lastSuccess": "2026-12-29T18:38:43.487Z"
     },
     "GSCPI": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:29.472Z",
+      "lastFetchAt": "2026-12-29T18:38:43.895Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:29.472Z"
+      "lastSuccess": "2026-12-29T18:38:43.895Z"
     },
     "BUNKER_VLSFO_SIN": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:29.767Z",
+      "lastFetchAt": "2026-12-29T18:38:44.206Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:29.767Z"
+      "lastSuccess": "2026-12-29T18:38:44.206Z"
     },
     "BUNKER_VLSFO_RTM": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:29.767Z",
+      "lastFetchAt": "2026-12-29T18:38:44.206Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:29.767Z"
+      "lastSuccess": "2026-12-29T18:38:44.206Z"
     },
     "PORT_LA_TEU": {
-      "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:41.290Z",
-      "error": null,
+      "ok": false,
+      "lastFetchAt": "2026-12-29T18:38:44.843Z",
+      "error": "PortWatch fetch: Unable to perform query. Too many requests.; kept last-known-good",
       "lastSuccess": "2026-12-25T17:31:41.290Z"
     },
     "PORT_LB_TEU": {
-      "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:41.299Z",
-      "error": null,
+      "ok": false,
+      "lastFetchAt": "2026-12-29T18:38:44.843Z",
+      "error": "PortWatch fetch: Unable to perform query. Too many requests.; kept last-known-good",
       "lastSuccess": "2026-12-25T17:31:41.299Z"
     },
     "PORT_NYNJ_TEU": {
-      "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:41.300Z",
-      "error": null,
+      "ok": false,
+      "lastFetchAt": "2026-12-29T18:38:44.844Z",
+      "error": "PortWatch fetch: Unable to perform query. Too many requests.; kept last-known-good",
       "lastSuccess": "2026-12-25T17:31:41.300Z"
     },
     "WAREHOUSE_AHE_YOY": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.131Z",
+      "lastFetchAt": "2026-12-29T18:38:52.255Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.131Z"
+      "lastSuccess": "2026-12-29T18:38:52.255Z"
     },
     "REIT_YIELD_SPREAD_10Y": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.139Z",
+      "lastFetchAt": "2026-12-29T18:38:52.262Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.139Z"
+      "lastSuccess": "2026-12-29T18:38:52.262Z"
     },
     "TRANSPORT_SUPPORT_EMP": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.946Z",
+      "lastFetchAt": "2026-12-29T18:38:43.495Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.946Z"
+      "lastSuccess": "2026-12-29T18:38:43.495Z"
     },
     "AIR_TRANSP_EMP": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.949Z",
+      "lastFetchAt": "2026-12-29T18:38:43.501Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.949Z"
+      "lastSuccess": "2026-12-29T18:38:43.501Z"
     },
     "EMPIRE_DELIVERY": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.950Z",
+      "lastFetchAt": "2026-12-29T18:38:43.502Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.950Z"
+      "lastSuccess": "2026-12-29T18:38:43.502Z"
     },
     "PHILLY_DELIVERY": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.950Z",
+      "lastFetchAt": "2026-12-29T18:38:43.502Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.950Z"
+      "lastSuccess": "2026-12-29T18:38:43.502Z"
     },
     "DALLAS_DELIVERY": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.950Z",
+      "lastFetchAt": "2026-12-29T18:38:43.502Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.950Z"
+      "lastSuccess": "2026-12-29T18:38:43.502Z"
     },
     "PPI_PULP": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.945Z",
+      "lastFetchAt": "2026-12-29T18:38:43.494Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.945Z"
+      "lastSuccess": "2026-12-29T18:38:43.494Z"
     },
     "PLD": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.121Z",
+      "lastFetchAt": "2026-12-29T18:38:52.244Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.121Z"
+      "lastSuccess": "2026-12-29T18:38:52.244Z"
     },
     "REXR": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.122Z",
+      "lastFetchAt": "2026-12-29T18:38:52.245Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.122Z"
+      "lastSuccess": "2026-12-29T18:38:52.245Z"
     },
     "FR": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.123Z",
+      "lastFetchAt": "2026-12-29T18:38:52.246Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.123Z"
+      "lastSuccess": "2026-12-29T18:38:52.246Z"
     },
     "STAG": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.124Z",
+      "lastFetchAt": "2026-12-29T18:38:52.247Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.124Z"
+      "lastSuccess": "2026-12-29T18:38:52.247Z"
     },
     "EGP": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.125Z",
+      "lastFetchAt": "2026-12-29T18:38:52.248Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.125Z"
+      "lastSuccess": "2026-12-29T18:38:52.248Z"
     },
     "TRNO": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.126Z",
+      "lastFetchAt": "2026-12-29T18:38:52.249Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.126Z"
+      "lastSuccess": "2026-12-29T18:38:52.249Z"
     },
     "COLD": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.127Z",
+      "lastFetchAt": "2026-12-29T18:38:52.250Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.127Z"
+      "lastSuccess": "2026-12-29T18:38:52.250Z"
     },
     "LINE": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.127Z",
+      "lastFetchAt": "2026-12-29T18:38:52.251Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.127Z"
+      "lastSuccess": "2026-12-29T18:38:52.251Z"
     },
     "PSA": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.128Z",
+      "lastFetchAt": "2026-12-29T18:38:52.252Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.128Z"
+      "lastSuccess": "2026-12-29T18:38:52.252Z"
     },
     "EXR": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.129Z",
+      "lastFetchAt": "2026-12-29T18:38:52.253Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.129Z"
+      "lastSuccess": "2026-12-29T18:38:52.253Z"
     },
     "CUBE": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:47.130Z",
+      "lastFetchAt": "2026-12-29T18:38:52.253Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:47.130Z"
+      "lastSuccess": "2026-12-29T18:38:52.253Z"
     },
     "BORDER_MX_TRUCKS": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:45.553Z",
+      "lastFetchAt": "2026-12-29T18:38:50.484Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:45.553Z"
+      "lastSuccess": "2026-12-29T18:38:50.484Z"
     },
     "SUEZ_TRANSITS": {
-      "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:41.300Z",
-      "error": null,
+      "ok": false,
+      "lastFetchAt": "2026-12-29T18:38:44.844Z",
+      "error": "PortWatch fetch: Unable to perform query. Too many requests.; kept last-known-good",
       "lastSuccess": "2026-12-25T17:31:41.300Z"
     },
     "PANAMA_TRANSITS": {
-      "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:41.300Z",
-      "error": null,
+      "ok": false,
+      "lastFetchAt": "2026-12-29T18:38:44.844Z",
+      "error": "PortWatch fetch: Unable to perform query. Too many requests.; kept last-known-good",
       "lastSuccess": "2026-12-25T17:31:41.300Z"
     },
     "RESHORING_COUNT": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:45.554Z",
+      "lastFetchAt": "2026-12-29T18:38:50.486Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:45.554Z"
+      "lastSuccess": "2026-12-29T18:38:50.486Z"
     },
     "DGS10": {
       "ok": true,
-      "lastFetchAt": "2026-12-25T17:31:28.952Z",
+      "lastFetchAt": "2026-12-29T18:38:43.506Z",
       "error": null,
-      "lastSuccess": "2026-12-25T17:31:28.952Z"
+      "lastSuccess": "2026-12-29T18:38:43.506Z"
     }
   },
-  "generatedAt": "2026-12-25T17:31:47.184Z"
+  "generatedAt": "2026-12-29T18:38:52.325Z"
 }

@@ -1,4 +1,4 @@
-# Gasoline price, regular  source=fred  generated=2026-12-25T17:31:28.947Z
+# Gasoline price, regular  source=fred  generated=2026-12-29T18:38:43.497Z
 date,value
 2010-01-04,2.665
 2010-01-11,2.751
@@ -886,3 +886,4 @@ date,value
 2026-12-07,3.464
 2026-12-14,3.393
 2026-12-21,3.324
+2026-12-28,3.318
