@@ -40,7 +40,7 @@
    "phase": "Elevated"
   },
   "credit": {
-   "score": 48,
+   "score": 46,
    "phase": "Average"
   },
   "housing": {
@@ -59,7 +59,7 @@
   "realLo": 0.3,
   "realHi": 1.9
  },
- "nfci": -0.44,
+ "nfci": -0.46,
  "recession": {
   "curveOdds": 18.2,
   "sahm": -0.03
