@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-29",
+ "asOf": "2026-12-30",
  "headline": {
   "regime": null,
   "nominal": "reflation",
@@ -36,7 +36,7 @@
    "phase": "Average"
   },
   "inflation": {
-   "score": 67,
+   "score": 68,
    "phase": "Elevated"
   },
   "credit": {
