@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-31",
+ "asOf": "2027-01-01",
  "headline": {
   "regime": null,
   "nominal": "reflation",
@@ -28,7 +28,7 @@
  "inflationZ": 0.12,
  "scores": {
   "cycle": {
-   "score": 36,
+   "score": 37,
    "phase": "Low"
   },
   "labor": {
@@ -53,15 +53,15 @@
   }
  },
  "policy": {
-  "realFF": 0.64,
+  "realFF": 0.65,
   "neutralReal": 1.4,
-  "stance": "mixed",
+  "stance": "neutral to accommodative",
   "realLo": 0.3,
-  "realHi": 1.9
+  "realHi": 1.8
  },
  "nfci": -0.46,
  "recession": {
-  "curveOdds": 18.2,
+  "curveOdds": 18.1,
   "sahm": -0.03
  },
  "trail": [
