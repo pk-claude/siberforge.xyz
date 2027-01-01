@@ -1,4 +1,4 @@
-# 10-year Treasury yield  source=fred  generated=2026-12-29T18:38:43.504Z
+# 10-year Treasury yield  source=fred  generated=2027-01-01T18:46:22.692Z
 date,value
 2010-01-04,3.85
 2010-01-05,3.77
@@ -4247,3 +4247,6 @@ date,value
 2026-12-22,5.02
 2026-12-23,5.03
 2026-12-24,5.04
+2026-12-28,5.04
+2026-12-29,5.07
+2026-12-30,5.06

@@ -1,4 +1,4 @@
-# Ship fuel, Rotterdam  source=scrape:shipbunker  generated=2026-12-29T18:38:44.206Z
+# Ship fuel, Rotterdam  source=scrape:shipbunker  generated=2027-01-01T18:46:23.608Z
 date,value
 2026-04-26,717
 2026-04-27,717
@@ -38,3 +38,4 @@ date,value
 2026-12-24,641.5
 2026-12-25,641.5
 2026-12-29,634.5
+2027-01-01,630
