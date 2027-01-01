@@ -1,1 +1,1 @@
-{"id":"DFEDTARU","meta":{"label":"Fed Funds Target Upper","freq":"daily","unit":"percent","transform":"level","group":"policy"},"d":[],"v":[]}
+{"id":"DFEDTARU","meta":{"label":"Fed Funds Target Upper","freq":"daily","unit":"percent","transform":"level","group":"policy"},"d":["2027-01-01"],"v":[4.25]}

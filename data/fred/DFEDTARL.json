@@ -1,1 +1,1 @@
-{"id":"DFEDTARL","meta":{"label":"Fed Funds Target Lower","freq":"daily","unit":"percent","transform":"level","group":"policy"},"d":[],"v":[]}
+{"id":"DFEDTARL","meta":{"label":"Fed Funds Target Lower","freq":"daily","unit":"percent","transform":"level","group":"policy"},"d":["2027-01-01"],"v":[4]}
