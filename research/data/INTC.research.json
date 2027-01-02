@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-10-31",
+  "asOf": "2027-01-02",
   "oneLiner": "The only US-owned leading-edge logic maker, now growing again on server CPUs. The market is not paying for 2027 earnings; it is betting that Intel Foundry lands an external anchor customer and that a 2028-2030 earnings base several times today's is reachable.",
   "verdict": {
-    "stance": "Cautious - right story, price ahead of it",
-    "summary": "The operating turnaround is real: Data Center is supply-limited, gross margin has recovered and the foundry loss is narrowing. But the Q4 guide steps down sharply on PC memory costs, the share count is up ~17% in a year, and the multiple prices a foundry outcome that has no named high-volume customer yet. On our numbers the probability-weighted value sits below the live price, because the base case needs a mid-40s multiple on 2027 EPS just to hold. Two things would turn us positive: a named high-volume external 14A or 18A-P customer, and Xeon supply easing fast enough that Data Center growth outruns the PC slump in H1 2027.",
+    "stance": "Neutral - the price came to us, the customer has not",
+    "summary": "We move up from Cautious. Nothing new in the filings since the Q3 report, but the shares have fallen by more than a third since Oct 31 and now sit below our probability-weighted value, even after we cut every multiple for a roadmap the market trusts less. The news is mixed: an unnamed first outside 18A customer and a CFO who says foundry customers are offering prepayments or equity, against a Barclays downgrade over 14A execution and an unconfirmed Nova Lake delay. We would turn Positive on a named high-volume 14A or 18A-P customer with a Q1 2027 guide at or above $15B, and back to Cautious if Q1 is guided below $14B.",
     "wtb": [
       "FY2027 revenue of at least ~$68B (about +10% on a ~$62B FY2026) while the PC market stays soft through at least H1 2027.",
       "Non-GAAP gross margin climbs back above ~42% by Q2 2027 after the ~38% Q4 2026 trough.",
@@ -16,34 +16,34 @@
     "valueDate": "2027-12-31",
     "metric": "eps",
     "bear": {
-      "p": 0.3,
+      "p": 0.33,
       "rev": 60,
       "eps": 1.0,
-      "multiple": 32,
+      "multiple": 28,
       "why": "Memory-driven PC weakness lasts all of 2027, substrate limits cap Xeon, and revenue is flat on FY2026. Non-GAAP net margin stays ~9% as 18A ramp costs and the foundry loss absorb the gains. With no anchor customer the market stops paying for 2030 foundry economics and the multiple falls toward that of a stalled turnaround."
     },
     "base": {
-      "p": 0.5,
+      "p": 0.49,
       "rev": 68,
       "eps": 1.76,
-      "multiple": 45,
-      "why": "Data Center keeps compounding as substrate supply eases from mid-2027 and the PC market recovers in H2; revenue +10% and non-GAAP net margin ~14% as the foundry loss narrows below ~$1.5B a quarter. Foundry customer interest stays unnamed, so the market keeps a high but no longer expanding multiple."
+      "multiple": 40,
+      "why": "Data Center keeps compounding as substrate supply eases from mid-2027 and the PC market recovers in H2; revenue +10% and non-GAAP net margin ~14% as the foundry loss narrows below ~$1.5B a quarter. Foundry customer interest stays unnamed, so the market pays 40x, below the 45x we used in October after the December derating."
     },
     "bull": {
-      "p": 0.2,
+      "p": 0.18,
       "rev": 76,
       "eps": 2.67,
-      "multiple": 50,
-      "why": "Xeon supply unlocks, PC demand normalises by mid-2027 and a named high-volume 14A customer signs; revenue +23% and non-GAAP net margin ~19%. A visible path to foundry break-even lets the market capitalise 2028-2029 earnings, so the multiple stays at 50x."
+      "multiple": 48,
+      "why": "Xeon supply unlocks, PC demand normalises by mid-2027 and a named high-volume 14A customer signs; revenue +23% and non-GAAP net margin ~19%. A visible path to foundry break-even lets the market capitalise 2028-2029 earnings, so the market pays 48x."
     },
-    "note": "FY2026 revenue assumes Q1 $13.6B + Q2 $16.1B + Q3 $16.5B + Q4 guide midpoint $15.5B = ~$61.7B. EPS = revenue x non-GAAP net margin / ~5.4B diluted shares (Q3 2026 diluted weighted average 5.307B plus stock comp): bear $60B x 9% = $1.00, base $68B x 14% = $1.76, bull $76B x 19% = $2.67. EPS is on a non-GAAP basis (excludes escrowed-share and equity-investment marks). Multiples apply to FY2027 EPS at end-2027. Scenario inputs are Siberforge estimates, not consensus."
+    "note": "FY2026 revenue assumes Q1 $13.6B + Q2 $16.1B + Q3 $16.5B + Q4 guide midpoint $15.5B = ~$61.7B. EPS = revenue x non-GAAP net margin / ~5.4B diluted shares (Q3 2026 diluted weighted average 5.307B plus stock comp): bear $60B x 9% = $1.00, base $68B x 14% = $1.76, bull $76B x 19% = $2.67. EPS is on a non-GAAP basis (excludes escrowed-share and equity-investment marks). Multiples apply to FY2027 EPS at end-2027: bear $1.00 x 28 = $28; base $1.76 x 40 = $70; bull $2.67 x 48 = $128; weighted 0.33/0.49/0.18 = ~$67. Scenario inputs are Siberforge estimates, not consensus."
   },
   "debates": [
     {
       "q": "Does the foundry earn the multiple, or is this a CPU recovery priced like a foundry?",
-      "bull": "18A is shipping in Intel's own client and server parts, the 14A 0.9 PDK went out in October as committed, Socionext picked 18A-P in August, and press reports (unverified) link Apple to 18A-P for 2027.",
-      "bear": "The reverse DCF needs ~20% a year of earnings growth for a decade against revenue that shrank ~6% a year over the last three fiscal years. Foundry still lost $1.9B in Q3 and Intel no longer breaks out external revenue; Socionext is not a volume anchor.",
-      "view": "This is the debate that sets the multiple (32x vs 50x). Without a named high-volume customer before 14A risk production, the base case is generous. We would move to Neutral or Positive on a named volume commitment, not on 'inbound interest'.",
+      "bull": "18A is shipping in Intel's own parts, Intel said on Nov 18 it had signed its first outside 18A customer (unnamed, volume undisclosed), and at a Dec conference the CFO said 14A defect density is falling faster than on any process since 22nm, with risk production in 2027 and some foundry customers offering prepayments or equity stakes.",
+      "bear": "Foundry still lost $1.9B in Q3 and no customer is named. Barclays cut the stock to Underweight in mid-December over 14A execution and thin third-party demand, and The Information's Dec 2 report of Tesla talks on 14A describes preliminary discussions only (secondary coverage).",
+      "view": "This is the debate that sets the multiple (28x vs 48x). An unnamed customer does not meet our signpost: we need a name with volume or a prepayment. Offers of customer money are the first thing that could turn interest into commitment without another share sale.",
       "signpost": {
         "metric": "Named external 14A or 18A-P customer with stated volume or prepayment",
         "threshold": "positive if a top-10 fabless or hyperscaler commits; negative if 14A risk production starts with internal products only",
@@ -52,8 +52,8 @@
     },
     {
       "q": "Can Data Center outrun the PC slump in H1 2027?",
-      "bull": "DCAI grew 78% in Q3 with 41% segment margin and demand Intel calls extraordinary; Nvidia systems pairing GPUs with Xeon add a new demand channel.",
-      "bear": "Output is capped by substrates, AMD's 192-core Turin parts have no direct Intel match, and CCPG fell 5% with management expecting PC weakness at least through H1 2027 as DRAM and NAND prices raise system costs. The Q4 guide is the first step down.",
+      "bull": "DCAI grew 78% in Q3 with 41% segment margin; in December the CFO said server CPU demand should outrun supply into 2027 and Intel plans to more than double Granite Rapids output.",
+      "bear": "Output is capped by substrates, AMD's 192-core Turin parts have no direct Intel match, CCPG fell 5% with PC weakness expected at least through H1 2027 as memory prices raise system costs, and a Nova Lake client delay is rumoured (unconfirmed).",
       "view": "The Q4 guide shows PC losses outweighing Data Center gains for now. The base case needs DCAI back to sequential growth by Q2 2027; if total revenue is still below $16B in Q2 2027, the bear case is in play.",
       "signpost": {
         "metric": "DCAI revenue growth and total revenue vs the $15.0-16.0B Q4 guide; Q1 2027 guide",
@@ -63,7 +63,7 @@
     },
     {
       "q": "How much of the per-share story survives dilution and accounting noise?",
-      "bull": "Q3 adjusted free cash flow was positive ($1.6B) as capex fell to ~$4.2B, and trailing operating cash flow is ~$14.9B through Q2 2026 despite GAAP losses; the equity raises bought fab capacity, not losses.",
+      "bull": "Q3 adjusted free cash flow was positive ($1.6B) as capex fell to ~$4.2B, trailing operating cash flow is ~$17.5B through Q3 despite GAAP losses, and customer prepayments would fund capacity without new shares.",
       "bear": "Diluted shares rose ~17% in a year (~5.31B in Q3 2026 vs ~4.53B in Q3 2025) after the government, Nvidia, SoftBank and the ~$23B public offering. GAAP net income ($3.3B) exceeded operating income ($2.5B) in Q3 on a $1.0B escrowed-share gain and $0.3B of equity gains, and these marks swing results in both directions.",
       "view": "Value the company on non-GAAP EPS per diluted share and on cash flow, not on GAAP. Dilution is in the model at ~5.4B shares; another raise in 2027 would cut every scenario by its size.",
       "signpost": {
@@ -74,14 +74,14 @@
     }
   ],
   "thesis": [
-    "Server CPUs are supply-limited, not demand-limited. Data Center was the strongest growth in 15 years per the CFO, and the constraint is substrates, which is a timing problem rather than a share problem.",
+    "Server CPUs are supply-limited, not demand-limited. Data Center grew 78% in Q3 and the CFO sees the shortage lasting into 2027; the constraint is substrates and wafers, a timing problem rather than a share problem.",
     "Margins have structurally reset higher. Q3 non-GAAP gross margin of 44.1% compares with 40.0% a year earlier, as better 18A yields and cycle times reduce wafer costs.",
-    "The foundry loss is narrowing. The Q3 operating loss of $1.9B compares with $2.3B a year earlier on 58% higher segment revenue, and the 14A PDK milestone was met on time.",
+    "The foundry is getting closer to outside money. The Q3 operating loss of $1.9B compares with $2.3B a year earlier, an unnamed first 18A customer signed in November, and prospective customers are discussing prepayments.",
     "Strategic shareholders underwrite the balance sheet. The US government, Nvidia, SoftBank and the public offering together fund the 18A/14A buildout and make failure politically expensive."
   ],
   "risks": [
     "Dilution has already taxed the turnaround. Shares are up ~17% in a year (debate 3); the per-share value of any recovery is smaller, and the 14A buildout could need more capital.",
-    "The price needs a better business than the record shows. The reverse DCF bar is ~20% a year of earnings growth vs a shrinking three-year revenue base; a foundry miss compresses the multiple, not just EPS.",
+    "The price still needs a better business than the record shows. The reverse DCF bar on the quality check is ~16% a year of earnings growth against revenue that shrank ~6% a year over three fiscal years; a foundry miss compresses the multiple, not just EPS.",
     "PC memory squeeze. Higher DRAM and NAND prices shrink the PC market into at least H1 2027, and CCPG is still about half of revenue.",
     "GAAP results are noisy. Escrowed-share and investment marks moved GAAP EPS from -$2.16 in Q2 to $0.60 in Q3; GAAP net income above operating income is not operating profit.",
     "Competitive gaps remain. AMD leads at the top of the server core-count range and Intel has no material merchant AI accelerator revenue."
@@ -106,7 +106,6 @@
     ]
   },
   "catalysts": [
-    "Early Nov 2026: AMD Q3 2026 report - server CPU share read vs Intel's substrate-limited Xeon (debate 2).",
     "Late Jan 2027 (est.): Q4 2026 report - delivery vs the $15.0-16.0B guide, Q1 2027 guide, share count and adjusted FCF (debates 2 and 3).",
     "Through 2027: named external 14A or 18A-P customer announcements; the Apple 18A-P report remains unverified (debate 1).",
     "2027: Intel 14A risk production (internal products first) - whether an external customer is on it (debate 1).",
@@ -122,7 +121,7 @@
       "Operating cash flow $5.1B, gross capex $4.2B, adjusted free cash flow $1.6B; diluted shares 5.31B."
     ]
   },
-  "latestProse": "Q3 2026 (reported Oct 29). Revenue $16.5B, +21% YoY and ahead of guide, carried by Data Center: DCAI $7.3B (+78%) at a ~41% segment margin, with purpose-built silicon revenue more than doubling. Client (now CCPG, Client Computing and Physical AI) fell 5% to $8.1B as memory prices raised PC system costs. Foundry revenue rose 58% to $6.7B, mostly internal, and its operating loss narrowed to $1.9B. Non-GAAP EPS of $0.52 beat the $0.38 guide; GAAP EPS of $0.60 was lifted by a $1.0B escrowed-share gain and $0.3B of equity gains. Adjusted free cash flow turned positive at $1.6B. During the quarter Intel completed a ~$23B public equity offering and agreed to acquire Classiq. Note: the filings data behind the charts runs through Q2 2026 and does not yet include this quarter.",
+  "latestProse": "Q3 2026 (reported Oct 29). Revenue $16.5B, +21% YoY and ahead of guide, carried by Data Center: DCAI $7.3B (+78%) at a ~41% segment margin, with purpose-built silicon revenue more than doubling. Client (now CCPG, Client Computing and Physical AI) fell 5% to $8.1B as memory prices raised PC system costs. Foundry revenue rose 58% to $6.7B, mostly internal, and its operating loss narrowed to $1.9B. Non-GAAP EPS of $0.52 beat the $0.38 guide; GAAP EPS of $0.60 was lifted by a $1.0B escrowed-share gain and $0.3B of equity gains. Adjusted free cash flow turned positive at $1.6B. During the quarter Intel completed a ~$23B public equity offering and agreed to acquire Classiq.",
   "guidanceProse": "Q4 2026 guide: revenue $15.0-16.0B, non-GAAP gross margin 38.0% (GAAP 37.1%), non-GAAP EPS $0.25 (GAAP $0.10), non-GAAP tax rate 11%. That is a sequential step down in revenue, ~6pts of gross margin and roughly half the EPS. On the call management said PC weakness from DRAM and NAND pricing lasts at least through H1 2027, Xeon output is limited by substrate supply that will take time to ease, and 18A supply is being steered toward data center parts. On foundry, the 14A 0.9 PDK shipped in October; no new high-volume external customer was named, consistent with Lip-Bu Tan's policy of not naming customers.",
   "guide": {
     "label": "Q4 2026 rev guide",
@@ -162,6 +161,30 @@
   },
   "sources": [
     {
+      "label": "CoinCentral: Intel says 18A foundry has its first outside customer (Nov 2026)",
+      "url": "https://coincentral.com/intel-intc-stock-bounces-as-18a-foundry-finally-lands-its-first-outside-customer/"
+    },
+    {
+      "label": "Dataconomy: CFO Zinsner at UBS - foundry customers offer prepayments or stakes (Dec 4, 2026)",
+      "url": "https://dataconomy.com/2026/12/04/intel-says-foundry-customers-want-equity-stakes/"
+    },
+    {
+      "label": "Chip Dispatch: CFO at Barclays conference - 14A defect density, risk production 2027 (Dec 9, 2026)",
+      "url": "https://chipdispatch.com/articles/intel-14a-defects-falling-fastest-since-22nm-cfo-zinsner-says"
+    },
+    {
+      "label": "Ad-hoc News: CFO sees server CPU shortage lasting into 2027 (Dec 11, 2026)",
+      "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/intel-stock-cfo-sees-server-shortage-lasting-into-2027/70666021"
+    },
+    {
+      "label": "Finexus: Barclays downgrade and roadmap delay reports (Dec 2026, secondary)",
+      "url": "https://api.finexus.net/api/news/earnings/137495/html"
+    },
+    {
+      "label": "Chip Dispatch: report of preliminary Tesla talks on 14A (Dec 2026)",
+      "url": "https://chipdispatch.com/articles/intel-at-59-97-after-report-of-tesla-foundry-talks-on-14a"
+    },
+    {
       "label": "Intel Q3 2026 earnings release (8-K, Oct 29, 2026)",
       "url": "https://www.sec.gov/Archives/edgar/data/0000050863/000005086326000188/q326earningsrelease.htm"
     },
@@ -195,6 +218,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-02",
+      "change": "Price and news refresh, no new print. Shares down about 36% since Oct 31. News: first outside 18A customer (unnamed, Nov 18), CFO says customers offer prepayments or stakes and 14A defects are falling fast, Barclays downgrade, Nova Lake delay rumour. Cut multiples to 28x/40x/48x (from 32/45/50) and moved probabilities to 33/49/18 (from 30/50/20): bear $28 / base $70 / bull $128, weighted ~$67 (was ~$76). View moved up: Cautious to Neutral, on price not on evidence."
+    },
     {
       "date": "2026-10-31",
       "change": "Rebuilt as a v3 decision note after the Q3 2026 report (Oct 29): beat on Data Center, but the Q4 guide steps down on PC memory costs. Stance set to Cautious: scenario values on FY2027 non-GAAP EPS (bear $32 / base $79 / bull $134, weighted ~$76). Added dilution (+17% shares YoY) and GAAP mark-to-market noise as explicit debates. Dropped the v2 claim of -$8.4B Q2 adjusted FCF, which the filings data does not support."

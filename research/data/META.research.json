@@ -1,9 +1,9 @@
 {
-  "asOf": "2026-10-31",
+  "asOf": "2027-01-02",
   "oneLiner": "The world's largest social-ad machine, now spending more than it earns in cash to build AI compute and starting to fund the gap with equity. The market is betting that 2027 depreciation and dilution swallow most of the ad growth; the stock works if operating margin stabilises near 30% while revenue compounds ~20%.",
   "verdict": {
-    "stance": "Neutral - upside skew, 2027 capex unknown",
-    "summary": "The core business is not the problem: ad revenue grew 26% in Q3 2026 with pricing doing more of the work than volume, and the Q4 guide is above consensus. The problem is the bill. Capex now exceeds operating cash flow, operating margin has fallen from 41% to 20% in two quarters (35% ex the legal charge), and Meta has started selling stock - $37.5B priced in October with a $60B Class C at-the-market program planned. Our probability-weighted value is modestly above the current price, so the skew is positive but not wide enough to be Positive before the 2027 capex and expense guide in late January. Two things would move the view: a 2027 capex number above ~$250B without a matching revenue guide (to Cautious), or Muse disclosing revenue that makes the AI spend look like a second business rather than a defence of the first (to Positive).",
+    "stance": "Neutral - the rally pays for Muse before Muse does",
+    "summary": "No new filing since Q3. The shares rose about 15% since Oct 31 as Muse launched in the EU and India, which puts the price above our probability-weighted value and removes the upside skew we saw. At the same time outside estimates for the 2027 bill sit at or above our base: S&P expects more than $225B of capex and turned its rating outlook negative, and JPMorgan models about $255B. The late-January guide decides it. We turn Cautious on 2027 capex above ~$250B without a matching revenue guide, and Positive only if Muse discloses revenue.",
     "wtb": [
       "FY2027 revenue grows ~20% to about $305B: ad pricing keeps rising high-single to low-double digits and impressions keep growing despite the teen time limits.",
       "FY2027 net margin holds at or above ~29% (vs ~30% in FY2026 including the legal charge) even as depreciation from the 2026 build lands.",
@@ -42,8 +42,8 @@
     {
       "q": "Does the 2027 compute bill outrun revenue growth?",
       "bull": "Ex the legal charge, Q3 operating margin was still 35% on 26% revenue growth; RL losses are guided down to ~$15B in 2027, headcount is 15% lower YoY, and pricing per ad (+14%) shows AI ranking is earning its keep.",
-      "bear": "Operating margin fell from 41% to 20% in two quarters and TTM capex is 43% of revenue (27% in 2022). Management gave no 2027 number beyond investing 'aggressively'; Wedbush now models $249B of 2027 capex, so depreciation alone could absorb most of next year's revenue growth.",
-      "view": "This is the debate that sets the multiple (17x vs 24x). We assume 2027 capex of ~$200-230B in the base case; the Q4 call is the first real data point, and the expense guide matters more than the capex range because it shows how fast depreciation hits.",
+      "bear": "Operating margin fell from 41% to 20% in two quarters and TTM capex is 43% of revenue (27% in 2022). Management gave no 2027 number; S&P now expects more than $225B, JPMorgan about $255B against a consensus near $210B, and KeyBanc models $229B of expenses.",
+      "view": "This is the debate that sets the multiple (17x vs 24x). Our ~$200-230B base now sits at or below several outside estimates, so the risk to it is upward. The expense guide matters more than the capex range because it shows how fast depreciation hits.",
       "signpost": {
         "metric": "2027 capex and total expense guidance",
         "threshold": "capex at or below $220B with expense growth below 25% = bullish; capex above $250B = move to Cautious",
@@ -63,7 +63,7 @@
     },
     {
       "q": "Is Muse a second business or a cost of staying in the game?",
-      "bull": "~10M people set up Muse in about six weeks (US/Canada only) with ~25% daily use; over a quarter of weekly users bought something at an average above $200, and management expects serving cost per user to fall more than 10x within a year.",
+      "bull": "~10M people set up Muse in about six weeks (US/Canada) with ~25% daily use, over a quarter of weekly users bought something, and in December it launched across the EU and in India.",
       "bear": "Muse has no disclosed revenue, it competes with agents from OpenAI, Google, Apple and Amazon that may be more trusted, and capacity for 1B+ users is a large part of why 2027 compute grows. Amazon has already blocked it from its shopping site.",
       "view": "Muse is the bull case, not the base case. We need a revenue or take-rate disclosure before paying for it; user counts alone do not offset the capex.",
       "signpost": {
@@ -76,14 +76,14 @@
   "thesis": [
     "The ad engine is still compounding. Ad revenue grew 26% in Q3 2026 with price per ad up 14% and impressions up 10%: AI ranking and Advantage+ are raising what each impression earns, which is the kind of growth that survives a slower user base.",
     "Costs outside compute are being cut. Headcount is down 15% YoY and Reality Labs losses are guided to fall from $18-19B in 2026 to ~$15B in 2027, so most of the margin pressure is depreciation that should eventually be absorbed by growth.",
-    "The bar is low. The reverse DCF needs only ~4% a year of earnings growth against ~20% a year of revenue growth delivered over three years; the market is pricing a sharp slowdown, not the ~20% our base case assumes.",
+    "The bar is low. The reverse DCF needs only ~6% a year of earnings growth against ~20% a year of revenue growth delivered over three years; the market is pricing a sharp slowdown, not the ~20% our base case assumes.",
     "Distribution for a new product line. 3.64B daily active people (September 2026) give Muse a reach no standalone agent has, and the early shopping data suggests it can monetise through commerce rather than only ads."
   ],
   "risks": [
     "Capex runs ahead of cash flow. Q3 2026 capex including finance leases exceeded operating cash flow, TTM capex is 43% of revenue, and Meta reportedly has ~$825B of future spending commitments (Reuters, unverified against filings).",
     "Margin compression is structural, not one-off. Operating margin was 20% in Q3 2026 (35% ex the legal charge, vs 40% a year earlier); depreciation from the 2026 build lands in 2027 before the revenue it is meant to support.",
     "Dilution replaces buybacks. Meta priced $25B of forward-sale common at $625 and $12.5B of 6.50% mandatory convertible preferred in October and plans a $60B Class C ATM; no stock was repurchased in 9M 2026.",
-    "Legal and regulatory drag. The 52-state settlement (up to ~$18.6B, with default teen time limits), school-district trials from Feb 3, 2027, the New Mexico privacy penalty (outcome not verified) and the FTC appeal keep both charges and impression limits in play.",
+    "Legal and regulatory drag. The 52-state settlement (up to ~$18.6B, with default teen time limits), school-district trials from Feb 3, 2027, a $25B New Mexico privacy judgment that Meta says it will appeal, and the FTC appeal keep cash charges and impression limits in play.",
     "Talent and execution at MSL. Superintelligence Labs has lost senior researchers (Andrew Tulloch left Sept 2026) while the strategy shifted from open Llama to closed Muse Spark models; slipping model quality would undercut the case for the spend."
   ],
   "bullCharts": {
@@ -106,7 +106,6 @@
     ]
   },
   "catalysts": [
-    "~Nov 25, 2026: underwriters' 30-day option on 37.5M additional preferred depositary shares expires (debate 2).",
     "Jan 19, 2027: Class C non-voting stock becomes effective; one-time Class C stock dividend (record date TBD) works like a 2-for-1 split (debate 2).",
     "~Late Jan 2027: Q4 2026 results - 2027 capex and total expense guidance, Muse metrics (debates 1 and 3).",
     "Feb 3, 2027: school-district MDL trials begin.",
@@ -161,6 +160,22 @@
     "note": "Basis is forward earnings: Q3 2026 free cash flow was negative (-$2.1B) because of the $135-145B capex program, so an FCF-DCF would read the investment cycle as value destruction."
   },
   "sources": [
+    {
+      "label": "PBS NewsHour: Meta ordered to pay New Mexico $25B (Oct 2026)",
+      "url": "https://www.pbs.org/newshour/nation/meta-must-pay-new-mexico-25-billion-its-biggest-fine-ever-for-deceiving-users-about-facebook-privacy"
+    },
+    {
+      "label": "24/7 Wall St: Meta December rally, Muse EU and India launches, KeyBanc 2027 expense estimate (Dec 24, 2026)",
+      "url": "https://247wallst.com/investing/2026/12/24/meta-stock-is-having-its-best-december-since-2013/"
+    },
+    {
+      "label": "PPC Land: S&P negative outlook, 2027 capex above $225B",
+      "url": "https://ppc.land/meta-faces-s-p-downgrade-as-2027-ai-capex-forecast-tops-225bn/"
+    },
+    {
+      "label": "TIKR: JPMorgan models ~$255B of 2027 capex vs ~$210B consensus",
+      "url": "https://www.tikr.com/blog/jpmorgan-sees-metas-2027-capex-hitting-255-billion-up-78-thats-a-big-problem-for-its-free-cash-flow"
+    },
     {
       "label": "Meta IR - Q3 2026 press release (Oct 21, 2026)",
       "url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx"
@@ -227,6 +242,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-02",
+      "change": "News refresh, no new print. Muse launched in the EU and India; shares up about 15% since Oct 31. S&P outlook negative with 2027 capex above $225B, JPMorgan ~$255B; added the $25B New Mexico privacy judgment, which predates the last note and was marked unverified. Scenarios unchanged (bear ~$442 / base ~$706 / bull ~$965, weighted ~$679). View unchanged (Neutral); the upside skew is gone."
+    },
     {
       "date": "2026-10-31",
       "change": "Rebuilt as a v3 decision note after the Q3 2026 report and the October equity raise: stance Neutral with an upside skew (FY2027 EPS bear $26.0 / base $33.6 / bull $40.2 at 17x / 21x / 24x). Added debates on 2027 compute costs, dilution from the $37.5B raise and $60B Class C ATM, and Muse monetisation. View moved from no stated stance to Neutral; capex and dilution now the key risks."

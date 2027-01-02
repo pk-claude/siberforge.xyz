@@ -1,14 +1,14 @@
 {
-  "asOf": "2026-11-28",
+  "asOf": "2027-01-02",
   "oneLiner": "The enterprise and defense operating system for AI agents, growing near 100% at 60%+ adjusted margins. The market is betting that US commercial demand compounds for years, so that FY2027-28 earnings grow into a multiple no other large-cap software company carries.",
   "verdict": {
-    "stance": "Neutral - best-in-class, fully priced",
-    "summary": "Nothing in Q3 2026 weakens the business case: growth accelerated again and US commercial overtook US government. The Maven contract Poland signed since then, about $60M a year, is evidence for the international-government leg rather than a change to the numbers. The problem is the price, not the company. Our base case (FY2027 revenue +50%, a mid-70s multiple on GAAP EPS at end-2027) lands near today's level, and the probability-weighted value sits slightly below it, because the bear case loses more than half while the bull case adds about 40%. Two things would move us to Positive: US commercial growth holding above 120% into Q4 with bookings re-accelerating, or a reset in price that puts the base case 25%+ above it. We would turn Cautious if US commercial falls below ~90% growth or the near-zero tax rate starts to show up in EPS without margin offset.",
+    "stance": "Cautious - best-in-class, priced past our base case",
+    "summary": "The business evidence improved at the edges in December: the Pentagon's Maven system is reported at a $1.1B annual run-rate, a continuing resolution funds it through March and Palantir signed a model partnership with Thinking Machines Lab. None of it is a new print. The shares rose about 30% in five weeks, so our probability-weighted value is now well below the price and even the bull case leaves limited upside against the bear case. We are moving from Neutral to Cautious on valuation, not on the company. We would return to Neutral on a Q4 report showing US commercial growth above 120% with a FY2027 guide that supports more than our $12.8B base, or on a price reset.",
     "wtb": [
       "FY2027 revenue of at least ~$12.5B (+47% on the ~$8.53B FY2026 guide), which needs US commercial to keep growing near 100% for most of the year.",
       "GAAP net margin stays at or above ~45% in FY2027 even as the effective tax rate rises from ~1% (Q3 2026) toward a normal rate.",
       "Shorter contracts expand as Karp claims: US commercial remaining deal value keeps growing faster than 50% YoY through Q2 2027.",
-      "The market still pays 70x+ trailing GAAP EPS at end-2027, which requires FY2028 growth to look like 35%+ at that point."
+      "The market pays well above our 75x base multiple at end-2027, toward the 95x of the bull case, which requires FY2028 growth to look like 45%+ at that point."
     ]
   },
   "scenarioModel": {
@@ -63,8 +63,8 @@
     },
     {
       "q": "How much of GAAP EPS is durable?",
-      "bull": "Adjusted operating margin is 62% and adjusted FCF (~53% of Q3 revenue) exceeds net income; cash conversion is healthy at ~113% TTM, so the profit is real.",
-      "bear": "Net income runs above operating income (115% TTM; Q3 2026 net income $1.13B vs operating income $1.09B) because of ~$89M of quarterly interest income, investment marks and a tax provision of only $13.6M (~1%). SBC of $319M a quarter is excluded from adjusted figures.",
+      "bull": "Adjusted operating margin is 62% and adjusted FCF (~53% of Q3 revenue) exceeds net income; cash conversion is healthy at ~112% TTM, so the profit is real.",
+      "bear": "Net income runs above operating income (110% TTM; Q3 2026 net income $1.13B vs operating income $1.09B) because of ~$89M of quarterly interest income, investment marks and a tax provision of only $13.6M (~1%). SBC of $319M a quarter is excluded from adjusted figures.",
       "view": "A real but slow-moving issue: a normal tax rate takes roughly a fifth off EPS, which is why our base uses a 46% net margin, below Q3's 49%. It moves the value if the tax rate jumps faster than operating leverage grows.",
       "signpost": {
         "metric": "Effective tax rate and net income / operating income",
@@ -76,7 +76,7 @@
   "thesis": [
     "AIP is winning enterprise agent deployment. US commercial reached $984M in Q3 2026 and passed US government for the first time; it has more than quintupled in two years.",
     "Growth is still accelerating at scale. Total revenue growth went from +85% to +93% to +96% over the last three quarters, and the FY2026 guide was raised from $8.15B to ~$8.53B.",
-    "Government is moving from prototype to production. The $10B/10-year Army Enterprise Agreement, NATO Maven, NGC2 and the Sep 2026 TITAN production orders embed Palantir in programs of record, and Poland's five-year, ~$300M purchase of the Maven Smart System for all service branches (Nov 27, 2026) takes that outside the US.",
+    "Government is moving from prototype to production. The $10B/10-year Army Enterprise Agreement, TITAN production orders, Poland's ~$300M Maven purchase and a Maven run-rate William Blair puts at $1.1B (+158% YoY, analyst estimate) embed Palantir in programs of record.",
     "Operating leverage is elite. Adjusted operating margin held at 62% and GAAP operating margin at 47% while revenue nearly doubled, with capex under 1% of revenue."
   ],
   "latestQuarter": {
@@ -112,12 +112,12 @@
   "risks": [
     "Multiple compression. EV/sales sits far above its own 10-year median (peer chart); a deceleration from ~96% to ~50% growth can halve the multiple even as earnings rise (the bear case).",
     "Bookings lag revenue. Total TCV grew only 6% YoY in Q3 2026 while revenue grew 96%; if shorter contracts do not expand, FY2027 growth undershoots the base case.",
-    "EPS flattered by below-the-line items. TTM net income is 115% of operating income on interest income, investment marks and a ~1% tax rate; normalization costs roughly a fifth of EPS, and SBC ($319M in Q3 2026) is excluded from adjusted metrics. Michael Burry has publicly criticized the accounting (reported).",
-    "Government and budget dependency. US government is ~41% of revenue; a continuing resolution or budget fight in federal FY2027 slows new awards in the second-largest segment.",
+    "EPS flattered by below-the-line items. TTM net income is 110% of operating income on interest income, investment marks and a ~1% tax rate; normalization costs roughly a fifth of EPS, and SBC ($319M in Q3 2026) is excluded from adjusted metrics. Michael Burry has publicly criticized the accounting (reported).",
+    "Government and budget dependency. US government is ~41% of revenue; federal FY2027 is running on a continuing resolution, the defense authorization bill had not passed in late December, and new awards can slip.",
     "Persistent insider selling. Insiders sold roughly $117M of stock in the 90 days to early Sep 2026 (unverified), continuing a pattern of zero open-market buys."
   ],
   "catalysts": [
-    "Dec 2026: federal FY2027 appropriations or continuing resolution - pace of new defense awards (risk 4).",
+    "Jan 2027: FY2027 defense authorization and appropriations, including the TITAN request both bills back (risk 4).",
     "Early Feb 2027: Q4 2026 report - US commercial growth vs the 90-120% band (debate 1), RDV and TCV (debate 2), FY2027 guide.",
     "Feb 2027: FY2026 10-K - effective tax rate and investment gains (debate 3).",
     "Through 2027: TITAN deliveries (eight systems over 18 months), Golden Dome awards, NGC2 next-phase decision around mid-2027."
@@ -158,6 +158,18 @@
     ]
   },
   "sources": [
+    {
+      "label": "Yahoo Finance: record high, William Blair on Maven run-rate (Dec 2026)",
+      "url": "https://finance.yahoo.com/technology/article/palantir-stock-hits-record-high-as-its-biggest-pentagon-contract-surges-133636052.html"
+    },
+    {
+      "label": "AIwire: Palantir and Thinking Machines Lab partnership (Dec 10, 2026)",
+      "url": "https://www.hpcwire.com/aiwire/2026/12/10/palantir-and-thinking-machines-lab-partner-to-enable-commercial-customers-to-train-and-own-their-ai-models/"
+    },
+    {
+      "label": "Foundry News: both 2027 defense bills back the $408.6M TITAN request; neither enacted",
+      "url": "https://foundrynews.org/posts/both-2027-defense-bills-back-the-armys-full-408-6-million-for-palantir-led-titan"
+    },
     {
       "label": "Notes from Poland: Poland signs $300M, five-year deal with Palantir for the Maven Smart System (Nov 27, 2026)",
       "url": "https://notesfrompoland.com/2026/11/27/poland-signs-300m-deal-with-palantir-for-ai-powered-battlefield-software-platform/"
@@ -208,6 +220,10 @@
     }
   ],
   "changelog": [
+    {
+      "date": "2027-01-02",
+      "change": "Price and news refresh, no new print. Maven run-rate reported at $1.1B (William Blair), continuing resolution funds Maven through March, Thinking Machines partnership (Dec 10); defense bills not yet law. Shares up about 30% since Nov 28. Scenarios unchanged (bear $80 / base $170 / bull $256, weighted ~$160). View moved down: Neutral to Cautious, on price."
+    },
     {
       "date": "2026-11-28",
       "change": "No new financials. Poland's defence ministry signed a five-year, ~$300M agreement for the Maven Smart System on Nov 27 (about $60M a year, under 1% of the FY2026 revenue guide), converting the Oct 2025 letter of intent. Supports the government thesis but is too small to move the scenarios (bear $80 / base $170 / bull $256, weighted ~$160). View unchanged (Neutral); the Q4 US commercial growth signpost in early Feb 2027 is still what decides it."
